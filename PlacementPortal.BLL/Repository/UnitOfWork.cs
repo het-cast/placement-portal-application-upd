@@ -1,0 +1,22 @@
+using PlacementPortal.BLL.IRepository;
+using PlacementPortal.DAL.Data;
+
+namespace PlacementPortal.BLL.Repository;
+
+public class UnitOfWork : IUnitOfWork
+{
+    PlacementPortalDbContext _context;
+
+    public UnitOfWork(PlacementPortalDbContext context)
+    {
+        _context = context;
+    }
+
+
+    public ICompanyProfileRepository CompanyProfileRepository=> new CompanyProfileRespoitory(_context);
+
+    public IAuthenticationRepository AuthenticationRepository => new AuthenticateRepository(_context);
+
+    
+
+}

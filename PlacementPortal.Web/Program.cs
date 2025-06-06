@@ -1,0 +1,48 @@
+using Microsoft.AspNetCore.RequestDecompression;
+using Microsoft.EntityFrameworkCore;
+using PlacementPortal.BLL;
+using PlacementPortal.BLL.IRepository;
+using PlacementPortal.BLL.IService;
+using PlacementPortal.BLL.Repository;
+using PlacementPortal.BLL.Service;
+using PlacementPortal.DAL.Data;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllersWithViews();
+
+
+
+builder.Services.AddDbContext<PlacementPortalDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+
+
+builder.Services.AddScoped(typeof (IGenericRepository<>), typeof (GenericRepository<>));
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<ICompanyProfileRepository, CompanyProfileRespoitory>();
+builder.Services.AddScoped<IAuthenticateService, AuthenticateService>();
+builder.Services.AddScoped<IAuthenticationRepository, AuthenticateRepository>();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Authentication}/{action=Login}/{id?}");
+
+app.Run();

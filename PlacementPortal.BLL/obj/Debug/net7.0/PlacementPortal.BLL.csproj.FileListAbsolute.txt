@@ -1,0 +1,15 @@
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\bin\Debug\net7.0\PlacementPortal.BLL.deps.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\bin\Debug\net7.0\PlacementPortal.BLL.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\bin\Debug\net7.0\PlacementPortal.BLL.pdb
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\bin\Debug\net7.0\PlacementPortal.DAL.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\bin\Debug\net7.0\PlacementPortal.DAL.pdb
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\obj\Debug\net7.0\PlacementPortal.BLL.csproj.AssemblyReference.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\obj\Debug\net7.0\PlacementPortal.BLL.GeneratedMSBuildEditorConfig.editorconfig
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\obj\Debug\net7.0\PlacementPortal.BLL.AssemblyInfoInputs.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\obj\Debug\net7.0\PlacementPortal.BLL.AssemblyInfo.cs
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\obj\Debug\net7.0\PlacementPortal.BLL.csproj.CoreCompileInputs.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\obj\Debug\net7.0\PlacementPortal.BLL.csproj.CopyComplete
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\obj\Debug\net7.0\PlacementPortal.BLL.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\obj\Debug\net7.0\refint\PlacementPortal.BLL.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\obj\Debug\net7.0\PlacementPortal.BLL.pdb
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.BLL\obj\Debug\net7.0\ref\PlacementPortal.BLL.dll
