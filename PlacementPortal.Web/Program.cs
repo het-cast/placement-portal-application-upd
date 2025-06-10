@@ -20,9 +20,9 @@ builder.Services.AddDbContext<PlacementPortalDbContext>(options =>
 
 builder.Services.AddScoped(typeof (IGenericRepository<>), typeof (GenericRepository<>));
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-builder.Services.AddScoped<ICompanyProfileRepository, CompanyProfileRespoitory>();
+// builder.Services.AddScoped<ICompanyProfileRepository, CompanyProfileRespoitory>();
 builder.Services.AddScoped<IAuthenticateService, AuthenticateService>();
-builder.Services.AddScoped<IAuthenticationRepository, AuthenticateRepository>();
+// builder.Services.AddScoped<IAuthenticationRepository, AuthenticateRepository>();
 
 var app = builder.Build();
 
