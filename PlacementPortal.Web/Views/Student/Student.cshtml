@@ -1,0 +1,87 @@
+@{
+  Layout = "_MainLayout";
+}
+@*
+<div class="row justify-content-center">
+<div class="col-lg-8 col-md-10">
+<div class="card shadow-sm border-0 rounded mt-4">
+<div class="card-header bg-primary text-white text-center fw-bold">
+Student Registration
+</div>
+<div class="card-body">
+<!-- Tab Navigation -->
+<ul class="nav nav-tabs mb-4" id="registrationTabs" role="tablist">
+<li class="nav-item" role="presentation">
+<button class="nav-link active" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal"
+type="button" role="tab">Personal Details</button>
+</li>
+<li class="nav-item" role="presentation">
+<button class="nav-link" id="academic-tab" data-bs-toggle="tab" data-bs-target="#academic" type="button"
+role="tab">Academic Details</button>
+</li>
+</ul>
+
+<!-- Tab Content -->
+<form>
+<div class="tab-content" id="registrationTabsContent">
+
+<!-- Personal Details Tab -->
+<div class="tab-pane fade show active" id="personal" role="tabpanel">
+<div class="mb-3">
+<label class="form-label">Full Name</label>
+<input type="text" class="form-control" placeholder="Enter your full name" />
+</div>
+<div class="mb-3">
+<label class="form-label">Email Address</label>
+<input type="email" class="form-control" placeholder="Enter your email" />
+</div>
+<div class="mb-3">
+<label class="form-label">Contact Number</label>
+<input type="text" class="form-control" placeholder="Enter your phone number" />
+</div>
+<div class="mb-3">
+<label class="form-label">Password</label>
+<input type="password" class="form-control" placeholder="Choose a password" />
+</div>
+<div class="mb-3">
+<label class="form-label">Confirm Password</label>
+<input type="password" class="form-control" placeholder="Re-enter your password" />
+</div>
+</div>
+
+<!-- Academic Details Tab -->
+<div class="tab-pane fade" id="academic" role="tabpanel">
+<div class="mb-3">
+<label class="form-label">Degree</label>
+<input type="text" class="form-control" placeholder="e.g., B.Tech, B.Sc" />
+</div>
+<div class="mb-3">
+<label class="form-label">Branch</label>
+<input type="text" class="form-control" placeholder="e.g., Computer Science" />
+</div>
+<div class="mb-3">
+<label class="form-label">Enrollment Number</label>
+<input type="text" class="form-control" placeholder="Enter enrollment number" />
+</div>
+<div class="d-grid mt-4">
+<button type="submit" class="btn btn-success">Register</button>
+</div>
+</div>
+
+</div>
+</form>
+</div>
+</div>
+</div>
+</div> *@
+<div class="w-100"  id="StudentMain">
+  <h3>Hello Het, Your registration is successfull</h3>
+</div>
+
+
+
+
+<Partial name="_validationScriptsPartial" />
+@section Scripts {
+  <script src="~/js/StudentFunc.js"></script>
+}

@@ -1,0 +1,17 @@
+using System.Linq.Expressions;
+using PlacementPortal.DAL.ViewModels;
+
+namespace PlacementPortal.BLL;
+
+public interface IGenericRepository<T> where T : class
+{
+    GenericReturnDTO Add(T entity);
+
+    // void Update(T entity);
+
+    GenericReturnDTO Update(T entity);
+
+    T? GetFirstOrDefault(Expression<Func<T, bool>> expression);
+    
+    bool Exists(Expression<Func<T, bool>> expression);
+}

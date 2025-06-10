@@ -1,0 +1,112 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* @media (max-width: 768px) {
+  .sidebar {
+    left: -240px;
+    transition: left 0.3s;
+  }
+} */
+
+/* @media (min-width: 768px) {
+  .sidebar {
+    transform: translateX(0);
+  }
+
+  .top-navbar {
+    left: 240px;
+  }
+
+  .main-content {
+    margin-left: 240px;
+  }
+
+  .mobile-toggle {
+    display: none !important;
+  }
+} */
+
+/* @media (max-width: 767.98px) {
+  .sidebar-wrapper {
+    position: fixed;
+    top: 0;
+    left: -240px;
+    z-index: 1050;
+    width: 240px;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar-wrapper.show {
+    left: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  #overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+  }
+
+  #overlay.show {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) {
+  .sidebar-wrapper {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1050;
+    width: 240px;
+  }
+
+  .main-content {
+    margin-left: 240px;
+  }
+
+  .sidebar.hide {
+    transform: translateX(-240px);
+  }
+
+  .main-content.shrink {
+    margin-left: 0;
+  }
+
+  #overlay {
+    display: none !important;
+  }
+} */

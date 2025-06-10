@@ -1,0 +1,153 @@
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\appsettings.Development.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\appsettings.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.staticwebassets.runtime.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.exe
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.deps.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.runtimeconfig.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.pdb
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.GeneratedMSBuildEditorConfig.editorconfig
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.AssemblyInfoInputs.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.AssemblyInfo.cs
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.CoreCompileInputs.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.MvcApplicationPartsAssemblyInfo.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.RazorAssemblyInfo.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.RazorAssemblyInfo.cs
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.PlacementPortal.Web.Microsoft.AspNetCore.StaticWebAssets.props
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.build.PlacementPortal.Web.props
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.buildMultiTargeting.PlacementPortal.Web.props
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.buildTransitive.PlacementPortal.Web.props
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets.pack.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets.build.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets.development.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\scopedcss\bundle\PlacementPortal.Web.styles.css
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\scopedcss\projectbundle\PlacementPortal.Web.bundle.scp.css
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\refint\PlacementPortal.Web.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.pdb
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.genruntimeconfig.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\ref\PlacementPortal.Web.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\BCrypt.Net-Next.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.Relational.Design.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Logging.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Protocols.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Tokens.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Npgsql.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Npgsql.EntityFrameworkCore.PostgreSQL.Design.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.BLL.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.DAL.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.BLL.pdb
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.DAL.pdb
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.AssemblyReference.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.CopyComplete
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\appsettings.Development.json
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\appsettings.json
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.staticwebassets.runtime.json
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.exe
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.deps.json
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.runtimeconfig.json
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.pdb
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\BCrypt.Net-Next.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.Relational.Design.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Npgsql.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Npgsql.EntityFrameworkCore.PostgreSQL.Design.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.BLL.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.DAL.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.BLL.pdb
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.DAL.pdb
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.AssemblyReference.cache
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.AssemblyInfoInputs.cache
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.AssemblyInfo.cs
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.CoreCompileInputs.cache
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.RazorAssemblyInfo.cache
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.RazorAssemblyInfo.cs
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.PlacementPortal.Web.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.build.PlacementPortal.Web.props
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.buildMultiTargeting.PlacementPortal.Web.props
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.buildTransitive.PlacementPortal.Web.props
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets.pack.json
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets.build.json
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets.development.json
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\scopedcss\bundle\PlacementPortal.Web.styles.css
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\scopedcss\projectbundle\PlacementPortal.Web.bundle.scp.css
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.CopyComplete
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\refint\PlacementPortal.Web.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.pdb
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.genruntimeconfig.cache
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\ref\PlacementPortal.Web.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\appsettings.Development.json
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\appsettings.json
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.staticwebassets.runtime.json
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.exe
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.deps.json
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.runtimeconfig.json
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.Web.pdb
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\BCrypt.Net-Next.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.EntityFrameworkCore.Relational.Design.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Logging.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Protocols.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Microsoft.IdentityModel.Tokens.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Npgsql.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\Npgsql.EntityFrameworkCore.PostgreSQL.Design.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.BLL.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.DAL.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.BLL.pdb
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.DAL.pdb
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.AssemblyReference.cache
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.GeneratedMSBuildEditorConfig.editorconfig
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.AssemblyInfoInputs.cache
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.AssemblyInfo.cs
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.CoreCompileInputs.cache
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.MvcApplicationPartsAssemblyInfo.cache
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.RazorAssemblyInfo.cache
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.RazorAssemblyInfo.cs
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.PlacementPortal.Web.Microsoft.AspNetCore.StaticWebAssets.props
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.build.PlacementPortal.Web.props
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.buildMultiTargeting.PlacementPortal.Web.props
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets\msbuild.buildTransitive.PlacementPortal.Web.props
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets.pack.json
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets.build.json
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\staticwebassets.development.json
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\scopedcss\bundle\PlacementPortal.Web.styles.css
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\scopedcss\projectbundle\PlacementPortal.Web.bundle.scp.css
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.CopyComplete
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\refint\PlacementPortal.Web.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.pdb
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.genruntimeconfig.cache
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.Web\obj\Debug\net7.0\ref\PlacementPortal.Web.dll

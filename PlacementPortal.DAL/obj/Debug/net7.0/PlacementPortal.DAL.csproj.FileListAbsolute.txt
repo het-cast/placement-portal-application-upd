@@ -1,0 +1,42 @@
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.deps.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.runtimeconfig.json
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.pdb
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.csproj.AssemblyReference.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.AssemblyInfoInputs.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.AssemblyInfo.cs
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.csproj.CoreCompileInputs.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\obj\Debug\net7.0\refint\PlacementPortal.DAL.dll
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.pdb
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.genruntimeconfig.cache
+D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.DAL\obj\Debug\net7.0\ref\PlacementPortal.DAL.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.deps.json
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.runtimeconfig.json
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.pdb
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.csproj.AssemblyReference.cache
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.AssemblyInfoInputs.cache
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.AssemblyInfo.cs
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.csproj.CoreCompileInputs.cache
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\refint\PlacementPortal.DAL.dll
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.pdb
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.genruntimeconfig.cache
+C:\Users\hetpa\Downloads\PlacementPortalApplication-main\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\ref\PlacementPortal.DAL.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.deps.json
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.runtimeconfig.json
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\bin\Debug\net7.0\PlacementPortal.DAL.pdb
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.csproj.AssemblyReference.cache
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.AssemblyInfoInputs.cache
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.AssemblyInfo.cs
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.csproj.CoreCompileInputs.cache
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\refint\PlacementPortal.DAL.dll
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.pdb
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\PlacementPortal.DAL.genruntimeconfig.cache
+D:\Tatvasoft\Placement Portal\PlacementPortalApplication 09.06\PlacementPortalApplication-main\PlacementPortal.DAL\obj\Debug\net7.0\ref\PlacementPortal.DAL.dll

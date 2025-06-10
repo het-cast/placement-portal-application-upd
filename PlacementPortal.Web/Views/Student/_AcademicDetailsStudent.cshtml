@@ -1,0 +1,144 @@
+<form>
+    @* <div class="mb-3">
+    <label class="form-label">Degree</label>
+    <input type="text" class="form-control" placeholder="e.g., B.Tech, B.Sc" />
+    </div> *@
+    <div class="form-floating mb-1">
+        <input type="number" class="form-control" id="enrollment" placeholder="Enrollment Number : ">
+        <label for="enrollment">Enrollment Number : </label>
+        <span class="text-danger"></span>
+    </div>
+    <div class="row row-cols-2">
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <select class="form-select" id="addNewModifierUnit">
+                    <option value="">Select Degree</option>
+                    @* @for (int i = 0; i < Model.Unit.Count; i++)
+                    {
+                    <option value="@Model.Unit[i].Id">
+                    @Model.Unit[i].Name</option>
+                    } *@
+                    <option>Bachelors</option>
+                    <option>Masters</option>
+                    @* <option></option> *@
+                </select>
+                <label for="addNewModifierUnit">Degree</label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <select class="form-select" id="addNewModifierUnit">
+                    <option value="">Select Department</option>
+                    @* @for (int i = 0; i < Model.Unit.Count; i++)
+                    {
+                    <option value="@Model.Unit[i].Id">
+                    @Model.Unit[i].Name</option>
+                    } *@
+                    <option>Computer Science</option>
+                    <option>Electronics and Communication</option>
+                    <option>Mechanical</option>
+                    <option>Civil</option>
+                    <option>Electrical</option>
+                    @* <option></option> *@
+                </select>
+                <label for="addNewModifierUnit">Department</label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row row-cols-3">
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">SSC % </label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">SSC Board </label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">SSC Passing Year </label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="row row-cols-3">
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">HSC % </label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">HSC Board </label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">HSC Passing Year </label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="row row-cols-2">
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">Diploma % / CGPA (Optional) </label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">Passout Year </label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="row row-cols-3">
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">Backlogs</label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">C.P.I</label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input type="number" class="form-control" id="addNewModifierRate" placeholder="SSC %">
+                <label for="addNewModifierRate">C.G.P.A</label>
+                <span class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    @* <div class="mb-3">
+    <label class="form-label">Branch</label>
+    <input type="text" class="form-control" placeholder="e.g., Computer Science" />
+    </div> *@
+
+    <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-success">Register</button>
+    </div>
+</form>
