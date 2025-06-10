@@ -9,7 +9,7 @@ public partial class Department
 
     public string Name { get; set; } = null!;
 
-    public bool? IsDeleted { get; set; }
+    public bool IsDeleted { get; set; }
 
     public virtual ICollection<StudentDetail> StudentDetails { get; } = new List<StudentDetail>();
 

@@ -49,3 +49,4 @@ D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\Pla
 D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\bin\Debug\net7.0\PlacementPortal.DAL.pdb
 D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.AssemblyReference.cache
 D:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.csproj.CopyComplete
+d:\Tatvasoft\PlacementPortalApplication\PlacementPortal.Web\obj\Debug\net7.0\PlacementPortal.Web.MvcApplicationPartsAssemblyInfo.cs

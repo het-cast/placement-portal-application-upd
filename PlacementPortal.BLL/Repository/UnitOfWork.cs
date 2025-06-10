@@ -17,6 +17,11 @@ public class UnitOfWork : IUnitOfWork
 
     public IAuthenticationRepository AuthenticationRepository => new AuthenticateRepository(_context);
 
+    public IUserDetailsRepository UserDetailsRepository => new UserDetailsRepository(_context);
+
+    public IDepartmentRepository DepartmentRepository => new DepartmentRepository(_context);
+
+    public IStudentDetailRepository StudentDetailRepository => new StudentDetailRepository(_context);
     
 
 }

@@ -10,8 +10,4 @@ public partial class Board
     public string Title { get; set; } = null!;
 
     public bool? IsDeleted { get; set; }
-
-    public virtual ICollection<StudentDetail> StudentDetailHscBoardNavigations { get; } = new List<StudentDetail>();
-
-    public virtual ICollection<StudentDetail> StudentDetailSscBoardNavigations { get; } = new List<StudentDetail>();
 }

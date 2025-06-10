@@ -1,0 +1,102 @@
+<div class="w-75 container" style="border: 1px solid black; margin-top: 30px;">
+    @* Here the form will be there *@
+    <div style="margin: 20px;">
+        <div class="w-100 d-flex justify-content-around mb-4">
+            <h4>Add Job Listings</h4>
+            <div>
+                <button id="addNewJobListing" class="btn" style="background-color: aqua;">
+                    Add Listing
+                </button>
+            </div>
+        </div>
+        <form id="CompanyProfileForm">
+            <div id="companyProfileFormRows">
+                <div class="row mb-3">
+                    <div class="col">
+                        <div class="form-floating mb-1">
+                            <input type="date" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Application Starting Date</label>
+                            <span class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-floating mb-1">
+                            <input type="date" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Application Ending Date</label>
+                            <span class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-floating mb-1">
+                            <input type="text" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Min. C.G.P.A</label>
+                            <span class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-floating mb-1">
+                            <input type="text" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Min. Backlogs</label>
+                            <span class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row row-cols-5 mb-3 job-profile-row">
+                    <div class="col-12 col-md mb-2 mb-md-0">
+                        <div class="form-floating mb-1">
+                            <input type="text" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Job Profile</label>
+                            <span class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md mb-2 mb-md-0">
+                        <div class="form-floating mb-1">
+                            <input type="text" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Job Domain</label>
+                            <span class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md mb-2 mb-md-0">
+                        <div class="form-floating mb-1">
+                            <input type="text" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Min. Salary</label>
+                            <span class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md mb-2 mb-md-0">
+                        <div class="form-floating mb-1">
+                            <input type="text" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Max. Salary</label>
+                            <span class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md mb-2 mb-md-0">
+                        <div class="form-floating mb-1">
+                            <input type="text" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Salary Unit</label>
+                            <span class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class=" d-flex align-items-center" style="width: 50px;">
+                        <button class="btn delete-job-profile" type="button">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-success" id="saveJobProfiles">Save Job Profiles</button>
+            </div>
+        </form>
+    </div>
+</div>

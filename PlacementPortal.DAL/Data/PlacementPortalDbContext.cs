@@ -185,10 +185,7 @@ public partial class PlacementPortalDbContext : DbContext
             entity.HasIndex(e => e.Name, "departments_name_key").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.IsDeleted)
-                .IsRequired()
-                .HasDefaultValueSql("true")
-                .HasColumnName("is_deleted");
+            entity.Property(e => e.IsDeleted).HasColumnName("is_deleted");
             entity.Property(e => e.Name)
                 .HasMaxLength(100)
                 .HasColumnName("name");
@@ -373,8 +370,11 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasDefaultValueSql("now()")
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("created_at");
+            entity.Property(e => e.EnrollmentNumber).HasColumnName("enrollment_number");
             entity.Property(e => e.EnrollmentYear).HasColumnName("enrollment_year");
-            entity.Property(e => e.HscBoard).HasColumnName("hsc_board");
+            entity.Property(e => e.HscBoard)
+                .HasMaxLength(100)
+                .HasColumnName("hsc_board");
             entity.Property(e => e.HscPassingYear).HasColumnName("hsc_passing_year");
             entity.Property(e => e.HscPercentage)
                 .HasPrecision(5, 2)
@@ -391,7 +391,9 @@ public partial class PlacementPortalDbContext : DbContext
             entity.Property(e => e.SemSpi)
                 .HasPrecision(4, 2)
                 .HasColumnName("sem_spi");
-            entity.Property(e => e.SscBoard).HasColumnName("ssc_board");
+            entity.Property(e => e.SscBoard)
+                .HasMaxLength(100)
+                .HasColumnName("ssc_board");
             entity.Property(e => e.SscPassingYear).HasColumnName("ssc_passing_year");
             entity.Property(e => e.SscPercentage)
                 .HasPrecision(5, 2)
@@ -402,16 +404,6 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasForeignKey(d => d.Branch)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("student_details_branch_fkey");
-
-            entity.HasOne(d => d.HscBoardNavigation).WithMany(p => p.StudentDetailHscBoardNavigations)
-                .HasForeignKey(d => d.HscBoard)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("student_details_hsc_board_fkey");
-
-            entity.HasOne(d => d.SscBoardNavigation).WithMany(p => p.StudentDetailSscBoardNavigations)
-                .HasForeignKey(d => d.SscBoard)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("student_details_ssc_board_fkey");
 
             entity.HasOne(d => d.Student).WithMany(p => p.StudentDetails)
                 .HasForeignKey(d => d.StudentId)
@@ -433,6 +425,10 @@ public partial class PlacementPortalDbContext : DbContext
                 .IsRequired()
                 .HasDefaultValueSql("true")
                 .HasColumnName("is_active");
+            entity.Property(e => e.IsInitialLogin)
+                .IsRequired()
+                .HasDefaultValueSql("true")
+                .HasColumnName("is_initial_login");
             entity.Property(e => e.Password)
                 .HasMaxLength(255)
                 .HasColumnName("password");
@@ -489,17 +485,14 @@ public partial class PlacementPortalDbContext : DbContext
 
             entity.HasOne(d => d.City).WithMany(p => p.UserDetails)
                 .HasForeignKey(d => d.CityId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("user_details_city_id_fkey");
 
             entity.HasOne(d => d.Department).WithMany(p => p.UserDetails)
                 .HasForeignKey(d => d.DepartmentId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("user_details_department_id_fkey");
 
             entity.HasOne(d => d.State).WithMany(p => p.UserDetails)
                 .HasForeignKey(d => d.StateId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("user_details_state_id_fkey");
 
             entity.HasOne(d => d.User).WithMany(p => p.UserDetails)

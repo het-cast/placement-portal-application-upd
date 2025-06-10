@@ -1,0 +1,78 @@
+<div class="w-100">This will open up a form of add company profile</div>
+
+<div class="w-75 container" style="border: 1px solid black; margin-top: 30px;">
+    @* Here the form will be there *@
+    <div style="margin: 20px;">
+        <div class="w-100 d-flex justify-content-center mb-4"><h4>Company Profile</h4></div>
+        <form id="CompanyProfileForm">
+            <div class="row row-cols-3 mb-3">
+                <div class="col-12 col-md mb-2 mb-md-0">
+                    <div class="form-floating mb-1">
+                        <input type="text" class="form-control" id="enrollmentNumber"
+                            placeholder="Enrollment Number : ">
+                        <label for="enrollmentNumber">Company Name</label>
+                        <span class="text-danger"></span>
+                    </div>
+                    @* <div class="form-floating mb-1">
+                    <select class="form-select" id="addNewModifierUnit">
+                    <option value="">Select Degree</option>
+                    <option>Bachelors</option>
+                    <option>Masters</option>
+                    </select>
+                    <label for="addNewModifierUnit">Degree</label>
+                    <span asp-validation-for="" class="text-danger"></span>
+                    </div> *@
+                </div>
+                @* <div class="col-12 col-md mb-2 mb-md-0">
+                    <div class="form-floating mb-1">
+                        <input type="text" class="form-control" id="enrollmentNumber"
+                            placeholder="Enrollment Number : ">
+                        <label for="enrollmentNumber">Company Type</label>
+                        <span class="text-danger"></span>
+                    </div>
+                </div> *@
+                
+                @* <div>
+                <label class="form-label">Middle Name</label>
+                <input type="text" class="form-control" placeholder="Enter your full name" />
+                </div>
+                <div>
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control" placeholder="Enter your full name" />
+                </div> *@
+            </div>
+            <div class="row row-cols-2 mb-3">
+
+                <div class="col-12 col-md mb-2 mb-md-0">
+                    <div class="form-floating mb-1">
+                        <input type="text" class="form-control" id="enrollmentNumber"
+                            placeholder="Enrollment Number : ">
+                        <label for="enrollmentNumber">Company Website</label>
+                        <span class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-12 col-md mb-2 mb-md-0">
+                    <div class="form-floating mb-1">
+                        <input type="text" class="form-control" id="enrollmentNumber"
+                            placeholder="Enrollment Number : ">
+                        <label for="enrollmentNumber">Company Location</label>
+                        <span class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-12 col-md mb-2 mb-md-0">
+                    <div class="form-floating mb-1">
+                        <input type="text" class="form-control" id="floatingInput" placeholder="Address">
+                        <label for="floatingInput">Description</label>
+                        <span class="ms-2 text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-success" id="SaveCompanyAndNavigateJob">Save Company Profile and Next</button>
+            </div>
+        </form>
+    </div>
+</div>

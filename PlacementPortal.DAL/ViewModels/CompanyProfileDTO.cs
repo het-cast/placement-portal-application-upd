@@ -1,0 +1,12 @@
+namespace PlacementPortal.DAL.ViewModels;
+
+public class CompanyProfileDTO
+{
+    public string Name { get; set; } = null!;
+
+    public string? CompanyWebsite { get; set; }
+
+    public string? Description { get; set; }
+
+    public string? Location { get; set; }
+}

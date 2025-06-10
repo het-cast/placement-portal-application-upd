@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 
 namespace PlacementPortal.DAL.Models;
 
@@ -11,13 +12,9 @@ public partial class StudentDetail
 
     public decimal SscPercentage { get; set; }
 
-    public int SscBoard { get; set; }
-
     public int SscPassingYear { get; set; }
 
     public decimal HscPercentage { get; set; }
-
-    public int HscBoard { get; set; }
 
     public short HscPassingYear { get; set; }
 
@@ -47,11 +44,13 @@ public partial class StudentDetail
 
     public decimal? SemSpi { get; set; }
 
+    public long? EnrollmentNumber { get; set; }
+
+    public string SscBoard { get; set; } = null!;
+
+    public string HscBoard { get; set; } = null!;
+
     public virtual Department BranchNavigation { get; set; } = null!;
-
-    public virtual Board HscBoardNavigation { get; set; } = null!;
-
-    public virtual Board SscBoardNavigation { get; set; } = null!;
 
     public virtual UserAccount Student { get; set; } = null!;
 }

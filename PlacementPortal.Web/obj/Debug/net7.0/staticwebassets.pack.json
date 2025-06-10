@@ -17,6 +17,14 @@
       "PackagePath": "staticwebassets\\js\\Authentication.js"
     },
     {
+      "Id": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\StudentFunc.js",
+      "PackagePath": "staticwebassets\\js\\StudentFunc.js"
+    },
+    {
+      "Id": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\TPO.js",
+      "PackagePath": "staticwebassets\\js\\TPO.js"
+    },
+    {
       "Id": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },

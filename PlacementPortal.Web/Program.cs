@@ -23,6 +23,8 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 // builder.Services.AddScoped<ICompanyProfileRepository, CompanyProfileRespoitory>();
 builder.Services.AddScoped<IAuthenticateService, AuthenticateService>();
 // builder.Services.AddScoped<IAuthenticationRepository, AuthenticateRepository>();
+builder.Services.AddScoped<IJWTService, JWTService>();
+builder.Services.AddScoped<IStudentService, StudentService>();
 
 var app = builder.Build();
 

@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "HGbzk27W7IBWD8EceJiF+e0w/BMvmBYJ8TTFwmslfpU=",
+  "Hash": "JX+V0wsg86qXpECEZB2G8jVTNPSDdJWz8+aoQwyeJE0=",
   "Source": "PlacementPortal.Web",
   "BasePath": "_content/PlacementPortal.Web",
   "Mode": "Default",
@@ -117,6 +117,40 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\js\\site.js"
+    },
+    {
+      "Identity": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\StudentFunc.js",
+      "SourceId": "PlacementPortal.Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "BasePath": "_content/PlacementPortal.Web",
+      "RelativePath": "js/StudentFunc.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\StudentFunc.js"
+    },
+    {
+      "Identity": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\TPO.js",
+      "SourceId": "PlacementPortal.Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "BasePath": "_content/PlacementPortal.Web",
+      "RelativePath": "js/TPO.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\TPO.js"
     },
     {
       "Identity": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
