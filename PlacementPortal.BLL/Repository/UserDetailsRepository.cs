@@ -10,4 +10,5 @@ public class UserDetailsRepository : GenericRepository<UserDetail>, IUserDetails
     {
     }
     // adding comment
+    // adding comment for beta
 }
