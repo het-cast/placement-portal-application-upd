@@ -10,5 +10,6 @@ public class UserDetailsRepository : GenericRepository<UserDetail>, IUserDetails
     {
     }
     // adding comment
-    // adding comment for beta
+    // adding comment for beta]
+    // third commit
 }
