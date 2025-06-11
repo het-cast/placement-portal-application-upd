@@ -9,8 +9,6 @@ public partial class CompanyJobListing
 
     public int CompanyId { get; set; }
 
-    public int PositionId { get; set; }
-
     public DateOnly ApplicationStartDate { get; set; }
 
     public DateOnly ApplicationEndDate { get; set; }
@@ -29,19 +27,21 @@ public partial class CompanyJobListing
 
     public DateTime? ModifiedAt { get; set; }
 
-    public int CreatedBy { get; set; }
+    public int? CreatedBy { get; set; }
 
     public int? ModifiedBy { get; set; }
 
-    public virtual CompanyProfile Company { get; set; } = null!;
+    public string? JobDomain { get; set; }
 
-    public virtual UserAccount CreatedByNavigation { get; set; } = null!;
+    public string? JobProfile { get; set; }
+
+    public bool? IsDeleted { get; set; }
+
+    public string? GeneratedKey { get; set; }
+
+    public virtual CompanyProfile Company { get; set; } = null!;
 
     public virtual ICollection<JobApplication> JobApplications { get; } = new List<JobApplication>();
 
-    public virtual UserAccount? ModifiedByNavigation { get; set; }
-
     public virtual ICollection<PlacedStudent> PlacedStudents { get; } = new List<PlacedStudent>();
-
-    public virtual JobTitle Position { get; set; } = null!;
 }

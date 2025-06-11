@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace PlacementPortal.DAL.Models;
 
 public partial class CompanyProfile
-{   
+{
     public int Id { get; set; }
 
     public string Name { get; set; } = null!;

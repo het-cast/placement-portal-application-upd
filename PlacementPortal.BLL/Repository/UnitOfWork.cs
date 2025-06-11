@@ -22,6 +22,8 @@ public class UnitOfWork : IUnitOfWork
     public IDepartmentRepository DepartmentRepository => new DepartmentRepository(_context);
 
     public IStudentDetailRepository StudentDetailRepository => new StudentDetailRepository(_context);
+
+    public ICompanyJobListingRepository CompanyJobListingRepository => new CompanyJobListingRepository(_context);
     
 
 }

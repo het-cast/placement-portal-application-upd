@@ -42,8 +42,10 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
-    public GenericReturnDTO Update(T entity){
-        try{
+    public GenericReturnDTO Update(T entity)
+    {
+        try
+        {
             _dbSet.Update(entity);
             _context.SaveChanges();
 
@@ -54,7 +56,8 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
                 Data = entity
             };
         }
-        catch(Exception Ex){
+        catch (Exception Ex)
+        {
             return new GenericReturnDTO
             {
                 Success = false,
@@ -63,6 +66,28 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
+    public GenericReturnDTO AddRange(List<T> entity)
+    {
+        try
+        {
+            _dbSet.AddRange(entity);
+            _context.SaveChanges();
+            return new GenericReturnDTO
+            {
+                Success = true,
+                Message = "Entities Added Successfully",
+                Data = entity
+            };
+        }
+        catch (Exception Ex)
+        {
+            return new GenericReturnDTO
+            {
+                Success = false,
+                Message = Ex.Message
+            };
+        }
+    }
 
     // public void Update(T entity)
     // {
@@ -80,7 +105,42 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         return _dbSet.Any(expression);
     }
 
-    public List<T> GetList(Expression<Func<T, bool>> expression){
+    public List<T> GetList(Expression<Func<T, bool>> expression)
+    {
         return _dbSet.Where(expression).ToList();
     }
+
+    // public (int, List<TResult>)
+
+
+    public (int, List<TResult>) GetListPaginated<TResult>(
+    Expression<Func<T, bool>> expression,
+    Expression<Func<T, TResult>> selector,
+    Expression<Func<T, object>> orderBy,
+    Expression<Func<T, object>> orderThenBy,
+    bool sortOrder,
+    int currentPage,
+    int pageSize
+    )
+    {
+        try
+        {
+            int skip = (currentPage - 1) * pageSize;
+            IQueryable<T> query = _dbSet.Where(expression);
+
+            query = sortOrder
+                ? query.OrderBy(orderBy).ThenBy(orderThenBy)
+                : query.OrderByDescending(orderBy).ThenBy(orderThenBy);
+
+            var list = query.Select(selector).Skip(skip).Take(pageSize).ToList();
+
+            return (_dbSet.Count(expression), list);
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+    }
+
+
 }

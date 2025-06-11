@@ -1,6 +1,6 @@
 @model PlacementPortal.DAL.ViewModels.CompanyProfileDTO;
 
-<div class="w-100">This will open up a form of add company profile</div>
+@* <div class="w-100">This will open up a form of add company profile</div> *@
 
 <div class="w-75 container" style="border: 1px solid black; margin-top: 30px;">
     @* Here the form will be there *@
@@ -76,9 +76,23 @@
             </div>
 
             <div class="d-grid mt-4">
-                <button type="submit" class="btn btn-success" id="SaveCompanyAndNavigateJob">Save Company Profile and
-                    Next</button>
+                @if (Model == null || Model.CompanyId <= 0)
+                {
+                    <button type="submit" class="btn text-white" id="SaveCompanyAndNavigateJob"
+                        style="background-color: #667eea;">Save Company Profile and
+                        Next</button>
+                }
+                else if (Model.CompanyId > 0)
+                {
+                    <button type="submit" class="btn text-white" id="updateCompanyProfile"
+                        style="background-color: #667eea;">Update Profile</button>
+                }
             </div>
         </form>
     </div>
+</div>
+<div class="w-100 d-flex justify-content-end mt-5 me-5 pe-5 pt-5">
+    <button id="companyListingsNavigation" class="jobs-button" type="button">
+        Go Back
+    </button>
 </div>

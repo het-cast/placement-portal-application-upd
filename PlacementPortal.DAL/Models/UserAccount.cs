@@ -17,10 +17,6 @@ public partial class UserAccount
 
     public bool? IsInitialLogin { get; set; }
 
-    public virtual ICollection<CompanyJobListing> CompanyJobListingCreatedByNavigations { get; } = new List<CompanyJobListing>();
-
-    public virtual ICollection<CompanyJobListing> CompanyJobListingModifiedByNavigations { get; } = new List<CompanyJobListing>();
-
     public virtual ICollection<JobApplication> JobApplicationCreatedByNavigations { get; } = new List<JobApplication>();
 
     public virtual ICollection<JobApplication> JobApplicationModifiedByNavigations { get; } = new List<JobApplication>();

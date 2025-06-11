@@ -14,6 +14,4 @@ public partial class JobTitle
     public DateTime CreatedAt { get; set; }
 
     public DateTime? ModifiedAt { get; set; }
-
-    public virtual ICollection<CompanyJobListing> CompanyJobListings { get; } = new List<CompanyJobListing>();
 }

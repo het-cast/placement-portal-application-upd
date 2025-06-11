@@ -1,0 +1,35 @@
+@using PlacementPortal.DAL.ViewModels
+@model PlacementPortal.DAL.ViewModels.PaginationDTO<CompanyJobListingDTO>;
+@if (Model.Items != null)
+{
+    @foreach (var listing in Model.Items)
+    {
+        <div class="job-listing">
+            <div class="job-title">
+                <i class="fas fa-briefcase"></i>
+                <span>@listing.JobDomain</span> - <span>@listing.JobProfie</span>
+            </div>
+            <div class="job-detail">
+                <i class="fas fa-rupee-sign"></i>
+                <strong>Salary:</strong> ₹@listing.MinimumSalary - ₹@listing.MaximumSalary} LPA
+            </div>
+            <div class="job-detail">
+                <i class="fas fa-graduation-cap"></i>
+                <strong>CGPA Required:</strong> @listing.MinCgpaRequired
+            </div>
+            <div class="job-detail">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Backlogs Allowed:</strong> @listing.MaxBacklogsAllowed
+            </div>
+            <div class="job-detail">
+                <i class="fas fa-calendar-alt"></i>
+                <strong>Apply Window:</strong> @listing.ApplicationStartDate.ToString() -
+                @* @listing.ApplicationEndDate.ToString("yyyy-mm-dd") *@
+            </div>
+            <button class="btn-apply">
+                <i class="fas fa-paper-plane"></i>
+                Apply Now
+            </button>
+        </div>
+    }
+}

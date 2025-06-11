@@ -12,9 +12,22 @@ public interface IGenericRepository<T> where T : class
     GenericReturnDTO Update(T entity);
 
     T? GetFirstOrDefault(Expression<Func<T, bool>> expression);
-    
+
     bool Exists(Expression<Func<T, bool>> expression);
 
     // Retrieving List without pagination
     List<T> GetList(Expression<Func<T, bool>> expression);
+
+    GenericReturnDTO AddRange(List<T> entity);
+
+    // Complex generics
+    (int, List<TResult>) GetListPaginated<TResult>(
+                                            Expression<Func<T, bool>> expression,
+                                            Expression<Func<T, TResult>> selector,
+                                            Expression<Func<T, object>> orderBy,
+                                            Expression<Func<T, object>> orderThenBy,
+                                            bool sortOrder,
+                                            int currentPage,
+                                            int pageSize
+                                        );
 }

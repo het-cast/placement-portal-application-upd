@@ -1,0 +1,38 @@
+@using PlacementPortal.DAL.ViewModels
+@model PlacementPortal.DAL.ViewModels.PaginationDTO<CompanyProfileDTO>
+
+<div id="companyContainer" class="row gap-4">
+    @foreach (var company in Model.Items)
+    {
+        <div class="company-card col-sm-12 col-md-6 col-xl-4" style="height: inherit;">
+            <div class="company-header">
+                <div class="d-flex align-items-center justify-content-between gap-5 flex-wrap">
+                    <div class="company-name">
+                            @company.Name
+                    </div>
+                    <div class="company-location d-flex align-items-center pt-2">
+                        <i class="fas fa-map-marker-alt location-icon"></i>
+                            @company.Location
+                    </div>
+                </div>
+                @* <span class="company-type ${getTypeClass(company.type)}"></span> *@
+            </div>
+            <div class="company-description" style="height: 110px; overflow-y: scroll;">
+                @company.Description
+            </div>
+            <div class="card-actions">
+                <button class="jobs-button" type="button" data-bs-toggle="modal" data-bs-target="#jobModal">
+                    <i class="fas fa-briefcase"></i>
+
+                </button>
+                <a href="@company.CompanyWebsite" target="_blank" class="visit-button">
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+                <button id="updateCompanyProfile" data-companyid="@company.CompanyId" class="jobs-button" type="button" title="Edit @company.Name Profile">
+                    <i class="far fa-edit"></i>
+                </button>
+            </div>
+        </div>
+    }
+
+</div>

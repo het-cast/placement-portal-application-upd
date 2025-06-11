@@ -107,6 +107,18 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("created_at");
             entity.Property(e => e.CreatedBy).HasColumnName("created_by");
+            entity.Property(e => e.GeneratedKey)
+                .HasMaxLength(100)
+                .HasColumnName("generated_key");
+            entity.Property(e => e.IsDeleted)
+                .HasDefaultValueSql("false")
+                .HasColumnName("is_deleted");
+            entity.Property(e => e.JobDomain)
+                .HasMaxLength(100)
+                .HasColumnName("job_domain");
+            entity.Property(e => e.JobProfile)
+                .HasMaxLength(100)
+                .HasColumnName("job_profile");
             entity.Property(e => e.MaxBacklogsAllowed).HasColumnName("max_backlogs_allowed");
             entity.Property(e => e.MaximumSalary)
                 .HasPrecision(10, 2)
@@ -121,7 +133,6 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("modified_at");
             entity.Property(e => e.ModifiedBy).HasColumnName("modified_by");
-            entity.Property(e => e.PositionId).HasColumnName("position_id");
             entity.Property(e => e.SalaryUnit)
                 .HasMaxLength(50)
                 .HasColumnName("salary_unit");
@@ -130,20 +141,6 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("company_job_listings_company_id_fkey");
-
-            entity.HasOne(d => d.CreatedByNavigation).WithMany(p => p.CompanyJobListingCreatedByNavigations)
-                .HasForeignKey(d => d.CreatedBy)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("company_job_listings_created_by_fkey");
-
-            entity.HasOne(d => d.ModifiedByNavigation).WithMany(p => p.CompanyJobListingModifiedByNavigations)
-                .HasForeignKey(d => d.ModifiedBy)
-                .HasConstraintName("company_job_listings_modified_by_fkey");
-
-            entity.HasOne(d => d.Position).WithMany(p => p.CompanyJobListings)
-                .HasForeignKey(d => d.PositionId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("company_job_listings_position_id_fkey");
         });
 
         modelBuilder.Entity<CompanyProfile>(entity =>

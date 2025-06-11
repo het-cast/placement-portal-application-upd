@@ -183,4 +183,16 @@ CREATE TABLE resumes (
 );
 
 ALTER TABLE departments
-ALTER COLUMN "name" TYPE VARCHAR(100)
+ALTER COLUMN "name" TYPE VARCHAR(100);
+
+ALTER TABLE public.company_job_listings
+ADD COLUMN is_deleted BOOL DEFAULT FALSE;
+
+ALTER TABLE public.company_job_listings
+ADD COLUMN generated_key VARCHAR(100);
+
+SELECT * FROM public.company_job_listings
+ORDER BY id ASC
+
+-- Now add generated keys for the already existing ones
+-- The generated keys will be like lowercase letters of both job-profiles and domain

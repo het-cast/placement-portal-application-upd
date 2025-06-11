@@ -12,5 +12,6 @@ public interface IUnitOfWork
 
     IStudentDetailRepository StudentDetailRepository { get ; }
 
-    // ICompanyProfileRepository CompanyProfileRepository { get ; }
+    ICompanyJobListingRepository CompanyJobListingRepository { get ; }
+
 }

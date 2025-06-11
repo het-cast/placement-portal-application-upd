@@ -4,14 +4,299 @@
 
 <h3>Training and Placement Officer</h3>
 <div class="w-100" id="TPOMainContainer">
+    <div class="w-100 d-flex justify-content-end">
+         <button class="btn border-1 px-2 py-1" type="button" id="companyProfileFormNavigation"
+        style="background-color: rgb(131, 160, 255); color: white">Add Company</button>
+    </div>
     <div class="w-100 d-flex justify-content-center">
+        <div class="container pb-5" id="companyListsContainer">
+            @* <div class="row g-4" id="companyContainer">
+                <!-- Cards will be injected here -->
+            </div> *@
+        </div>
 
-        <button class="btn border-1 px-2 py-1" type="button" id="companyProfileFormNavigation"
-            style="background-color: rgb(131, 160, 255); color: white">Add Company</button>
+        <!-- Enhanced Modal -->
+        <div class="modal fade" id="jobModal" tabindex="-1" aria-labelledby="jobModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="jobModalLabel">
+                            <i class="fas fa-briefcase"></i>
+                            Job Openings
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" id="jobModalBody">
+                        <!-- Job listings will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="updateCompanyProfile" tabindex="-1" aria-labelledby="jobModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="jobModalLabel">
+                            <i class="fas fa-briefcase"></i>
+                            Update Job Profiles
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" id="jobModalBody">
+                        <!-- Job listings will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+       
     </div>
 </div>
 
 <Partial name="_validationScriptsPartial" />
 @section Scripts {
+    <script>
+        @* const companies = [
+            {
+                id: 1,
+                name: "TechNova",
+                type: "IT",
+                website: "https://technova.com",
+                location: "Bengaluru",
+                description:
+                    "Leading software firm providing AI and cloud solutions with cutting-edge technology and innovative approaches.",
+                jobs: [
+                    {
+                        title: "Frontend Developer",
+                        minSalary: 420000,
+                        maxSalary: 900000,
+                        unit: "INR",
+                        startDate: "2025-07-01",
+                        endDate: "2025-08-01",
+                        cgpa: 7.0,
+                        backlogs: 2,
+                    },
+                    {
+                        title: "Backend Developer",
+                        minSalary: 500000,
+                        maxSalary: 1000000,
+                        unit: "INR",
+                        startDate: "2025-07-05",
+                        endDate: "2025-08-05",
+                        cgpa: 6.5,
+                        backlogs: 1,
+                    },
+                ],
+            },
+            {
+                id: 2,
+                name: "FinBank",
+                type: "Finance",
+                website: "https://finbank.com",
+                location: "Mumbai",
+                description:
+                    "A global leader in banking and investment management, offering comprehensive financial solutions worldwide.",
+                jobs: [
+                    {
+                        title: "Data Analyst",
+                        minSalary: 450000,
+                        maxSalary: 850000,
+                        unit: "INR",
+                        startDate: "2025-07-10",
+                        endDate: "2025-08-15",
+                        cgpa: 6.0,
+                        backlogs: 0,
+                    },
+                ],
+            },
+            {
+                id: 3,
+                name: "InnovateLabs",
+                type: "IT",
+                website: "https://innovatelabs.com",
+                location: "Hyderabad",
+                description:
+                    "Research and development company focusing on emerging technologies and digital transformation solutions.",
+                jobs: [
+                    {
+                        title: "Full Stack Developer",
+                        minSalary: 600000,
+                        maxSalary: 1200000,
+                        unit: "INR",
+                        startDate: "2025-07-15",
+                        endDate: "2025-08-20",
+                        cgpa: 7.5,
+                        backlogs: 0,
+                    },
+                ],
+            },
+        ]; *@
+
+        @* const container = document.getElementById("companyContainer");
+        const modalTitle = document.getElementById("jobModalLabel");
+        const modalBody = document.getElementById("jobModalBody");
+
+        const getCompanyIcon = (type) => {
+            switch (type.toLowerCase()) {
+                case "it":
+                    return "fas fa-code";
+                case "finance":
+                    return "fas fa-chart-line";
+                default:
+                    return "fas fa-building";
+            }
+        };
+
+        const getTypeClass = (type) => {
+            switch (type.toLowerCase()) {
+                case "it":
+                    return "type-it";
+                case "finance":
+                    return "type-finance";
+                default:
+                    return "type-it";
+            }
+        }; *@
+
+        @* companies.forEach((company, index) => {
+            const card = document.createElement("div");
+            card.className = "col-sm-12 col-md-6 col-xl-4 fade-in";
+            card.style.animationDelay = `${index * 0.1}s`;
+
+            card.innerHTML = `
+              <div class="company-card">
+                <div class="company-header">
+                  <div>
+                    <div class="company-name">
+                      <div class="company-icon">
+                        <i class="${getCompanyIcon(company.type)}"></i>
+                      </div>
+                      ${company.name}
+                    </div>
+                    <div class="company-location">
+                      <i class="fas fa-map-marker-alt location-icon"></i>
+                      ${company.location}
+                    </div>
+                  </div>
+                  <span class="company-type ${getTypeClass(company.type)}">${company.type
+                }</span>
+                </div>
+                <div class="company-description">${company.description}</div>
+                <div class="card-actions">
+                  <button class="jobs-button" onclick="showJobs(${company.id})">
+                    <i class="fas fa-briefcase"></i>
+                    View Jobs (${company.jobs.length})
+                  </button>
+                  <a href="${company.website}" target="_blank" class="visit-button">
+                    <i class="fas fa-external-link-alt"></i>
+                    Visit Website
+                  </a>
+                </div>
+              </div>
+            `;
+            container.appendChild(card);
+        }); *@
+
+        @* function showJobs(id) {
+            const company = companies.find((c) => c.id === id);
+            modalTitle.innerHTML = `
+              <i class="${getCompanyIcon(company.type)}"></i>
+              ${company.name} – Job Openings
+            `;
+
+            modalBody.innerHTML = company.jobs
+                .map(
+                    (job) => `
+                <div class="job-listing">
+                  <div class="job-title">
+                    <i class="fas fa-briefcase"></i>
+                    ${job.title}
+                  </div>
+                  <div class="job-detail">
+                    <i class="fas fa-rupee-sign"></i>
+                    <strong>Salary:</strong> ₹${(job.minSalary / 100000).toFixed(
+                        1
+                    )} - ₹${(job.maxSalary / 100000).toFixed(1)} LPA
+                  </div>
+                  <div class="job-detail">
+                    <i class="fas fa-graduation-cap"></i>
+                    <strong>CGPA Required:</strong> ${job.cgpa}
+                  </div>
+                  <div class="job-detail">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Backlogs Allowed:</strong> ${job.backlogs}
+                  </div>
+                  <div class="job-detail">
+                    <i class="fas fa-calendar-alt"></i>
+                    <strong>Apply Window:</strong> ${new Date(
+                        job.startDate
+                    ).toLocaleDateString()} → ${new Date(
+                        job.endDate
+                    ).toLocaleDateString()}
+                  </div>
+                  <button class="btn-apply" onclick="applyForJob('${job.title}', '${company.name
+                        }')">
+                    <i class="fas fa-paper-plane"></i>
+                    Apply Now
+                  </button>
+                </div>
+              `
+                )
+                .join("");
+
+            const modal = new bootstrap.Modal(document.getElementById("jobModal"));
+            modal.show();
+        }
+
+        function applyForJob(jobTitle, companyName) {
+            // Simulate application process
+            const button = event.target;
+            const originalHTML = button.innerHTML;
+
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Applying...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check"></i> Applied!';
+                button.style.background = "linear-gradient(135deg, #10b981, #059669)";
+
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.disabled = false;
+                    button.style.background = "";
+                }, 2000);
+            }, 1500);
+        } *@
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(".fade-in").forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Add some initial animations
+        setTimeout(() => {
+            document.querySelectorAll(".fade-in").forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add("visible");
+                }, index * 100);
+            });
+        }, 200);
+    </script>
+
+    <script src="~/js/Company.js"></script>
     <script src="~/js/TPO.js"></script>
 }
