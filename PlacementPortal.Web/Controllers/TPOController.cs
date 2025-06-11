@@ -1,12 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
+using PlacementPortal.BLL.IService;
+using PlacementPortal.DAL.ViewModels;
 
 namespace PlacementPortal.Web.Controllers;
 
 public class TPOController : Controller
 {
-    public TPOController()
+
+     private readonly ICompanyService _companyService;
+
+    public TPOController(ICompanyService companyService)
     {
-        
+        _companyService = companyService;
     }
 
     public IActionResult TPO(){
@@ -19,6 +24,12 @@ public class TPOController : Controller
 
     public IActionResult RenderJobListingForm(){
         return PartialView("_JobListingForm");
+    }
+
+    public IActionResult AddComapanyProfile(CompanyProfileDTO companyProfile){
+        var result = _companyService.AddCompanyProfile(companyProfile);
+
+        return Json(new { success = result.Success , message = result.Message, companyId = result.Data});
     }
 
 

@@ -25,6 +25,7 @@ builder.Services.AddScoped<IAuthenticateService, AuthenticateService>();
 // builder.Services.AddScoped<IAuthenticationRepository, AuthenticateRepository>();
 builder.Services.AddScoped<IJWTService, JWTService>();
 builder.Services.AddScoped<IStudentService, StudentService>();
+builder.Services.AddScoped<ICompanyService, CompanyService>();
 
 var app = builder.Build();
 

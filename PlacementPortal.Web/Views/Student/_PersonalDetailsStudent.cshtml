@@ -3,13 +3,13 @@
 <form id="PersonalDetailsStudentForm">
     <div class="row row-cols-3">
         <div class="col-12 col-md mb-2 mb-md-0">
-            <label  class="form-label">First Name</label>
+            <label class="form-label">First Name</label>
             <input asp-for="FirstName" type="text" class="form-control" placeholder="Enter your first name" />
             <span asp-validation-for="FirstName" class="ms-2 text-danger"></span>
         </div>
         <div class="col-12 col-md mb-2 mb-md-0">
             <label class="form-label">Middle Name</label>
-            <input  asp-for="MiddleName" type="text" class="form-control" placeholder="Enter your middle name" />
+            <input asp-for="MiddleName" type="text" class="form-control" placeholder="Enter your middle name" />
             <span asp-validation-for="MiddleName" class="ms-2 text-danger"></span>
         </div>
         <div class="col-12 col-md mb-2 mb-md-0">
@@ -17,14 +17,6 @@
             <input asp-for="LastName" type="text" class="form-control" placeholder="Enter your last name" />
             <span asp-validation-for="LastName" class="ms-2 text-danger"></span>
         </div>
-        @* <div>
-        <label class="form-label">Middle Name</label>
-        <input type="text" class="form-control" placeholder="Enter your full name" />
-        </div>
-        <div>
-        <label class="form-label">Last Name</label>
-        <input type="text" class="form-control" placeholder="Enter your full name" />
-        </div> *@
     </div>
     <div class="row row-cols-2">
 
@@ -40,22 +32,15 @@
         </div>
     </div>
     <div class="row">
-    <div class="col-12 col-md mb-2 mb-md-0">
-        <div class="form-floating mb-1">
-            <input asp-for="Address"  type="text" class="form-control" id="floatingInput" placeholder="Address">
-            <label for="floatingInput">Address</label>
-            <span asp-validation-for="Address" class="ms-2 text-danger"></span>
+        <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="form-floating mb-1">
+                <input asp-for="Address" type="text" class="form-control" id="floatingInput" placeholder="Address">
+                <label for="floatingInput">Address</label>
+                <span asp-validation-for="Address" class="ms-2 text-danger"></span>
+            </div>
         </div>
     </div>
-    </div>
-    @* <div class="mb-3">
-    <label class="form-label">Password</label>
-    <input type="password" class="form-control" placeholder="Choose a password" />
-    </div>
-    <div class="mb-3">
-    <label class="form-label">Confirm Password</label>
-    <input type="password" class="form-control" placeholder="Re-enter your password" />
-    </div> *@
+
     <div class="d-grid mt-4">
         <button type="submit" class="btn btn-success" id="personalDetailsSubmit">Save Personal Details</button>
     </div>

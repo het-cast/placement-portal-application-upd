@@ -15,25 +15,41 @@ public class CompanyService : ICompanyService
 
     }
 
-    // public OperationStatusViewModel AddCompanyProfile(CompanyProfileDTO companyProfile){
-    //     OperationStatusViewModel result = new OperationStatusViewModel();
-    //     result.Success = false;
+   public GenericReturnDTO AddCompanyProfile(CompanyProfileDTO companyProfile)
+{
+    GenericReturnDTO result = new GenericReturnDTO
+    {
+        Success = false
+    };
 
-    //     var existingCompany = _unitOfWork.CompanyProfileRepository.GetFirstOrDefault(c => c.Name.ToLower().Trim() == companyProfile.Name.ToLower().Trim());
+    // Check if company already exists
+    var existingCompany = _unitOfWork.CompanyProfileRepository
+        .GetFirstOrDefault(c => c.Name.ToLower().Trim() == companyProfile.Name.ToLower().Trim());
 
-    //     if(existingCompany != null){
-    //         result.Message = "Company already exists";
-    //         return result;
-    //     }
+    if (existingCompany != null)
+    {
+        result.Message = "Company already exists";
+        return result;
+    }
 
-    //     CompanyProfile company = new CompanyProfile{
-    //         CompanyWebsite = companyProfile.CompanyWebsite,
-    //         Description = companyProfile.Description,
-    //         Location = companyProfile.Location,
+    // Create new company entity
+    CompanyProfile company = new CompanyProfile
+    {
+        Name = companyProfile.Name,
+        CompanyWebsite = companyProfile.CompanyWebsite,
+        Description = companyProfile.Description,
+        Location = companyProfile.Location
+    };
 
-    //     }
-        
+    // Add to DB and save
+    _unitOfWork.CompanyProfileRepository.Add(company);
+    // _unitOfWork.Save();
 
+    result.Success = true;
+    result.Message = "Company profile added successfully";
+    result.Data = company.Id; // Assuming you have this in your ViewModel
 
-    // }
+    return result;
+}
+
 }

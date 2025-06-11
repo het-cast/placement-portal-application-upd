@@ -2,260 +2,259 @@ console.log(`Studnet js is working`);
 var isInitialLoginStudent = false;
 
 $(document).ready(function () {
-   IsInitialLoginStudent();
-   toastr.success("Page loaded");
-})
+  IsInitialLoginStudent();
+  toastr.success("Page loaded");
+});
 
-$(document).on('click', ".form-tab-student", function () {
-   $('.nav-link').removeClass('active');
-   $(this).addClass('active');
+$(document).on("click", ".form-tab-student", function () {
+  $(".nav-link").removeClass("active");
+  $(this).addClass("active");
 
-   const selectedTab = $(this).data('tab');
-   loadTabContent(selectedTab);
+  const selectedTab = $(this).data("tab");
+  loadTabContent(selectedTab);
 
-   console.log(selectedTab)
-})
+  console.log(selectedTab);
+});
 
-$(document).on('click', "#personalDetailsSubmit", function (e) {
-   e.preventDefault();
-   console.log('Personal Details form was submitted');
-   let personalDetailsStudentForm = $("#PersonalDetailsStudentForm");
-   $.validator.unobtrusive.parse(personalDetailsStudentForm);
-   let personalDetailsStudentFormData = new FormData(personalDetailsStudentForm[0]);
+$(document).on("click", "#personalDetailsSubmit", function (e) {
+  e.preventDefault();
+  console.log("Personal Details form was submitted");
+  let personalDetailsStudentForm = $("#PersonalDetailsStudentForm");
+  $.validator.unobtrusive.parse(personalDetailsStudentForm);
+  let personalDetailsStudentFormData = new FormData(
+    personalDetailsStudentForm[0]
+  );
 
-   for (let pair of personalDetailsStudentFormData) {
-      console.log(pair)
-   }
+  for (let pair of personalDetailsStudentFormData) {
+    console.log(pair);
+  }
 
-   if (personalDetailsStudentForm.valid()) {
-      console.log('Personal Details form is validated');
-      AddStudentPersonalDetails(personalDetailsStudentFormData);
-   }
-})
+  if (personalDetailsStudentForm.valid()) {
+    console.log("Personal Details form is validated");
+    AddStudentPersonalDetails(personalDetailsStudentFormData);
+  }
+});
 
-$(document).on('click', "#StudentAcadmicDetailsFormSubmit", function (e) {
-   e.preventDefault();
-   let studentAcademicDetailsStudentForm = $("#StudentAcadmicDetailsForm");
-   $.validator.unobtrusive.parse(studentAcademicDetailsStudentForm);
-   let studentAcademicDetailsStudentFormData = new FormData(studentAcademicDetailsStudentForm[0]);
+$(document).on("click", "#StudentAcadmicDetailsFormSubmit", function (e) {
+  e.preventDefault();
+  let studentAcademicDetailsStudentForm = $("#StudentAcadmicDetailsForm");
+  $.validator.unobtrusive.parse(studentAcademicDetailsStudentForm);
+  let studentAcademicDetailsStudentFormData = new FormData(
+    studentAcademicDetailsStudentForm[0]
+  );
 
-   for (let pair of studentAcademicDetailsStudentFormData) {
-      console.log(pair)
-   }
+  for (let pair of studentAcademicDetailsStudentFormData) {
+    console.log(pair);
+  }
 
-   if (studentAcademicDetailsStudentForm.valid()) {
-      toastr.success('Student Details form was submitted');
-      console.log('Personal Details form is validated');
-      AddStudentAcademicDetails(studentAcademicDetailsStudentFormData);
-   }
-})
+  if (studentAcademicDetailsStudentForm.valid()) {
+    toastr.success("Student Details form was submitted");
+    console.log("Personal Details form is validated");
+    AddStudentAcademicDetails(studentAcademicDetailsStudentFormData);
+  }
+});
 
-$(document).on('click', "#navigateToUpdateStudent", function(e){
-    e.preventDefault();
-    console.log('Go to update');
-    RenderUpdateStudentDetailsEditPartialView();
-})
+$(document).on("click", "#navigateToUpdateStudent", function (e) {
+  e.preventDefault();
+  console.log("Go to update");
+  RenderUpdateStudentDetailsEditPartialView();
+});
 
-$(document).on('click', "#navigateToStudentDetails", function(e){
-    e.preventDefault();
-    console.log("Go back to student details");
-    RenderStudentDetailsPartialView();
-})
+$(document).on("click", "#navigateToStudentDetails", function (e) {
+  e.preventDefault();
+  console.log("Go back to student details");
+  RenderStudentDetailsPartialView();
+});
 
 function AddStudentPersonalDetails(personalDetailsStudentFormData) {
-   $.ajax({
-      url: "/Student/AddPersonalDetails",
-      type: "POST",
-      data: personalDetailsStudentFormData,
-      processData: false,
-      contentType: false,
-      success: function (response) {
-         if (response.success) {
-            toastr.success(response.message);
-            loadTabContent(academic);
-         } else {
-            toastr.error(response.message);
-         }
-      },
-      error: function (xhr, status, error) {
-         alert("An error occurred: " + error);
-      },
-   })
+  $.ajax({
+    url: "/Student/AddPersonalDetails",
+    type: "POST",
+    data: personalDetailsStudentFormData,
+    processData: false,
+    contentType: false,
+    success: function (response) {
+      if (response.success) {
+        toastr.success(response.message);
+        loadTabContent(academic);
+      } else {
+        toastr.error(response.message);
+      }
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
 }
 
 function AddStudentAcademicDetails(academicDetailsFormData) {
-   $.ajax({
-      url: "/Student/UpdateAcademicDetails",
-      type: "POST",
-      data: academicDetailsFormData,
-      processData: false,
-      contentType: false,
-      success: function (response) {
-         if (response.success) {
-            toastr.success(response.message)
-         } else {
-            toastr.error(response.message)
-         }
-      },
-      error: function (xhr, status, error) {
-         alert("An error occurred: " + error);
-      },
-   })
+  $.ajax({
+    url: "/Student/UpdateAcademicDetails",
+    type: "POST",
+    data: academicDetailsFormData,
+    processData: false,
+    contentType: false,
+    success: function (response) {
+      if (response.success) {
+        toastr.success(response.message);
+      } else {
+        toastr.error(response.message);
+      }
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
 }
 
-
 function loadTabContent(tabName) {
-   let url = '';
+  let url = "";
 
-   if (isInitialLoginStudent) {
-      if (tabName === 'personal') {
-         url = '/Student/PersonalDetails';
-      } else if (tabName === 'academic') {
-         url = '/Student/AcademicDetails';
-      }
-   } else {
-      if (tabName === 'personal') {
-         url = '/Student/GetPersonalDetails';
-      } else if (tabName === 'academic') {
-         url = '/Student/GetAcademicDetails';
-      }
-   }
+  if (isInitialLoginStudent) {
+    if (tabName === "personal") {
+      url = "/Student/PersonalDetails";
+    } else if (tabName === "academic") {
+      url = "/Student/AcademicDetails";
+    }
+  } else {
+    if (tabName === "personal") {
+      url = "/Student/GetPersonalDetails";
+    } else if (tabName === "academic") {
+      url = "/Student/GetAcademicDetails";
+    }
+  }
 
-   $('#tabContent').html('<div class="text-center my-3">Loading...</div>');
+  $("#tabContent").html('<div class="text-center my-3">Loading...</div>');
 
-   $.ajax({
-      url: url,
-      type: 'GET',
-      success: function (data) {
-         console.log(data)
-         $('#tabContent').html(data);
-         if (tabName === 'academic') {
-            GetDepartmentsList();
-         }
-      },
-      error: function (xhr, status, error) {
-         console.error("Error loading " + tabName + " tab:", error);
-         $('#tabContent').html('<div class="text-danger">Error loading tab content.</div>');
+  $.ajax({
+    url: url,
+    type: "GET",
+    success: function (data) {
+      console.log(data);
+      $("#tabContent").html(data);
+      if (tabName === "academic") {
+        GetDepartmentsList();
       }
-   });
+    },
+    error: function (xhr, status, error) {
+      console.error("Error loading " + tabName + " tab:", error);
+      $("#tabContent").html(
+        '<div class="text-danger">Error loading tab content.</div>'
+      );
+    },
+  });
 }
 
 function IsInitialLoginStudent() {
-   $.ajax({
-      url: "/Student/CheckStudentProgress",
-      type: "GET",
-      data: {},
-      success: function (data) {
-         const isInitialLoginStudent = data.initialLogin;
-         console.log("Initial Login:", isInitialLoginStudent);
+  $.ajax({
+    url: "/Student/CheckStudentProgress",
+    type: "GET",
+    data: {},
+    success: function (data) {
+      const isInitialLoginStudent = data.initialLogin;
+      console.log("Initial Login:", isInitialLoginStudent);
 
-         if (isInitialLoginStudent === true) {
-            RenderStudentDetailsEditPartialView();
-            console.log("The main partial view will be rendered")
-         } else {
-            RenderStudentDetailsPartialView();
-         }
-      },
-      error: function (xhr, status, error) {
-         console.error("Error checking student progress", error);
-      },
-   });
+      if (isInitialLoginStudent === true) {
+        RenderStudentDetailsEditPartialView();
+        console.log("The main partial view will be rendered");
+      } else {
+        RenderStudentDetailsPartialView();
+      }
+    },
+    error: function (xhr, status, error) {
+      console.error("Error checking student progress", error);
+    },
+  });
 }
 
 function RenderStudentDetailsEditPartialView() {
-   $.ajax({
-      url: "/Student/UpdateStudentDetails",
-      type: "GET",
-      data: {},
-      success: function (data) {
-         $("#StudentMain").html(data);
-         loadTabContent('personal');
-      },
-      error: function (xhr, status, error) {
-      },
-   });
+  $.ajax({
+    url: "/Student/UpdateStudentDetails",
+    type: "GET",
+    data: {},
+    success: function (data) {
+      $("#StudentMain").html(data);
+      loadTabContent("personal");
+    },
+    error: function (xhr, status, error) {},
+  });
 }
 
 function RenderUpdateStudentDetailsEditPartialView() {
-   $.ajax({
-      url: "/Student/UpdateStudentDetails",
-      type: "GET",
-      data: {},
-      success: function (data) {
-         $("#StudentMain").html(data);
-         loadTabContent('personal');
-      },
-      error: function (xhr, status, error) {
-      },
-   });
+  $.ajax({
+    url: "/Student/UpdateStudentDetails",
+    type: "GET",
+    data: {},
+    success: function (data) {
+      $("#StudentMain").html(data);
+      loadTabContent("personal");
+    },
+    error: function (xhr, status, error) {},
+  });
 }
 
 function RenderStudentDetailsPartialView() {
-   $.ajax({
-      url: "/Student/GetStudentData",
-      type: "GET",
-      data: {},
-      success: function (data) {
-         $("#StudentMain").html(data);
-      },
-      error: function (xhr, status, error) {
-      },
-   });
+  $.ajax({
+    url: "/Student/GetStudentData",
+    type: "GET",
+    data: {},
+    success: function (data) {
+      $("#StudentMain").html(data);
+    },
+    error: function (xhr, status, error) {},
+  });
 }
 
 function GetDepartmentsList() {
-   $.ajax({
-      url: "/Student/GetDepartments",
-      type: "GET",
-      success: function (data) {
-         let selectHtml = $("#selectDepartmentStudent");
-         selectHtml.empty(); 
+  $.ajax({
+    url: "/Student/GetDepartments",
+    type: "GET",
+    success: function (data) {
+      let selectHtml = $("#selectDepartmentStudent");
+      selectHtml.empty();
 
-         selectHtml.append('<option value="">Select Department</option>');
+      selectHtml.append('<option value="">Select Department</option>');
 
-         data.departments.forEach(dept => {
-            selectHtml.append(`<option value="${dept.id}">${dept.name}</option>`);
-         });
-         if (!isInitialLoginStudent) {
-            GetDepartmentIdForStudent();
-         }
-      },
-      error: function () {
-         console.error('Failed to fetch department list');
+      data.departments.forEach((dept) => {
+        selectHtml.append(`<option value="${dept.id}">${dept.name}</option>`);
+      });
+      if (!isInitialLoginStudent) {
+        GetDepartmentIdForStudent();
       }
-   });
+    },
+    error: function () {
+      console.error("Failed to fetch department list");
+    },
+  });
 }
-
 
 function GetDepartmentIdForStudent() {
-   $.ajax({
-      url: "/Student/GetDepartmentForStudent",
-      type: "GET",
-      success: function (data) {
-         console.log(data)
-         let selectHtml = $("#selectDepartmentStudent");
-         selectHtml.val(data.departmentId);
-      },
-      error: function () {
-         console.error('Failed to fetch department list');
-      }
-   });
+  $.ajax({
+    url: "/Student/GetDepartmentForStudent",
+    type: "GET",
+    success: function (data) {
+      console.log(data);
+      let selectHtml = $("#selectDepartmentStudent");
+      selectHtml.val(data.departmentId);
+    },
+    error: function () {
+      console.error("Failed to fetch department list");
+    },
+  });
 }
 
-
 function LoadUpdateStudentsPartialView() {
-   $.ajax({
-      url: "/Student/GetStudentData",
-      type: "GET",
-      data: {},
-      success: function (data) {
-         $("#StudentMain").html(data);
-         console.log(data)
-         loadTabContent('personal');
-      },
-      error: function (xhr, status, error) {
-      },
-   });
+  $.ajax({
+    url: "/Student/GetStudentData",
+    type: "GET",
+    data: {},
+    success: function (data) {
+      $("#StudentMain").html(data);
+      console.log(data);
+      loadTabContent("personal");
+    },
+    error: function (xhr, status, error) {},
+  });
 }
 
 // $(document).on('click', ".product-addedit", function (e) {
@@ -264,7 +263,6 @@ function LoadUpdateStudentsPartialView() {
 //     let productAddEditForm = $("#ProductAddEditForm");
 //     $.validator.unobtrusive.parse(productAddEditForm);
 //     let ProductAddEditFormData = new FormData(productAddEditForm[0]);
-
 
 //     for (let pair of ProductAddEditFormData) {
 //       if (pair[0] == "Category") {
@@ -316,7 +314,7 @@ function LoadUpdateStudentsPartialView() {
 //                 }
 //                 console.log("Tab clicked:", targetId);
 // console.log("Loading URL:", url);
-//             }); 
+//             });
 
 // @section Scripts {
 //     <script>

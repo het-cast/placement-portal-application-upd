@@ -5720,11 +5720,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
+      "projectUniqueName": "C:\\Users\\pcq16\\Downloads\\PlacementPortal 10.06\\PlacementPortal 10.06\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
       "projectName": "PlacementPortal.Web",
-      "projectPath": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
+      "projectPath": "C:\\Users\\pcq16\\Downloads\\PlacementPortal 10.06\\PlacementPortal 10.06\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
       "packagesPath": "C:\\Users\\pcq16\\.nuget\\packages\\",
-      "outputPath": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\",
+      "outputPath": "C:\\Users\\pcq16\\Downloads\\PlacementPortal 10.06\\PlacementPortal 10.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\pcq16\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -5739,8 +5739,8 @@
         "net7.0": {
           "targetAlias": "net7.0",
           "projectReferences": {
-            "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj": {
-              "projectPath": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj"
+            "C:\\Users\\pcq16\\Downloads\\PlacementPortal 10.06\\PlacementPortal 10.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj": {
+              "projectPath": "C:\\Users\\pcq16\\Downloads\\PlacementPortal 10.06\\PlacementPortal 10.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj"
             }
           }
         }

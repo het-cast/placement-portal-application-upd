@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0/J0NpQ3qq0DQA7ki53QyW9EaSTKToEmx2XqQfjyrJaOQ/SEv/UwZ6eDrautRLbEAnBu9PhBxFZMzo4hNXoBPQ==",
+  "dgSpecHash": "XEnBu/SOkH0JV+U4Ijxs7WNKBSBtVV5gCq/EOfulpyePjUVYqNaknbIb32r5UBOG3qtGS71NAjXubS6WtI60Ig==",
   "success": true,
-  "projectFilePath": "D:\\Tatvasoft\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj",
+  "projectFilePath": "C:\\Users\\pcq16\\Downloads\\PlacementPortal 10.06\\PlacementPortal 10.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\pcq16\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\pcq16\\.nuget\\packages\\microsoft.entityframeworkcore\\7.0.5\\microsoft.entityframeworkcore.7.0.5.nupkg.sha512",
