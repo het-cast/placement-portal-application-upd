@@ -66,17 +66,65 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
-    public GenericReturnDTO AddRange(List<T> entity)
+    public GenericReturnDTO Remove(T entity){
+        try{
+            _dbSet.Remove(entity);
+            _context.SaveChanges();
+            return new GenericReturnDTO
+            {
+                Success = true,
+                Message = "Entity Updated Successfully",
+                Data = entity
+            };
+        }
+        catch(Exception Ex)
+        {
+            return new GenericReturnDTO
+            {
+                Success = false,
+                Message = Ex.Message
+            };
+        }
+    }
+
+    // public GenericReturnDTO SoftDelete(T entity){
+
+    // }
+
+    public GenericReturnDTO AddRange(List<T> entities)
     {
         try
         {
-            _dbSet.AddRange(entity);
+            _dbSet.AddRange(entities);
             _context.SaveChanges();
             return new GenericReturnDTO
             {
                 Success = true,
                 Message = "Entities Added Successfully",
-                Data = entity
+                Data = entities
+            };
+        }
+        catch (Exception Ex)
+        {
+            return new GenericReturnDTO
+            {
+                Success = false,
+                Message = Ex.Message
+            };
+        }
+    }
+
+    public GenericReturnDTO UpdateRange(List<T> entities)
+    {
+        try
+        {
+            _dbSet.UpdateRange(entities);
+            _context.SaveChanges();
+            return new GenericReturnDTO
+            {
+                Success = true,
+                Message = "Entities Added Successfully",
+                Data = entities
             };
         }
         catch (Exception Ex)

@@ -12,11 +12,14 @@ $(document).on("click", "#PasswordToggle", function () {
 
 $(document).on("click", "#LoginSubmit", function (e) {
   e.preventDefault();
-  // let rememberMe = CheckRememberMe();
+  let rememberMe = CheckRememberMe();
+
 
   let loginForm = $("#loginSubmitForm");
   $.validator.unobtrusive.parse(loginForm);
   let formData = new FormData(loginForm[0]);
+
+  formData.append("rememberMe", rememberMe);
 
   for (let [key, value] of formData.entries()) {
     console.log(`${key}: ${value}`);
@@ -29,6 +32,12 @@ $(document).on("click", "#LoginSubmit", function (e) {
     AuthenticateUser(formData);
   }
 });
+
+function CheckRememberMe(){
+  let rememberMe = $("#RememberMe").prop("checked");
+  return rememberMe;
+}
+
 
 function AuthenticateUser(formData) {
   $.ajax({

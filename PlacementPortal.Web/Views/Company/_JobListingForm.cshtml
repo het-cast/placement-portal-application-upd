@@ -3,10 +3,14 @@
     <div style="margin: 20px;">
         <div class="w-100 d-flex justify-content-around mb-4">
             <h4>Add Job Listings</h4>
-            <div>
+            <div class="d-flex gap-3 flex-wrap mb-2">
                 <button id="addNewJobListing" class="btn" style="background-color: aqua;">
                     Add Listing
                 </button>
+                <button id="companyListingsNavigation" class="jobs-button d-flex justify-content-end" type="button">
+                    Go to Home
+                </button>
+
             </div>
         </div>
         <form id="CompanyProfileForm">
@@ -38,9 +42,9 @@
                     </div>
                     <div class="col">
                         <div class="form-floating mb-1">
-                            <input type="text" class="form-control" id="minimumBacksAllowed"
+                            <input type="text" class="form-control" id="maximumBacksAllowed"
                                 placeholder="Enrollment Number : ">
-                            <label for="enrollmentNumber">Min. Backlogs</label>
+                            <label for="enrollmentNumber">Max. Backlogs</label>
                             <span class="text-danger"></span>
                         </div>
                     </div>
@@ -106,7 +110,7 @@
             </div>
 
             <div class="d-grid mt-4">
-                <button type="submit" class="btn btn-success" id="saveJobProfiles">Save Job Profiles</button>
+                <button type="submit" class="btn btn-success" id="saveJobProfiles" data-submittype="Add">Save Job Profiles</button>
             </div>
         </form>
     </div>

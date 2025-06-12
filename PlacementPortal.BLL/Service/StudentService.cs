@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.DAL.Models;
@@ -11,11 +12,13 @@ public class StudentService : IStudentService
 
     private IJWTService _jWTService;
 
-    public StudentService(IUnitOfWork unitOfWork, IJWTService jWTService)
+    private readonly IHttpContextAccessor _httpContextAccessor;
+
+    public StudentService(IUnitOfWork unitOfWork, IJWTService jWTService, IHttpContextAccessor httpContextAccessor)
     {
         _unitOfWork = unitOfWork;
         _jWTService = jWTService;
-
+        _httpContextAccessor = httpContextAccessor;
     }
 
     public bool CheckIfUserPerformInititalLogin(string token)
@@ -38,7 +41,7 @@ public class StudentService : IStudentService
     {
         var studentPersonalDetails = _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.User.Email.ToLower().Trim() == email.ToLower().Trim());
         UserDetailsDTO userDetails = new UserDetailsDTO();
-        
+
         if (retrievalForm == "Register")
         {
             userDetails = new UserDetailsDTO
@@ -51,7 +54,8 @@ public class StudentService : IStudentService
                 // Address = studentPersonalDetails.Address ?? 
             };
         }
-        else {
+        else
+        {
             userDetails = new UserDetailsDTO
             {
                 FirstName = studentPersonalDetails.FirstName,
@@ -69,19 +73,21 @@ public class StudentService : IStudentService
 
 
 
-    public StudentAcademicDetailsDTO GetStudentDetails(string email){
+    public StudentAcademicDetailsDTO GetStudentDetails(string email)
+    {
         var existingStudent = _unitOfWork.AuthenticationRepository
             .GetFirstOrDefault(sd => sd.Email.ToLower().Trim() == email.ToLower().Trim());
 
-        if(existingStudent == null){
+        if (existingStudent == null)
+        {
             return new StudentAcademicDetailsDTO();
         }
 
-         var existingAcademicDetails = _unitOfWork.StudentDetailRepository
-                .GetFirstOrDefault(a => existingStudent.Id == a.StudentId);
-        
-         StudentAcademicDetailsDTO studentDetails = new()
-         {
+        var existingAcademicDetails = _unitOfWork.StudentDetailRepository
+               .GetFirstOrDefault(a => existingStudent.Id == a.StudentId);
+
+        StudentAcademicDetailsDTO studentDetails = new()
+        {
             EnrollementNumber = (long)existingAcademicDetails.EnrollmentNumber,
             EnrollmentYear = existingAcademicDetails.EnrollmentYear,
             SscBoard = existingAcademicDetails.SscBoard,
@@ -95,8 +101,8 @@ public class StudentService : IStudentService
             DepartmentId = existingAcademicDetails.Branch,
             PendingBacklog = (int)existingAcademicDetails.PendingBacklog,
             CpiDiploma = existingAcademicDetails.CpiDiploma,
-         };
-        
+        };
+
         return studentDetails;
 
 
@@ -287,7 +293,8 @@ public class StudentService : IStudentService
         return result;
     }
 
-    public StudentViewModel GetCompleteStudentDetails(string email){
+    public StudentViewModel GetCompleteStudentDetails(string email)
+    {
         var studentAcademicDetails = GetStudentDetails(email);
         var personalDetails = GetUserDetails(email, "details");
         StudentViewModel student = new()
@@ -334,4 +341,60 @@ public class StudentService : IStudentService
         result.Message = "User Details added";
         return result;
     }
+
+    public OperationStatusViewModel AddResume(ResumeUploadDTO resumeUpload)
+    {
+        OperationStatusViewModel result = new OperationStatusViewModel();
+        result.Success = false;
+
+        var token = _httpContextAccessor.HttpContext.Request.Cookies["AuthToken"];
+
+        var (email, role) = _jWTService.ValidateToken(token);
+
+        var student = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => email.ToLower().Trim() == u.Email.ToLower().Trim());
+
+        if (student == null)
+        {
+            result.Message = "Resume not added Successfully";
+        }
+
+        var existingResumeForStudent = _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.StudentId == student.Id);
+
+        var taskResult = new GenericReturnDTO();
+
+        if (existingResumeForStudent == null)
+        {
+            var resumeToBeAdded = new Resume
+            {
+                StudentId = student.Id,
+                ResumeFileUrl = resumeUpload.ResumePath,
+                ResumeName = resumeUpload.OriginalFileName,
+            };
+
+            taskResult = _unitOfWork.ResumeRepository.Add(resumeToBeAdded);
+        }
+        else
+        {
+            existingResumeForStudent.ResumeFileUrl = resumeUpload.ResumePath;
+            existingResumeForStudent.StudentId = student.Id;
+            existingResumeForStudent.ResumeName = resumeUpload.OriginalFileName;
+
+            taskResult = _unitOfWork.ResumeRepository.Update(existingResumeForStudent);
+        }
+
+        if (taskResult.Success)
+        {
+            result.Success = true;
+            result.Message = "Resume added Successfully";
+            return result;
+        }
+
+        result.Message = "Resume not added Successfully";
+        return result;
+    }
+
+    // public OperationStatusViewModel UpdateCompanyProfile(CompanyProfileDTO companyProfile)
+    // {
+    //     throw new NotImplementedException();
+    // }
 }

@@ -54,6 +54,16 @@ $(document).on("click", "#StudentAcadmicDetailsFormSubmit", function (e) {
   }
 });
 
+// $(document).on('click', '#addResumeUpload', function (e) {
+//   e.preventDefault();
+//   let studentAcademicDetailsStudentForm = $("#StudentAcadmicDetailsForm");
+//   $.validator.unobtrusive.parse(studentAcademicDetailsStudentForm);
+//   let studentAcademicDetailsStudentFormData = new FormData(
+//     studentAcademicDetailsStudentForm[0]
+//   );
+//   console.log("Hello Hello you have clicked the upload resume button")
+// })
+
 $(document).on("click", "#navigateToUpdateStudent", function (e) {
   e.preventDefault();
   console.log("Go to update");
@@ -65,6 +75,27 @@ $(document).on("click", "#navigateToStudentDetails", function (e) {
   console.log("Go back to student details");
   RenderStudentDetailsPartialView();
 });
+
+function AddResume(resumeFormData) {
+  $.ajax({
+    url: "/Student/UploadResume",
+    type: "POST",
+    data: resumeFormData,
+    processData: false,
+    contentType: false,
+    success: function (response) {
+      if (response.success) {
+        toastr.success(response.message);
+        loadTabContent(academic);
+      } else {
+        toastr.error(response.message);
+      }
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
+}
 
 function AddStudentPersonalDetails(personalDetailsStudentFormData) {
   $.ajax({
@@ -176,7 +207,7 @@ function RenderStudentDetailsEditPartialView() {
       $("#StudentMain").html(data);
       loadTabContent("personal");
     },
-    error: function (xhr, status, error) {},
+    error: function (xhr, status, error) { },
   });
 }
 
@@ -189,7 +220,7 @@ function RenderUpdateStudentDetailsEditPartialView() {
       $("#StudentMain").html(data);
       loadTabContent("personal");
     },
-    error: function (xhr, status, error) {},
+    error: function (xhr, status, error) { },
   });
 }
 
@@ -201,7 +232,7 @@ function RenderStudentDetailsPartialView() {
     success: function (data) {
       $("#StudentMain").html(data);
     },
-    error: function (xhr, status, error) {},
+    error: function (xhr, status, error) { },
   });
 }
 
@@ -253,7 +284,7 @@ function LoadUpdateStudentsPartialView() {
       console.log(data);
       loadTabContent("personal");
     },
-    error: function (xhr, status, error) {},
+    error: function (xhr, status, error) { },
   });
 }
 

@@ -17,4 +17,8 @@ public interface IStudentService
     StudentAcademicDetailsDTO GetStudentDetails(string email);
 
     StudentViewModel GetCompleteStudentDetails(string email);
+
+    OperationStatusViewModel AddResume(ResumeUploadDTO resumeUpload);
+
+    // OperationStatusViewModel UpdateCompanyProfile(CompanyProfileDTO companyProfile);
 }

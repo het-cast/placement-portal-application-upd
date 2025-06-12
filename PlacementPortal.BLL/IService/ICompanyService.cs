@@ -9,9 +9,17 @@ public interface ICompanyService
 
   GenericReturnDTO AddCompanyProfile(CompanyProfileDTO companyProfile);
 
+  OperationStatusViewModel UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId);
+
   OperationStatusViewModel AddJobListings(List<CompanyJobListingDTO> jobListings);
+
+  OperationStatusViewModel UpdateJobListings(List<CompanyJobListingDTO> jobListings);
 
   CompanyProfileDTO GetCompanyDetailById(int companyId);
 
   PaginationDTO<CompanyJobListingDTO> GetCompanyJobListingsPaginated(int companyId, int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder);
+
+  List<CompanyJobListingDTO> GetCompanyJobListings(int companyId);
+
+  
 }

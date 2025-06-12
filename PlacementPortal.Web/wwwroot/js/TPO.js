@@ -19,7 +19,7 @@ const jobListingFormTemplate = `
                                     <option value="TEXTILE">Textile</option>
 
                                 </select>
-                                <label for="selectSSCBoardStudent">Job Domain / Industry</label>
+                                <label for="selectSSCBoardStudent">Domain</label>
                                 <span class="text-danger"></span>
                             </div>
                     </div>
@@ -71,9 +71,14 @@ $(document).ready(function () {
   GetCompaniesList();
 });
 
-
 $(document).on("click", ".delete-job-profile", function () {
   console.log("You have clicked on delete icon");
+  $(this).closest(".job-profile-row").remove();
+});
+
+$(document).on("click", ".delete-job-profile-update", function () {
+  console.log("You have clicked on delete icon for this update thing");
+
   $(this).closest(".job-profile-row").remove();
 });
 
@@ -84,8 +89,6 @@ $(document).on("click", "#companyProfileFormNavigation", function () {
 
 $(document).on("click", "#SaveCompanyAndNavigateJob", function (e) {
   e.preventDefault();
-  //   CompanyProfileAddedId = SaveCompanyProfileDetails();
-
   console.log("Company profile form was submitted");
   let companyProfileForm = $("#CompanyProfileForm");
   $.validator.unobtrusive.parse(companyProfileForm);
@@ -112,7 +115,7 @@ $(document).on("click", "#saveJobProfiles", function (e) {
   const applicationStartDate = $("#applicationStartDate").val();
   const applicationEndDate = $("#applicationEndDate").val();
   const minCgpaRequired = parseFloat($("#minimumCGPAReq").val());
-  const maxBacklogsAllowed = parseInt($("#minimumBacksAllowed").val());
+  const maxBacklogsAllowed = parseInt($("#maximumBacksAllowed").val());
 
   // Validating general form fields
   if (!applicationStartDate || !applicationEndDate || isNaN(minCgpaRequired) || isNaN(maxBacklogsAllowed)) {
@@ -185,22 +188,12 @@ $(document).on("click", "#saveJobProfiles", function (e) {
 
   console.log("Prepared Job Listings: ", jobListings);
 
-  $.ajax({
-    url: "/TPO/AddJobListings",
-    method: "POST",
-    data: JobProfileData,
-    success: function (response) {
-      if (response.success) {
-        toastr.success("Job listings saved successfully.");
-        // Optional: Reset form
-      } else {
-        toastr.error(response.message || "Failed to save listings.");
-      }
-    },
-    error: function () {
-      toastr.error("An error occurred while saving job listings.");
-    },
-  });
+  if ($(this).attr("data-submittype") == "Add") {
+    AddJobProfiles(JobProfileData);
+  }
+  else {
+    UpdateJobProfiles(JobProfileData);
+  }
 });
 
 $(document).on("click", "#updateCompanyProfile", function (e) {
@@ -213,6 +206,272 @@ $(document).on("click", "#updateCompanyProfile", function (e) {
   RenderUpdateCompanyProfileForm(companyId);
 });
 
+$(document).on("click", "#updateCompanyProfileSubmit", function (e) {
+  e.preventDefault();
+  const companyId = $(this).attr("data-companyid");
+  let companyProfileForm = $("#CompanyProfileForm");
+  $.validator.unobtrusive.parse(companyProfileForm);
+  let companyProfileFormData = new FormData(companyProfileForm[0]);
+  companyProfileFormData.append("companyId", companyId);
+
+  for (let pair of companyProfileFormData) {
+    console.log(pair);
+  }
+
+  if (companyProfileForm.valid()) {
+    console.log("Company Profile form was validated");
+    UpdateCompanyProfileDetails(companyProfileFormData);
+  }
+});
+
+$(document).on("click", "#updateCompanyJobListings", async function () {
+  const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
+  console.log(companyIdToBeUpdated);
+  console.log(typeof (companyIdToBeUpdated));
+  RenderCompanyJobListingsForm();
+  const data = await GetJobListingByCompanyData(companyIdToBeUpdated);
+  await UpdateListingsFormWithData(data);
+})
+
+function AddJobProfiles(JobProfileData) {
+  $.ajax({
+    url: "/Company/AddJobListings",
+    method: "POST",
+    data: JobProfileData,
+    success: function (response) {
+      if (response.success) {
+        GetCompaniesList();
+      } else {
+        toastr.error(response.message || "Failed to save listings.");
+      }
+    },
+    error: function () {
+      toastr.error("An error occurred while saving job listings.");
+    },
+  });
+}
+
+function UpdateJobProfiles(JobProfileData) {
+  $.ajax({
+    url: "/Company/UpdateJobListings",
+    method: "POST",
+    data: JobProfileData,
+    success: function (response) {
+      if (response.success) {
+        toastr.success("Job listings Updated successfully.");
+        ResetStorageandRenderInitialView();
+        // Optional: Reset form
+      } else {
+        toastr.error(response.message || "Failed to save listings.");
+      }
+    },
+    error: function () {
+      toastr.error("An error occurred while saving job listings.");
+    },
+  });
+}
+
+function SaveCompanyProfileDetails(companyProfileFormData) {
+  $.ajax({
+    url: "/Company/AddComapanyProfile",
+    type: "POST",
+    data: companyProfileFormData,
+    processData: false,
+    contentType: false,
+    success: function (response) {
+      if (response.success) {
+        toastr.success(response.message);
+        CompanyProfileAddedId = response.companyId;
+        console.log(`Company added and its id is : ${CompanyProfileAddedId}`);
+        RenderCompanyJobListingsForm();
+      } else {
+        toastr.error(response.message);
+      }
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
+}
+
+function UpdateCompanyProfileDetails(companyProfileFormData) {
+  $.ajax({
+    url: "/Company/UpdateCompanyProfile",
+    type: "POST",
+    data: companyProfileFormData,
+    processData: false,
+    contentType: false,
+    success: function (response) {
+      if (response.success) {
+        toastr.success(response.message);
+        ResetStorageandRenderInitialView();
+        // GetCompaniesList();
+      } else {
+        toastr.error(response.message);
+      }
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
+}
+
+$(document).on("click", "#addNewJobListing", function () {
+  console.log(`New Job Listing has to be added`);
+  $("#companyProfileFormRows").append(jobListingFormTemplate);
+});
+
+function RenderCompanyLists() {
+  console.log("ewr");
+  $.ajax({
+    url: "/Company/RenderCompaniesList",
+    type: "GET",
+    success: function (data) {
+      $("#TPOMainContainer").html(data);
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
+}
+
+function RenderCompanyProfileForm() {
+  console.log("ewr");
+  $.ajax({
+    url: "/Company/RenderCompanyProfileForm",
+    type: "GET",
+    success: function (data) {
+      $("#TPOMainContainer").html(data);
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
+}
+
+function RenderUpdateCompanyProfileForm(companyId) {
+  console.log(`Updating has to have take place`);
+  $.ajax({
+    url: "/Company/RenderUpdateCompanyProfile",
+    data: {
+      CompanyId: companyId
+    },
+    type: "GET",
+    success: function (data) {
+      $("#TPOMainContainer").html(data);
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
+}
+
+function RenderCompanyJobListingsForm() {
+  $.ajax({
+    url: "/Company/RenderJobListingForm",
+    type: "GET",
+    success: function (data) {
+      $("#TPOMainContainer").html(data);
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
+}
+
+function GetJobListingsByCompany(companyId) {
+  console.log(`The coimpany id is ${companyId}`)
+  return new Promise((resolve, reject) => {
+    $.ajax({
+      url: "/Company/GetJobListings",
+      type: "POST",
+      data: { companyId: companyId },
+      success: function (data) {
+        resolve(data);
+      },
+      error: function (xhr, status, error) {
+        reject(0);
+      },
+    });
+  })
+};
+
+async function GetJobListingByCompanyData(companyId) {
+  const jsonData = await GetJobListingsByCompany(companyId);
+  return companyId == 0 ? null : jsonData.data;
+}
+
+async function UpdateListingsFormWithData(data) {
+
+  const jobListings = data;
+  console.log("This function was called");
+  console.log(data)
+  await $('#applicationEndDate').val(data[0].applicationEndDate);
+  $('#applicationStartDate').val(data[0].applicationStartDate);
+  $('#minimumCGPAReq').val(data[0].minCgpaRequired);
+  $('#maximumBacksAllowed').val(data[0].maxBacklogsAllowed);
+
+  jobListings.forEach((job, index) => {
+    const rowHtml = `
+    <div class="row row-cols-5 mb-3 job-profile-row" data-uniquekey="${job.uniqueGeneratedKey}"> 
+      <div class="col-12 col-md mb-2 mb-md-0">
+        <div class="form-floating mb-1">
+          <select class="form-select" name="jobDomain">
+            <option value="">Select Job Domain / Industry</option>
+            <option value="IT" ${job.jobDomain === "IT" ? "selected" : ""}>Computer Science</option>
+            <option value="ECE" ${job.jobDomain === "ECE" ? "selected" : ""}>Electronics and Comm.</option>
+            <option value="MECH" ${job.jobDomain === "MECH" ? "selected" : ""}>Mechanical Engg.</option>
+            <option value="ELECTRICAL" ${job.jobDomain === "ELECTRICAL" ? "selected" : ""}>Electrical Engg.</option>
+            <option value="AUTOMOBILE" ${job.jobDomain === "AUTOMOBILE" ? "selected" : ""}>Automobile</option>
+            <option value="PRINTING" ${job.jobDomain === "PRINTING" ? "selected" : ""}>Printing</option>
+            <option value="CIVIL" ${job.jobDomain === "CIVIL" ? "selected" : ""}>Civil</option>
+            <option value="TEXTILE" ${job.jobDomain === "TEXTILE" ? "selected" : ""}>Textile</option>
+          </select>
+          <label>Domain</label>
+        </div>
+      </div>
+
+      <div class="col-12 col-md mb-2 mb-md-0">
+        <div class="form-floating mb-1">
+          <input type="text" class="form-control" name="jobProfile" value="${job.jobProfie}" />
+          <label>Job Profile</label>
+        </div>
+      </div>
+
+      <div class="col-12 col-md mb-2 mb-md-0">
+        <div class="form-floating mb-1">
+          <input type="text" class="form-control" name="minSalary" value="${job.minimumSalary}" />
+          <label>Min. Salary</label>
+        </div>
+      </div>
+
+      <div class="col-12 col-md mb-2 mb-md-0">
+        <div class="form-floating mb-1">
+          <input type="text" class="form-control" name="maxSalary" value="${job.maximumSalary}" />
+          <label>Max. Salary</label>
+        </div>
+      </div>
+
+      <div class="col-12 col-md mb-2 mb-md-0">
+        <div class="form-floating mb-1">
+          <input type="text" class="form-control" name="salaryUnit" value="${job.salaryUnit}" />
+          <label>Salary Unit</label>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center" style="width: 50px;">
+        <button class="btn delete-job-profile-update" type="button">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </div>
+    </div>
+    `;
+    $('#companyProfileFormRows').append(rowHtml);
+  });
+  $('#saveJobProfiles').attr("data-submittype", 'Update');
+
+
+}
 
 // $(document).on("click", "#saveJobProfiles", function (e) {
 //   e.preventDefault();
@@ -301,92 +560,3 @@ $(document).on("click", "#updateCompanyProfile", function (e) {
 //     },
 //   });
 // });
-
-function SaveCompanyProfileDetails(companyProfileFormData) {
-  $.ajax({
-    url: "/TPO/AddComapanyProfile",
-    type: "POST",
-    data: companyProfileFormData,
-    processData: false,
-    contentType: false,
-    success: function (response) {
-      if (response.success) {
-        toastr.success(response.message);
-        CompanyProfileAddedId = response.companyId;
-        // console.log(response);
-        console.log(`Company added and its id is : ${CompanyProfileAddedId}`);
-        RenderCompanyJobListingsForm();
-      } else {
-        toastr.error(response.message);
-      }
-    },
-    error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
-    },
-  });
-}
-
-$(document).on("click", "#addNewJobListing", function () {
-  console.log(`New Job Listing has to be added`);
-  $("#companyProfileFormRows").append(jobListingFormTemplate);
-});
-
-function RenderCompanyLists() {
-  console.log("ewr");
-  $.ajax({
-    url: "/TPO/RenderCompaniesList",
-    type: "GET",
-    success: function (data) {
-      $("#TPOMainContainer").html(data);
-    },
-    error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
-    },
-  });
-}
-
-function RenderCompanyProfileForm() {
-  console.log("ewr");
-  $.ajax({
-    url: "/TPO/RenderCompanyProfileForm",
-    type: "GET",
-    success: function (data) {
-      $("#TPOMainContainer").html(data);
-    },
-    error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
-    },
-  });
-}
-
-function RenderUpdateCompanyProfileForm(companyId) {
-  console.log(`Updating has to have take place`);
-  $.ajax({
-    url: "/TPO/RenderUpdateCompanyProfile",
-    data: {
-      CompanyId: companyId
-    },
-    type: "GET",
-    success: function (data) {
-      // console.log(data);
-      $("#TPOMainContainer").html(data);
-      toastr.success("It should have been added")
-    },
-    error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
-    },
-  });
-}
-
-function RenderCompanyJobListingsForm() {
-  $.ajax({
-    url: "/TPO/RenderJobListingForm",
-    type: "GET",
-    success: function (data) {
-      $("#TPOMainContainer").html(data);
-    },
-    error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
-    },
-  });
-}

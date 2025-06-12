@@ -20,6 +20,8 @@ public interface IGenericRepository<T> where T : class
 
     GenericReturnDTO AddRange(List<T> entity);
 
+    GenericReturnDTO UpdateRange(List<T> entities);
+
     // Complex generics
     (int, List<TResult>) GetListPaginated<TResult>(
                                             Expression<Func<T, bool>> expression,

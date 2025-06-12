@@ -13,8 +13,36 @@
                         <button class="btn btn-secondary form-tab-student" id="btn-academic"
                             data-tab="academic">Academic Details</button>
                     </div>
+
                     <div>
-                        <button class="btn border-1 px-2 py-1" type="button" id="navigateToStudentDetails" style="background-color: rgb(131, 160, 255); color: white">Back to details</button>
+                        <div>
+                            <form asp-action="UploadResume" asp-controller="Student" id="addResumeForm" method="post"
+                                enctype="multipart/form-data">
+                                @* <button class="btn border-1 px-2 py-1" type="button" id=""
+                                    style="background-color: rgb(131, 160, 255); color: white">Add Resume File</button> *@
+
+                                <div class="row mb-2 position-relative">
+                                    <div class="col-12">
+                                        <div
+                                            class="mb-1 rounded form-control pt-4 pb-4 d-flex align-items-center justify-content-center ">
+                                            <label for="formfile"
+                                                class="form-label d-flex flex-column align-items-center">
+                                                <i class="fa-solid fa-upload"></i>
+                                                <span>Browse Files</span>
+                                            </label>
+                                            <input type="file" name="ResumeFile" class="form-control" />
+                                        </div>
+                                        <span id="file-name-display" class="ms-2 text-success"></span>
+                                    </div>
+                                </div>
+                                <button class="btn border-1 px-3 py-2 resume-upload-submit" type="submit" id="addResumeUpload"
+                                    style="color: rgb(131, 160, 255); background-color: white; border: 1px solid rgb(131, 160, 255); ">
+                                    Upload Resume
+                                </button>
+                            </form>
+                        </div>
+                        <button class="btn border-1 px-2 py-1" type="button" id="navigateToStudentDetails"
+                            style="background-color: rgb(131, 160, 255); color: white">Back to details</button>
                     </div>
                 </div>
 

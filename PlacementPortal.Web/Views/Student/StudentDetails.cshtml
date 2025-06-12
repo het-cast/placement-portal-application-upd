@@ -45,8 +45,22 @@
                                 type="button" role="tab">Academic Details</button>
                         </li>
                     </ul>
-                    <div>
-                        <button class="border-1 px-2 py-1" type="button" id="navigateToUpdateStudent" style="background-color: rgb(131, 160, 255); color: white">Update Profile</button>
+                    <div class="d-flex gap-3">
+                        <div >
+                            <form asp-action="UploadResume" asp-controller="Student" id="addResumeForm" method="post" enctype="multipart/form-data">
+                                <input type="file" name="ResumeFile" class="form-control" />
+                                <button class="btn border-1 px-3 py-2 resume-upload-submit" type="submit" id="addResumeUpload"
+                                    style="color: rgb(131, 160, 255); background-color: white; border: 1px solid rgb(131, 160, 255); ">
+                                    Upload Resume
+                                </button>
+                            </form>
+                        </div>
+                        <div>
+                            <button class="btn border-1 px-3 py-2" type="button" id="navigateToUpdateStudent"
+                                style="background-color: rgb(131, 160, 255); color: white">
+                                Update Profile
+                            </button>
+                        </div>
                     </div>
                 </div>
 
