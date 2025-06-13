@@ -33,7 +33,7 @@
             </div>
             @if (UserRole == RoleEnum.Student.ToString())
             {
-                <button class="btn-apply">
+                <button class="btn-apply job-listing-apply-btn" data-companyid="@listing.CompanyId" data-joblistingid="@listing.JobListingId">
                     <i class="fas fa-paper-plane"></i>
                     Apply Now
                 </button>

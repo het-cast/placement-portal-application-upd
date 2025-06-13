@@ -8,14 +8,16 @@
 @if (UserRole == RoleEnum.TPO.ToString())
 {
     <div class="w-100 d-flex justify-content-end">
-        <button class="btn border-1 px-2 py-1" type="button" id="companyProfileFormNavigation"
+        <button   class="btn border-1 px-2 py-1" type="button" id="companyProfileFormNavigation"
             style="background-color: rgb(131, 160, 255); color: white">Add Company</button>
     </div>
 }
+<!-- Accordion Button -->
+
 
 <div class="w-100 d-flex justify-content-center">
     <div class="container pb-5" id="companyListsContainer">
-        <div id="companyContainer" class="row gap-4">
+        <div id="companyContainer" class="row gap-4" style="max-height: 500px !important; overflow-y: scroll;"> 
             @foreach (var company in Model.Items)
             {
                 <div class="company-card col-sm-12 col-md-6 col-xl-4" style="height: inherit;">
@@ -77,7 +79,8 @@
                     <option value="5" selected="@(Model.PageSize == 5)">5</option>
                     <option value="10" selected="@(Model.PageSize == 10)">10</option>
                     <option value="15" selected="@(Model.PageSize == 15)">15</option>
-                    <option value="@Model.TotalRecords" selected="@(Model.PageSize == Model.TotalRecords)">All</option>
+                    <option value="@Model.TotalRecords" selected="@(Model.PageSize == Model.TotalRecords)">
+                        All</option>
                 </select>
             </div>
         </div>

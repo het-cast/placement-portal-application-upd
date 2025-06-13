@@ -16,4 +16,6 @@ public interface IUnitOfWork
 
     IResumeRepository ResumeRepository { get ;}
 
+    IJobApplicationRepository JobApplicationRepository { get ; }
+
 }

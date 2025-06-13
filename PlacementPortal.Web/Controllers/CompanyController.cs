@@ -19,6 +19,10 @@ public class CompanyController : Controller
     return View();
   }
 
+  public IActionResult RenderCompanyListMainPage(){
+    return PartialView("_CompaniesListMain");
+  }
+
   public IActionResult RenderCompanyProfileForm()
   {
     return PartialView("_AddCompanyProfile");
@@ -76,11 +80,11 @@ public class CompanyController : Controller
     return Json(new { data = data });
   }
 
-  public IActionResult GetCompaniesList(int pageSize, int currentPage, string searchKeyword, string sortColumn, string sortOrder)
+  public IActionResult GetCompaniesList(int pageSize, int currentPage, string searchKeyword, string sortColumn, string sortOrder, JobFiltersDTO jobSearchFilters)
   {
     try
     {
-      var CompanyProfiles = _companyService.GetCompanyProfilesPaginated(currentPage, pageSize, searchKeyword, "", "asc");
+      var CompanyProfiles = _companyService.GetCompanyProfilesPaginated(currentPage, pageSize, searchKeyword, "", "asc", jobSearchFilters);
       return PartialView("_CompaniesList", CompanyProfiles);
     }
     catch(Exception Ex){
@@ -89,13 +93,13 @@ public class CompanyController : Controller
     }
   }
 
-  [HttpGet]
-  public IActionResult GetJobListingsByCompany(int companyId, int pageSize, int currentPage, string searchKeyword, string sortColumn, string sortOrder)
+  
+  public IActionResult GetJobListingsByCompany(int companyId, int pageSize, int currentPage, string searchKeyword, string sortColumn, string sortOrder, JobFiltersDTO jobSearchFilters)
   {
     try
     {
 
-      var companyJobListings = _companyService.GetCompanyJobListingsPaginated(companyId, currentPage, pageSize, "", "", "asc");
+      var companyJobListings = _companyService.GetCompanyJobListingsPaginated(companyId, currentPage, pageSize, "", "", "asc", jobSearchFilters);
       return PartialView("_CompanyJobListings", companyJobListings);
     }
     catch (Exception Ex)

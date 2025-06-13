@@ -2,7 +2,7 @@ namespace PlacementPortal.DAL.ViewModels;
 
 public class PaginationDTO<T> where T : class
 {
-     public List<T>? Items { get; set; }
+    public List<T>? Items { get; set; }
 
     public int StartIndex { get; set; }
 

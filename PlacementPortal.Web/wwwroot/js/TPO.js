@@ -61,14 +61,27 @@ const jobListingFormTemplate = `
                     </div>
 `;
 
+// $(document).ready(function () {
+//   const funcName = localStorage.getItem("PartialViewFunctionName");
+//   const param = localStorage.getItem("PartialViewFunctionParams");
+
+//   if (funcName && typeof window[funcName] === "function") {
+//     window[funcName](param); // Call function dynamically
+//   }
+//   GetCompaniesList();
+// });
+
 $(document).ready(function () {
   const funcName = localStorage.getItem("PartialViewFunctionName");
   const param = localStorage.getItem("PartialViewFunctionParams");
 
+  console.log(funcName);
+  console.log(param)
+
   if (funcName && typeof window[funcName] === "function") {
-    window[funcName](param); // Call function dynamically
+      window[funcName](param); // Call function dynamically
   }
-  GetCompaniesList();
+  GetCompaniesListMain();
 });
 
 $(document).on("click", ".delete-job-profile", function () {

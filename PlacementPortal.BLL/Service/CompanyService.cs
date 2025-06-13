@@ -17,7 +17,7 @@ public class CompanyService : ICompanyService
 
     private readonly IJWTService _jWTService;
 
-    
+
 
     public CompanyService(IUnitOfWork unitOfWork, IJWTService jWTService)
     {
@@ -29,125 +29,186 @@ public class CompanyService : ICompanyService
 
     // }
 
-    public PaginationDTO<CompanyJobListingDTO> GetCompanyJobListingsPaginated(int companyId, int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder)
+    public PaginationDTO<CompanyJobListingDTO> GetCompanyJobListingsPaginated(int companyId, int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder, JobFiltersDTO jobFilters)
     {
-        Expression<Func<CompanyJobListing, bool>> filter = jl => jl.CompanyId == companyId && jl.IsDeleted == false;
-
-        if (!string.IsNullOrEmpty(searchFilter))
-        {
-            string keyword = searchFilter.ToLower();
-            filter = jl =>
-                (jl.IsDeleted == false) &&
-                (jl.JobProfile.ToLower().Contains(keyword) ||
-                    jl.JobDomain.ToLower().Contains(keyword)
-                );
-        }
-
-        Expression<Func<CompanyJobListing, object>> orderThenBy = jl => jl.Id;
-        Expression<Func<CompanyJobListing, object>> orderBy = (sortColumn?.ToLower()) switch
-        {
-            "jobDomain" => jl => jl.JobDomain,
-            "jobProfile" => jl => jl.JobProfile,
-            "createdat" => jl => jl.CreatedAt,
-            _ => jl => jl.Id,
-        };
-
-        bool isAscending = sortOrder?.ToLower() == "asc";
-
-        var (totalCount, companyJobListings) = _unitOfWork.CompanyJobListingRepository.GetListPaginated(
-            expression: filter,
-            selector: jl => new CompanyJobListingDTO
+        var (totalCount, jobListings) = _unitOfWork.CompanyJobListingRepository
+            .GetFilteredJobListings(currentPage, pageSize, searchFilter, sortColumn, sortOrder, jobFilters);
+        
+        var jobListingsDTO = jobListings.Select(x => new CompanyJobListingDTO
             {
-                CompanyId = jl.CompanyId,
-                JobDomain = jl.JobDomain,
-                JobProfie = jl.JobProfile,
-                ApplicationStartDate = jl.ApplicationStartDate,
-                ApplicationEndDate = jl.ApplicationEndDate,
-                MaximumSalary = jl.MaximumSalary,
-                MinimumSalary = jl.MinimumSalary,
-                MaxBacklogsAllowed = jl.MaxBacklogsAllowed,
-                MinCgpaRequired = jl.MinCgpaRequired,
-                UniqueGeneratedKey = jl.GeneratedKey,
-                SalaryUnit = jl.SalaryUnit
-            },
-            orderBy: orderBy,
-            orderThenBy: orderThenBy,
-            sortOrder: isAscending,
-            currentPage: currentPage,
-            pageSize: pageSize
-        );
+                JobListingId = x.Id,
+                CompanyId = x.CompanyId,
+                UniqueGeneratedKey = x.GeneratedKey,
+                JobDomain = x.JobDomain,
+                JobProfie = x.JobProfile,
+                ApplicationStartDate = x.ApplicationStartDate,
+                ApplicationEndDate = x.ApplicationEndDate,
+                MinCgpaRequired = x.MinCgpaRequired ?? 0,
+                MaxBacklogsAllowed = x.MaxBacklogsAllowed ?? 0,
+                MinimumSalary = x.MinimumSalary ?? 0,
+                MaximumSalary = x.MaximumSalary ?? 0,
+                SalaryUnit = x.SalaryUnit
+            }).ToList();
 
         return new PaginationDTO<CompanyJobListingDTO>
         {
-            Items = companyJobListings,
+            Items = jobListingsDTO,
             TotalPages = (int)Math.Ceiling((double)totalCount / pageSize),
             TotalRecords = totalCount,
             PageSize = pageSize,
-            CurrentPage = currentPage
+            CurrentPage = currentPage,
+            StartIndex = (currentPage-1) * pageSize + 1,
+            EndIndex = (currentPage-1) * pageSize + jobListings.Count
         };
     }
 
-    public PaginationDTO<CompanyProfileDTO> GetCompanyProfilesPaginated(int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder)
+
+    // public PaginationDTO<CompanyJobListingDTO> GetCompanyJobListingsPaginated(int companyId, int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder, JobFiltersDTO jobFilters)
+    // {
+    //     Expression<Func<CompanyJobListing, bool>> filter = jl => jl.CompanyId == companyId && jl.IsDeleted == false;
+
+    //     if (!string.IsNullOrEmpty(searchFilter))
+    //     {
+    //         string keyword = searchFilter.ToLower();
+    //         filter = jl =>
+    //             (jl.IsDeleted == false) &&
+    //             (jl.JobProfile.ToLower().Contains(keyword) ||
+    //                 jl.JobDomain.ToLower().Contains(keyword)
+    //             );
+    //     }
+
+    //     Expression<Func<CompanyJobListing, object>> orderThenBy = jl => jl.Id;
+    //     Expression<Func<CompanyJobListing, object>> orderBy = (sortColumn?.ToLower()) switch
+    //     {
+    //         "jobDomain" => jl => jl.JobDomain,
+    //         "jobProfile" => jl => jl.JobProfile,
+    //         "createdat" => jl => jl.CreatedAt,
+    //         _ => jl => jl.Id,
+    //     };
+
+    //     bool isAscending = sortOrder?.ToLower() == "asc";
+
+    //     var (totalCount, companyJobListings) = _unitOfWork.CompanyJobListingRepository.GetListPaginated(
+    //         expression: filter,
+    //         selector: jl => new CompanyJobListingDTO
+    //         {
+    //             CompanyId = jl.CompanyId,
+    //             JobDomain = jl.JobDomain,
+    //             JobProfie = jl.JobProfile,
+    //             ApplicationStartDate = jl.ApplicationStartDate,
+    //             ApplicationEndDate = jl.ApplicationEndDate,
+    //             MaximumSalary = jl.MaximumSalary,
+    //             MinimumSalary = jl.MinimumSalary,
+    //             MaxBacklogsAllowed = jl.MaxBacklogsAllowed,
+    //             MinCgpaRequired = jl.MinCgpaRequired,
+    //             UniqueGeneratedKey = jl.GeneratedKey,
+    //             SalaryUnit = jl.SalaryUnit
+    //         },
+    //         orderBy: orderBy,
+    //         orderThenBy: orderThenBy,
+    //         sortOrder: isAscending,
+    //         currentPage: currentPage,
+    //         pageSize: pageSize
+    //     );
+
+    //     return new PaginationDTO<CompanyJobListingDTO>
+    //     {
+    //         Items = companyJobListings,
+    //         TotalPages = (int)Math.Ceiling((double)totalCount / pageSize),
+    //         TotalRecords = totalCount,
+    //         PageSize = pageSize,
+    //         CurrentPage = currentPage
+    //     };
+    // }
+
+
+    // public PaginationDTO<CompanyProfileDTO> GetCompanyProfilesPaginated(int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder, JobFiltersDTO jobFilters)
+    // {
+    //     Expression<Func<CompanyProfile, bool>> filter = c => c.IsDeleted == false || c.IsDeleted == null;
+
+    //     if (!string.IsNullOrEmpty(searchFilter))
+    //     {
+    //         string keyword = searchFilter.ToLower();
+    //         filter = c =>
+    //             (c.IsDeleted == false || c.IsDeleted == null) &&
+    //             (c.Name.ToLower().Contains(keyword) ||
+    //              c.Location.ToLower().Contains(keyword));
+    //     }
+
+    //     Expression<Func<CompanyProfile, object>> orderBy;
+    //     Expression<Func<CompanyProfile, object>> orderThenBy = c => c.Id; // fallback secondary order
+
+    //     switch (sortColumn?.ToLower())
+    //     {
+    //         case "name":
+    //             orderBy = c => c.Name;
+    //             break;
+    //         case "location":
+    //             orderBy = c => c.Location;
+    //             break;
+    //         case "createdat":
+    //             orderBy = c => c.CreatedAt;
+    //             break;
+    //         default:
+    //             orderBy = c => c.Id;
+    //             break;
+    //     }
+
+    //     bool isAscending = sortOrder?.ToLower() == "asc";
+
+    //     var (totalCount, companies) = _unitOfWork.CompanyProfileRepository.GetListPaginated(
+    //         expression: filter,
+    //         selector: c => new CompanyProfileDTO
+    //         {
+    //             CompanyId = c.Id,
+    //             Name = c.Name,
+    //             CompanyWebsite = c.CompanyWebsite,
+    //             Description = c.Description,
+    //             Location = c.Location
+    //         },
+    //         orderBy: orderBy,
+    //         orderThenBy: orderThenBy,
+    //         sortOrder: isAscending,
+    //         currentPage: currentPage,
+    //         pageSize: pageSize
+    //     );
+
+    //     return new PaginationDTO<CompanyProfileDTO>
+    //     {
+    //         Items = companies,
+    //         TotalPages = (int)Math.Ceiling((double)totalCount / pageSize),
+    //         TotalRecords = totalCount,
+    //         PageSize = pageSize,
+    //         CurrentPage = currentPage
+    //     };
+    // }
+
+    public PaginationDTO<CompanyProfileDTO> GetCompanyProfilesPaginated(int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder, JobFiltersDTO jobFilters)
     {
-        Expression<Func<CompanyProfile, bool>> filter = c => c.IsDeleted == false || c.IsDeleted == null;
 
-        if (!string.IsNullOrEmpty(searchFilter))
+        var (totalCount, companies) = _unitOfWork.CompanyProfileRepository
+            .GetFilteredCompanyProfiles(currentPage, pageSize, searchFilter, sortColumn, sortOrder, jobFilters);
+
+        var companiesDTO = companies.Select(c => new CompanyProfileDTO
         {
-            string keyword = searchFilter.ToLower();
-            filter = c =>
-                (c.IsDeleted == false || c.IsDeleted == null) &&
-                (c.Name.ToLower().Contains(keyword) ||
-                 c.Location.ToLower().Contains(keyword));
-        }
-
-        Expression<Func<CompanyProfile, object>> orderBy;
-        Expression<Func<CompanyProfile, object>> orderThenBy = c => c.Id; // fallback secondary order
-
-        switch (sortColumn?.ToLower())
-        {
-            case "name":
-                orderBy = c => c.Name;
-                break;
-            case "location":
-                orderBy = c => c.Location;
-                break;
-            case "createdat":
-                orderBy = c => c.CreatedAt;
-                break;
-            default:
-                orderBy = c => c.Id;
-                break;
-        }
-
-        bool isAscending = sortOrder?.ToLower() == "asc";
-
-        var (totalCount, companies) = _unitOfWork.CompanyProfileRepository.GetListPaginated(
-            expression: filter,
-            selector: c => new CompanyProfileDTO
-            {
-                CompanyId = c.Id,
-                Name = c.Name,
-                CompanyWebsite = c.CompanyWebsite,
-                Description = c.Description,
-                Location = c.Location
-            },
-            orderBy: orderBy,
-            orderThenBy: orderThenBy,
-            sortOrder: isAscending,
-            currentPage: currentPage,
-            pageSize: pageSize
-        );
+            CompanyId = c.Id,
+            Name = c.Name,
+            CompanyWebsite = c.CompanyWebsite,
+            Description = c.Description,
+            Location = c.Location
+        }).ToList();
 
         return new PaginationDTO<CompanyProfileDTO>
         {
-            Items = companies,
+            Items = companiesDTO,
             TotalPages = (int)Math.Ceiling((double)totalCount / pageSize),
             TotalRecords = totalCount,
             PageSize = pageSize,
-            CurrentPage = currentPage
+            CurrentPage = currentPage,
+            StartIndex = (currentPage-1) * pageSize + 1,
+            EndIndex = (currentPage-1) * pageSize + companiesDTO.Count
         };
     }
-
 
     public GenericReturnDTO AddCompanyProfile(CompanyProfileDTO companyProfile)
     {
@@ -404,5 +465,5 @@ public class CompanyService : ICompanyService
         return jobListingsDTO;
     }
 
-    
+
 }

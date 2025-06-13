@@ -12,8 +12,8 @@ public class UnitOfWork : IUnitOfWork
         _context = context;
     }
 
-
-    public ICompanyProfileRepository CompanyProfileRepository=> new CompanyProfileRespoitory(_context);
+                                                                    
+    public ICompanyProfileRepository CompanyProfileRepository=> new CompanyProfileRepository(_context);
 
     public IAuthenticationRepository AuthenticationRepository => new AuthenticateRepository(_context);
 
@@ -26,6 +26,8 @@ public class UnitOfWork : IUnitOfWork
     public ICompanyJobListingRepository CompanyJobListingRepository => new CompanyJobListingRepository(_context);
 
     public IResumeRepository ResumeRepository => new ResumeRepository(_context);
+
+    public IJobApplicationRepository JobApplicationRepository => new JobApplicationRepository(_context);
     
 
 }

@@ -2,6 +2,8 @@ namespace PlacementPortal.DAL.ViewModels;
 
 public class CompanyJobListingDTO
 {
+    public int JobListingId;
+
     public int CompanyId { get; set; }
 
     public string UniqueGeneratedKey { get ; set ; }

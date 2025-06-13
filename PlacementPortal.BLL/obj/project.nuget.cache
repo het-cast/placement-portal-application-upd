@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "UCNGYguH6BrLZCKInR+jsmfWqufmqoeRh8t5Tc4vanrPpSKSFt7UdBsnxmTQR4HQcRZlVJDepP3abTYvK9mHiw==",
+  "dgSpecHash": "R50/MMil46wl7JeEkL+LCkcIemB0r5P9EUTNPa/BMfYNs7L/rNbYY7QJXOjr/fBhrc331XW6luS/WXgsAOzj3w==",
   "success": true,
-  "projectFilePath": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 12.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
+  "projectFilePath": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\pcq16\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\pcq16\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\7.0.4\\microsoft.aspnetcore.authentication.jwtbearer.7.0.4.nupkg.sha512",
