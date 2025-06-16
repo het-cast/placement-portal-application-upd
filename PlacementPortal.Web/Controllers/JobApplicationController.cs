@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.DAL.ViewModels;
 
@@ -24,11 +25,11 @@ public class JobApplicationController : Controller
         try
         {
             var result = _jobApplicationService.SubmitJobApplicationAsync(jobListingId);
-            return Json(new { success = result.Success, message = result.Message });
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
         }
         catch (Exception Ex)
         {
-            return Json(new { success = false, message = "Failed to apply" });
+            return Json(new ApiResponseDTO<string>(false, JobApplicationConst.FailedToApply));
         }
     }
 

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Services;
 using PlacementPortal.DAL.ViewModels;
@@ -61,21 +62,19 @@ public class CompanyController : Controller
     }
   }
 
-  public async Task<IActionResult> AddComapanyProfile(CompanyProfileDTO companyProfile)
+  public IActionResult AddComapanyProfile(CompanyProfileDTO companyProfile)
   {
 
     try
     {
       var result = _companyService.AddCompanyProfile(companyProfile);
 
-      return Json(new { success = result.Success, message = result.Message, companyId = result.Data });
+      return Json(new ApiResponseDTO<string>(result.Success, result.Message));
     }
     catch (Exception Ex)
     {
-      return Json(new { success = false, message = "Company Profile was not added" });
+      return Json(new ApiResponseDTO<string>(false, CompanyProfileConst.FailedToAdd));
     }
-
-
   }
 
   public IActionResult UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId)
@@ -84,11 +83,11 @@ public class CompanyController : Controller
     {
       var result = _companyService.UpdateCompanyProfile(companyProfile, companyId);
 
-      return Json(new { success = result.Success, message = result.Message });
+      return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
     }
     catch (Exception Ex)
     {
-      return Json(new { success = false, message = "Company Profile was not updated" });
+      return Json(new ApiResponseDTO<string>(false, CompanyProfileConst.FailedToUpdate));
     }
   }
 
@@ -98,11 +97,11 @@ public class CompanyController : Controller
     try
     {
       var result = _companyService.AddJobListings(jobListings);
-      return Json(new { success = result.Success, message = result.Message });
+      return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
     }
     catch (Exception Ex)
     {
-      return Json(new { success = false, message = "Job listings were not added" });
+      return Json(new ApiResponseDTO<string>(false, JobListingConst.FailedToAdd));
     }
   }
 
@@ -111,11 +110,11 @@ public class CompanyController : Controller
     try
     {
       var result = _companyService.UpdateJobListings(jobListings);
-      return Json(new { success = result.Success, message = result.Message });
+      return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
     }
     catch (Exception Ex)
     {
-      return Json(new { success = false, message = "Job listings were not updated" });
+      return Json(new ApiResponseDTO<string>(false, JobListingConst.FailedToUpdate));
     }
   }
 
@@ -153,7 +152,6 @@ public class CompanyController : Controller
   {
     try
     {
-
       var companyJobListings = _companyService.GetCompanyJobListingsPaginated(companyId, currentPage, pageSize, "", "", "asc", jobSearchFilters);
       return PartialView("_CompanyJobListings", companyJobListings);
     }

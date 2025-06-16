@@ -12,6 +12,4 @@ public class ApiResponseDTO<T>
         Message = message;
         Data = data;
     }
-
-
 }

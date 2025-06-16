@@ -9,6 +9,8 @@ public interface IGenericRepository<T> where T : class
 
     GenericReturnDTO Update(T entity);
 
+    GenericReturnDTO Remove(T entity);
+
     T? GetFirstOrDefault(Expression<Func<T, bool>> expression);
 
     bool Exists(Expression<Func<T, bool>> expression);
