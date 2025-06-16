@@ -190,5 +190,37 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
+    // Get First or Default Method using joins / includes
+    public virtual T GetFirstOrDefaultInclude(
+    Expression<Func<T, bool>> filter,
+    params Expression<Func<T, object>>[] includes
+)
+{
+    try
+    {
+        IQueryable<T> query = _dbSet;
+
+        if (filter != null)
+        {
+            query = query.Where(filter);
+        }
+
+        if (includes != null)
+        {
+            foreach (var include in includes)
+            {
+                query = query.Include(include);
+            }
+        }
+
+        return query.FirstOrDefault();
+    }
+    catch (Exception ex)
+    {
+        throw; // Optionally log or wrap the exception here
+    }
+}
+
+
 
 }

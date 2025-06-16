@@ -38,41 +38,41 @@ public class FileHelper
     // }
 
     public static async Task<(string, string)> SaveResumeAsync(IFormFile file)
+{
+    var resumeFolder = Path.Combine("wwwroot", "resumes");
+
+    if (!Directory.Exists(resumeFolder))
+        Directory.CreateDirectory(resumeFolder);
+
+    // ✅ Allow only PDF for preview compatibility
+    var allowedExtensions = new[] { ".pdf" };
+
+    var extension = Path.GetExtension(file.FileName).ToLower();
+
+    if (!allowedExtensions.Contains(extension))
+        throw new Exception("Only PDF files are allowed.");
+
+    // Extract file name without extension
+    var originalFileName = Path.GetFileNameWithoutExtension(file.FileName);
+    var fileExtension = Path.GetExtension(file.FileName);
+
+    // Sanitize file name (remove invalid chars)
+    var safeName = string.Concat(originalFileName
+                        .Where(c => !Path.GetInvalidFileNameChars().Contains(c)));
+
+    // Create new file name
+    var uniqueFileName = $"{safeName}_{Guid.NewGuid()}{fileExtension}";
+    var filePath = Path.Combine(resumeFolder, uniqueFileName);
+
+    using (var stream = new FileStream(filePath, FileMode.Create))
     {
-        var resumeFolder = Path.Combine("wwwroot", "resumes");
-
-        if (!Directory.Exists(resumeFolder))
-            Directory.CreateDirectory(resumeFolder);
-        
-        var allowedExtensions = new[] { ".pdf", ".doc", ".docx" };
-
-        var extension = Path.GetExtension(file.FileName).ToLower();
-
-        if (!allowedExtensions.Contains(extension))
-            throw new Exception("Only PDF, DOC, and DOCX files are allowed");
-
-        // Extract file name without extension
-        var originalFileName = Path.GetFileNameWithoutExtension(file.FileName);
-        var fileExtension = Path.GetExtension(file.FileName);
-
-        // Sanitize file name (remove invalid chars)
-        var safeName = string.Concat(originalFileName
-                            .Where(c => !Path.GetInvalidFileNameChars().Contains(c)));
-
-        // Create new file name
-        var uniqueFileName = $"{safeName}_{Guid.NewGuid()}{fileExtension}";
-        var filePath = Path.Combine(resumeFolder, uniqueFileName);
-
-        using (var stream = new FileStream(filePath, FileMode.Create))
-        {
-            await file.CopyToAsync(stream);
-        }
-
-        string fileName = Path.Combine("resumes", uniqueFileName);
-
-        
-
-        return (fileName, originalFileName); // relative path to store in DB
+        await file.CopyToAsync(stream);
     }
+
+    string relativePath = Path.Combine("resumes", uniqueFileName).Replace("\\", "/");
+
+    return (relativePath, originalFileName); // ✅ Clean relative path for DB
+}
+
 
 }

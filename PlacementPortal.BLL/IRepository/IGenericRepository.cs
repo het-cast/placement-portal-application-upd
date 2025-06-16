@@ -32,4 +32,9 @@ public interface IGenericRepository<T> where T : class
                                             int currentPage,
                                             int pageSize
                                         );
+
+    T GetFirstOrDefaultInclude(
+        Expression<Func<T, bool>> filter,
+        params Expression<Func<T, object>>[] includes
+    );
 }

@@ -1,276 +1,288 @@
 {
   "Files": [
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\projectbundle\\PlacementPortal.Web.bundle.scp.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\projectbundle\\PlacementPortal.Web.bundle.scp.css",
       "PackagePath": "staticwebassets\\PlacementPortal.Web.bundle.scp.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\css\\site.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\favicon.ico",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\favicon.ico",
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\Authentication.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\Authentication.js",
       "PackagePath": "staticwebassets\\js\\Authentication.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\Company.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\Company.js",
       "PackagePath": "staticwebassets\\js\\Company.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\TPO.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\TPO.js",
       "PackagePath": "staticwebassets\\js\\TPO.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\site.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\jobApplication.js",
+      "PackagePath": "staticwebassets\\js\\jobApplication.js"
+    },
+    {
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\jobApplicationTPO.js",
+      "PackagePath": "staticwebassets\\js\\jobApplicationTPO.js"
+    },
+    {
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\student.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\student.js",
       "PackagePath": "staticwebassets\\js\\student.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\LICENSE",
       "PackagePath": "staticwebassets\\lib\\bootstrap"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\LICENSE.txt",
       "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_1caf35dd-b516-4c16-af14-3d7f974429e9.docx",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_1caf35dd-b516-4c16-af14-3d7f974429e9.docx",
       "PackagePath": "staticwebassets\\resumes\\ATS classic HR resume_1caf35dd-b516-4c16-af14-3d7f974429e9.docx"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_c9198261-f8cc-4e6e-87de-ff955aff40af.docx",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_c9198261-f8cc-4e6e-87de-ff955aff40af.docx",
       "PackagePath": "staticwebassets\\resumes\\ATS classic HR resume_c9198261-f8cc-4e6e-87de-ff955aff40af.docx"
     },
     {
-      "Id": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_ee5f7154-203e-4e0d-ab0b-040532efcbd3.docx",
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_ee5f7154-203e-4e0d-ab0b-040532efcbd3.docx",
       "PackagePath": "staticwebassets\\resumes\\ATS classic HR resume_ee5f7154-203e-4e0d-ab0b-040532efcbd3.docx"
+    },
+    {
+      "Id": "D:\\PlacementPortalApplication\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\RUTURAJ RANA 2.0 TCS NINJA RESUME_e4b2f930-b906-470c-b0c1-3fd429564d90.pdf",
+      "PackagePath": "staticwebassets\\resumes\\RUTURAJ RANA 2.0 TCS NINJA RESUME_e4b2f930-b906-470c-b0c1-3fd429564d90.pdf"
     },
     {
       "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.PlacementPortal.Web.Microsoft.AspNetCore.StaticWebAssets.props",

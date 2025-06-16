@@ -1,0 +1,37 @@
+@using PlacementPortal.DAL.ViewModels
+@model PlacementPortal.DAL.ViewModels.PaginationDTO<StudentJobApplicationDTO>;
+
+<div class="table-responsive shadow rounded">
+  <table class="table table-hover align-middle text-center">
+    <thead class="table-light">
+      <tr>
+        <th>Student</th>
+        <th>Company</th>
+        <th>Job Profile</th>
+        <th>Apply Status</th>
+        <th>Applied On</th>
+        <th>Package (Min - Max)</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Sample row -->
+      @foreach (var application in Model.Items)
+      {
+        <tr>
+          <td>@application.StudentName</td>
+          <td>@application.CompanyName</td>
+          <td>@application.JobProfile</td>
+          <td><span class="badge bg-success">@application.ApplyStatus</span></td>
+          <td>@application.AppliedDate.ToString()</td>
+          <td>@application.MinPackageOffered - @application.MaxPackageOffered LPA</td>
+          <td>
+            <button class="btn btn-outline-primary btn-sm application-view"
+              data-applicationid="@application.ApplicationId" data-bs-toggle="modal"
+              data-bs-target="#viewJobApplicationModal">View</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

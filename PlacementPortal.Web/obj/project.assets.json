@@ -5984,11 +5984,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
+      "projectUniqueName": "C:\\Users\\pcq16\\Downloads\\PlacementPortal 13.06\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
       "projectName": "PlacementPortal.Web",
-      "projectPath": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
+      "projectPath": "C:\\Users\\pcq16\\Downloads\\PlacementPortal 13.06\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
       "packagesPath": "C:\\Users\\pcq16\\.nuget\\packages\\",
-      "outputPath": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\",
+      "outputPath": "C:\\Users\\pcq16\\Downloads\\PlacementPortal 13.06\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\pcq16\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -6003,8 +6003,8 @@
         "net7.0": {
           "targetAlias": "net7.0",
           "projectReferences": {
-            "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj": {
-              "projectPath": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 13.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj"
+            "C:\\Users\\pcq16\\Downloads\\PlacementPortal 13.06\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj": {
+              "projectPath": "C:\\Users\\pcq16\\Downloads\\PlacementPortal 13.06\\PlacementPortal 13.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj"
             }
           }
         }
