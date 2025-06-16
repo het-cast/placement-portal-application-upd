@@ -66,46 +66,50 @@ public class StudentService : IStudentService
                 Address = studentPersonalDetails.Address
             };
         }
-
-
         return userDetails;
     }
-
-
 
     public StudentAcademicDetailsDTO GetStudentDetails(string email)
     {
         var existingStudent = _unitOfWork.AuthenticationRepository
             .GetFirstOrDefault(sd => sd.Email.ToLower().Trim() == email.ToLower().Trim());
 
+
+
         if (existingStudent == null)
         {
             return new StudentAcademicDetailsDTO();
         }
 
+        var exitingStudentDetails = _unitOfWork.StudentDetailRepository
+                                       .GetFirstOrDefault(sd => sd.StudentId == existingStudent.Id);
+
         var existingAcademicDetails = _unitOfWork.StudentDetailRepository
                .GetFirstOrDefault(a => existingStudent.Id == a.StudentId);
 
+        if (existingAcademicDetails == null)
+        {
+            return new StudentAcademicDetailsDTO();
+        }
+
         StudentAcademicDetailsDTO studentDetails = new()
         {
-            EnrollementNumber = (long)existingAcademicDetails.EnrollmentNumber,
+            EnrollementNumber = existingAcademicDetails.EnrollmentNumber ?? 0,
             EnrollmentYear = existingAcademicDetails.EnrollmentYear,
             SscBoard = existingAcademicDetails.SscBoard,
             HscBoard = existingAcademicDetails.HscBoard,
-            Cpi = (decimal)existingAcademicDetails.Cpi,
-            Cgpa = (decimal)existingAcademicDetails.Cgpa,
+            Cpi = existingAcademicDetails.Cpi ?? 0,
+            Cgpa = existingAcademicDetails.Cgpa ?? 0,
             SscPassingYear = existingAcademicDetails.SscPassingYear,
             SscPercentage = existingAcademicDetails.SscPercentage,
             HscPassingYear = existingAcademicDetails.HscPassingYear,
             HscPercentage = existingAcademicDetails.HscPercentage,
             DepartmentId = existingAcademicDetails.Branch,
-            PendingBacklog = (int)existingAcademicDetails.PendingBacklog,
+            PendingBacklog = existingAcademicDetails.PendingBacklog ?? 0,
             CpiDiploma = existingAcademicDetails.CpiDiploma,
         };
 
         return studentDetails;
-
-
     }
 
     public List<DepartmentDTO> GetDepartments()
@@ -121,73 +125,6 @@ public class StudentService : IStudentService
 
         return departmentDTOs;
     }
-
-    // public StudentAcademicDetailsDTO
-
-    // public OperationStatusViewModel UpdateAcademicDetails(StudentAcademicDetailsDTO dto, string email)
-    // {
-    //     OperationStatusViewModel result = new()
-    //     {
-    //         Success = false,
-    //         Message = "Academic Details not updated"
-    //     };
-
-    //     // Get the existing student including their academic details if separated
-    //     var existingStudent = _unitOfWork.StudentDetailRepository
-    //         .GetFirstOrDefault(sd => sd.Student.Email.ToLower().Trim() == email.ToLower().Trim());
-
-    //     if(existingStudent == null){
-
-    //     }
-
-    //     if (existingStudent == null)
-    //     {
-    //         result.Message = "Student not found";
-    //         return result;
-    //     }
-
-    //     try
-    //     {
-    //         // Assuming all properties are part of the `StudentDetail` entity
-    //         existingStudent.SscPercentage = dto.SscPercentage;
-    //         existingStudent.EnrollmentNumber = dto.EnrollementNumber;
-    //         // existingStudent.DepartmentId = dto.DepartmentId;
-    //         existingStudent.SscBoard = dto.SscBoard;
-    //         existingStudent.SscPassingYear = dto.SscPassingYear;
-    //         existingStudent.HscPercentage = dto.HscPercentage;
-    //         existingStudent.HscBoard = dto.HscBoard;
-    //         existingStudent.HscPassingYear = dto.HscPassingYear;
-    //         existingStudent.CpiDiploma = dto.CpiDiploma;
-    //         existingStudent.EnrollmentYear = dto.EnrollmentYear;
-    //         existingStudent.Birthdate = dto.Birthdate;
-    //         existingStudent.Branch = dto.Branch;
-    //         existingStudent.InterestedForPlacements = dto.InterestedForPlacements;
-    //         existingStudent.PlacedAlready = dto.PlacedAlready;
-    //         existingStudent.BacklogAtkt = dto.BacklogAtkt;
-    //         existingStudent.PendingBacklog = dto.PendingBacklog;
-    //         existingStudent.Cgpa = dto.Cgpa;
-    //         existingStudent.Cpi = dto.Cpi;
-
-    //         // Update via generic repository
-    //         var updateResult = _unitOfWork.StudentDetailRepository.Update(existingStudent);
-
-    //         if (updateResult.Success)
-    //         {
-    //             result.Success = true;
-    //             result.Message = "Academic Details updated successfully.";
-    //         }
-    //         else
-    //         {
-    //             result.Message = updateResult.Message;
-    //         }
-    //     }
-    //     catch (Exception ex)
-    //     {
-    //         result.Message = "Exception while updating: " + ex.Message;
-    //     }
-
-    //     return result;
-    // }
 
     public OperationStatusViewModel UpdateAcademicDetails(StudentAcademicDetailsDTO dto, string email)
     {
@@ -208,7 +145,6 @@ public class StudentService : IStudentService
 
         try
         {
-            // Try to get existing academic details
             var existingAcademicDetails = _unitOfWork.StudentDetailRepository
                 .GetFirstOrDefault(a => existingStudent.Id == a.StudentId);
 
@@ -316,8 +252,6 @@ public class StudentService : IStudentService
 
         var existingUser = _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.User.Email.ToLower().Trim() == userDetailsDTO.Email.ToLower().Trim());
 
-        // UserDetail userDetail = new()
-        // {
         existingUser.Id = existingUser.Id;
         existingUser.CityId = 4;
         existingUser.StateId = 1;
@@ -326,7 +260,6 @@ public class StudentService : IStudentService
         existingUser.FirstName = userDetailsDTO.FirstName;
         existingUser.MiddleName = userDetailsDTO.MiddleName;
         existingUser.LastName = userDetailsDTO.LastName;
-        // };
 
         GenericReturnDTO status = _unitOfWork.UserDetailsRepository.Update(existingUser);
 
@@ -393,8 +326,4 @@ public class StudentService : IStudentService
         return result;
     }
 
-    // public OperationStatusViewModel UpdateCompanyProfile(CompanyProfileDTO companyProfile)
-    // {
-    //     throw new NotImplementedException();
-    // }
 }

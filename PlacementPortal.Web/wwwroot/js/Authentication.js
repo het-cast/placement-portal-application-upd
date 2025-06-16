@@ -1,5 +1,3 @@
-console.log(`Hello Hello Authentication is working`);
-
 $(document).on("click", "#PasswordToggle", function () {
   $(this).toggleClass("fa-eye-slash fa-eye");
   let passwordInputElement = document.getElementById("LoginPasswordInput");
@@ -25,9 +23,6 @@ $(document).on("click", "#LoginSubmit", function (e) {
     console.log(`${key}: ${value}`);
   }
 
-  console.log("asdkljf");
-  // formData.append("RememberMe", rememberMe);
-
   if (loginForm.valid()) {
     AuthenticateUser(formData);
   }
@@ -50,8 +45,9 @@ function AuthenticateUser(formData) {
       if (response.success) {
         console.log(response.token);
         window.location.href = response.redirectToUrl;
+        toastr.success(response.message)
       } else {
-        // toastr.error(response.message);
+        toastr.error(response.message);
         console.error(response.message);
       }
     },

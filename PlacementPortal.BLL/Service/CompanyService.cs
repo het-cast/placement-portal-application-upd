@@ -25,10 +25,6 @@ public class CompanyService : ICompanyService
         _jWTService = jWTService;
     }
 
-    // public PaginationDTO<CompanyProfile> GetCompanyProfilesPaginated(int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder){
-
-    // }
-
     public PaginationDTO<CompanyJobListingDTO> GetCompanyJobListingsPaginated(int companyId, int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder, JobFiltersDTO jobFilters)
     {
         var (totalCount, jobListings) = _unitOfWork.CompanyJobListingRepository
@@ -59,6 +55,44 @@ public class CompanyService : ICompanyService
             CurrentPage = currentPage,
             StartIndex = (currentPage-1) * pageSize + 1,
             EndIndex = (currentPage-1) * pageSize + jobListings.Count
+        };
+    }
+
+    public PaginationDTO<CompanyJobListingDTO> GetJobListingsPaginated(int companyId, PaginationRequestDTO paginationRequest){
+        
+        Expression<Func<CompanyJobListing, bool>> expression = jl => jl.CompanyId == companyId && jl.IsDeleted == true;
+        
+        var (totalCount, jobListingsPaginated) = _unitOfWork.CompanyJobListingRepository.GetListPaginated(
+            expression,
+            x => new CompanyJobListingDTO(){
+                JobListingId = x.Id,
+                CompanyId = x.CompanyId,
+                UniqueGeneratedKey = x.GeneratedKey,
+                JobDomain = x.JobDomain,
+                JobProfie = x.JobProfile,
+                ApplicationStartDate = x.ApplicationStartDate,
+                ApplicationEndDate = x.ApplicationEndDate,
+                MinCgpaRequired = x.MinCgpaRequired ?? 0,
+                MaxBacklogsAllowed = x.MaxBacklogsAllowed ?? 0,
+                MinimumSalary = x.MinimumSalary ?? 0,
+                MaximumSalary = x.MaximumSalary ?? 0,
+                SalaryUnit = x.SalaryUnit
+            },
+            jl => jl.Id,
+            jl => jl.JobProfile,
+            true,
+            paginationRequest.CurrentPage,
+            paginationRequest.PageSize
+        );
+
+       return new PaginationDTO<CompanyJobListingDTO>
+        {
+            StartIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + 1,
+            EndIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + jobListingsPaginated.Count,
+            CurrentPage = paginationRequest.CurrentPage,
+            TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
+            Items = jobListingsPaginated,
+            TotalRecords = totalCount
         };
     }
 
@@ -227,7 +261,6 @@ public class CompanyService : ICompanyService
             return result;
         }
 
-        // Create new company entity
         CompanyProfile company = new CompanyProfile
         {
             Name = companyProfile.Name,
@@ -236,9 +269,7 @@ public class CompanyService : ICompanyService
             Location = companyProfile.Location
         };
 
-        // Add to DB and save
         _unitOfWork.CompanyProfileRepository.Add(company);
-        // _unitOfWork.Save();
 
         result.Success = true;
         result.Message = "Company profile added successfully";
@@ -301,7 +332,7 @@ public class CompanyService : ICompanyService
                                           .GetList(x => x.CompanyId == companyId && x.IsDeleted == false)
                                           .ToList();
 
-        // 2. Prepare maps
+        // 2. Prepare mappings of existing and incoming
         var existingMap = existingListings.ToDictionary(x => $"{x.JobProfile.ToLower()}-{x.JobDomain.ToLower()}");
         var incomingMap = jobListings.ToDictionary(x => $"{x.JobProfie.ToLower()}-{x.JobDomain.ToLower()}");
 
@@ -412,11 +443,6 @@ public class CompanyService : ICompanyService
         result.Message = "Job Profiles not added successfully";
         return result;
     }
-
-    // See I have this above method for adding job profiles and Now I want to make a service for update job profiles too, In this what we will do like 
-    // There will come a list of CompanyJobListingDTO like in above, Now I think first we need to obtain existing list in db, add which is not in existinglist
-    // update which is existing list and delete which is not in dto list for add -> use add in generic, for update use update range and for delete you have to soft
-    // delete so make IsDeleted = true and then use update or update range
 
     public CompanyProfileDTO GetCompanyDetailById(int companyId)
     {

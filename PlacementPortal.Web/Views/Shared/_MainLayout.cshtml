@@ -1,5 +1,7 @@
+@using PlacementPortal.BLL.Enums
+
 @{
-  var role = "TPO"; // or "TPO" / "Admin"
+  string role = Context.Request.Cookies["Role"]; // or "TPO" / "Admin"
 }
 
 <!DOCTYPE html>
@@ -77,136 +79,100 @@
     </div>
   </nav>
 
-
-  @* <div class="container-fluid">
-  <div class="row">
-  <!-- Sidebar for md and up -->
-  <div id="mainSidebar" class="col-md-3 col-lg-2 d-none d-md-block bg-dark text-light pt-3"
-  style="height: calc(100vh - 56px);">
-  <div class="fw-bold text-center mb-3">Placement Portal</div>
-  @if (role == "Admin")
-  {
-  <a href="/Admin/Dashboard" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-chart-line me-2"></i> Dashboard
-  </a>
-  <a href="/Admin/TPOManagement" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-user-cog me-2"></i> Manage TPO
-  </a>
-  }
-  else if (role == "TPO")
-  {
-  <a href="/TPO/Companies" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-building me-2"></i> Companies
-  </a>
-  <a asp-action="ViewApplications" asp-controller="JobApplication"
-  class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-file-alt me-2"></i> Applications
-  </a>
-  }
-  else if (role == "Student")
-  {
-  <a href="#" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-home me-2"></i> Dashboard
-  </a>
-  <a asp-action="Student" asp-controller="Student" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fa-solid fa-user"></i> Profile
-  </a>
-  <a asp-action="Company" asp-controller="Company" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-briefcase me-2"></i> View Companies
-  </a>
-  <a asp-action="ViewApplicationsByStudent" asp-controller="JobApplication"
-  class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-file-check me-2"></i> My Applications
-  </a>
-  }
-  </div>
-
-  <!-- Offcanvas sidebar for small screens -->
-  <div class="offcanvas offcanvas-start bg-dark text-light" tabindex="-1" id="sidebarOffcanvas">
-  <div class="offcanvas-header">
-  <h5 class="offcanvas-title">Placement Portal</h5>
-  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
-  </div>
-  <div class="offcanvas-body">
-  @if (role == "Admin")
-  {
-  <a href="/Admin/Dashboard" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-chart-line me-2"></i> Dashboard
-  </a>
-  <a href="/Admin/TPOManagement" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-user-cog me-2"></i> Manage TPO
-  </a>
-  }
-  else if (role == "TPO")
-  {
-  <a href="/TPO/Companies" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-building me-2"></i> Companies
-  </a>
-  <a href="/TPO/Applications" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-file-alt me-2"></i> Applications
-  </a>
-  }
-  else if (role == "Student")
-  {
-  <a href="/Student/Dashboard" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-home me-2"></i> Dashboard
-  </a>
-  <a href="/Student/Companies" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-briefcase me-2"></i> View Companies
-  </a>
-  <a href="/Student/Applications" class="d-block px-3 py-2 text-light text-decoration-none">
-  <i class="fas fa-file-check me-2"></i> My Applications
-  </a>
-  }
-  </div>
-  </div>
-
-  <!-- Main content -->
-  <main id="mainContent" class="col-12 col-md-9 col-lg-10 px-4">
-  <div class="pt-3">
-  @RenderBody()
-  </div>
-  </main>
-  </div>
-  </div> *@
   <div class="main-wrapper">
     <div id="mainSidebar" class="bg-dark text-light d-none d-md-block col-md-3 col-lg-2 pt-3">
-      <div class="fw-bold text-center mb-3">Placement Portal</div>
-      @if (role == "Admin")
+      @* <div class="fw-bold text-center mb-3">Placement Portal</div> *@
+      <ul class="bg-dark border-0">
+        <li class="list-group-item p-2 border-0 d-flex align-items-center mb-2">
+          <a asp-action="Dashboard" asp-controller="Dashboard"
+            class="d-flex align-items-center w-100 bg-dark text-white text-decoration-none ">
+            <div class="col-1">
+              <i class="fa-regular fa-chart-bar"></i>
+            </div>
+            <div class="col-10 ms-3">Dashboard</div>
+          </a>
+        </li>
+
+        <li class="list-group-item p-2 border-0 d-flex align-items-center mb-2">
+          <a asp-action="Company" asp-controller="Company"
+            class="d-flex align-items-center w-100 bg-dark text-white text-decoration-none ">
+            <div class="col-1">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <div class="col-10 ms-3">Companies</div>
+          </a>
+        </li>
+        @if (role == RoleEnum.TPO.ToString())
+        {
+          <li class="list-group-item p-2 border-0 d-flex align-items-center mb-2">
+            <a asp-action="ViewApplications" asp-controller="JobApplication"
+              class="d-flex align-items-center w-100 bg-dark text-white text-decoration-none ">
+              <div class="col-1">
+                <i class="fa-regular fa-file-lines"></i>
+              </div>
+              <div class="col-10 ms-3">View Applications</div>
+            </a>
+          </li>
+        }
+        @if (role == RoleEnum.Student.ToString())
+        {
+          <li class="list-group-item p-2 border-0 d-flex align-items-center mb-2">
+            <a asp-action="Student" asp-controller="Student"
+              class="d-flex align-items-center w-100 bg-dark text-white text-decoration-none ">
+              <div class="col-1">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div class="col-10 ms-3">My Profile</div>
+            </a>
+          </li>
+          <li class="list-group-item p-2 border-0 d-flex align-items-center mb-2">
+            <a asp-action="ViewApplicationsByStudent" asp-controller="JobApplication"
+              class="d-flex align-items-center w-100 bg-dark text-white text-decoration-none ">
+              <div class="col-1">
+                <i class="fa-regular fa-file-lines"></i>
+              </div>
+              <div class="col-10 ms-3">My Applications</div>
+            </a>
+          </li>
+        }
+
+
+      </ul>
+      @* @if (role == "Admin")
       {
-        <a href="/Admin/Dashboard" class="d-block px-3 py-2 text-light text-decoration-none">
-          <i class="fas fa-chart-line me-2"></i> Dashboard
-        </a>
-        <a href="/Admin/TPOManagement" class="d-block px-3 py-2 text-light text-decoration-none">
-          <i class="fas fa-user-cog me-2"></i> Manage TPO
-        </a>
+      <a href="/Admin/Dashboard" class="d-block px-3 py-2 text-light text-decoration-none">
+      <i class="fas fa-chart-line me-2"></i> Dashboard
+      </a>
+      <a href="/Admin/TPOManagement" class="d-block px-3 py-2 text-light text-decoration-none">
+      <i class="fas fa-user-cog me-2"></i> Manage TPO
+      </a>
       }
       else if (role == "TPO")
       {
-        <a href="/Company/Company" class="d-block px-3 py-2 text-light text-decoration-none">
-          <i class="fas fa-building me-2"></i> Companies
-        </a>
-        <a asp-action="ViewApplications" asp-controller="JobApplication"
-          class="d-block px-3 py-2 text-light text-decoration-none">
-          <i class="fas fa-file-alt me-2"></i> Applications
-        </a>
+      <a href="/Company/Company" class="d-block px-3 py-2 text-light text-decoration-none">
+      <i class="fas fa-building me-2"></i> Companies
+      </a>
+      <a asp-action="ViewApplications" asp-controller="JobApplication"
+      class="d-block px-3 py-2 text-light text-decoration-none">
+      <i class="fas fa-file-alt me-2"></i> Applications
+      </a>
       }
       else if (role == "Student")
       {
-        <a href="#" class="d-block px-3 py-2 text-light text-decoration-none">
-          <i class="fas fa-home me-2"></i> Dashboard
-        </a>
-        <a asp-action="Student" asp-controller="Student" class="d-block px-3 py-2 text-light text-decoration-none">
-          <i class="fa-solid fa-user"></i> Profile
-        </a>
-        <a asp-action="Company" asp-controller="Company" class="d-block px-3 py-2 text-light text-decoration-none">
-          <i class="fas fa-briefcase me-2"></i> View Companies
-        </a>
-        <a asp-action="ViewApplicationsByStudent" asp-controller="JobApplication"
-          class="d-block px-3 py-2 text-light text-decoration-none">
-          <i class="fas fa-file-check me-2"></i> My Applications
-        </a>
-      }
+      <a href="#" class="d-block px-3 py-2 text-light text-decoration-none">
+      <i class="fas fa-home me-2"></i> Dashboard
+      </a>
+      <a asp-action="Student" asp-controller="Student" class="d-block px-3 py-2 text-light text-decoration-none">
+      <i class="fa-solid fa-user"></i> Profile
+      </a>
+      <a asp-action="Company" asp-controller="Company" class="d-block px-3 py-2 text-light text-decoration-none">
+      <i class="fas fa-briefcase me-2"></i> View Companies
+      </a>
+      <a asp-action="ViewApplicationsByStudent" asp-controller="JobApplication"
+      class="d-block px-3 py-2 text-light text-decoration-none">
+      <i class="fas fa-file-check me-2"></i> My Applications
+      </a>
+      } *@
     </div>
 
     <main id="mainContent" class="col-12 col-md-9 col-lg-10 px-4">

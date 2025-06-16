@@ -11,6 +11,7 @@
   <script src="~/lib/jquery-validation/dist/additional-methods.min.js"></script>
   <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
   <link rel="stylesheet" href="~/css/site.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
   <style>
     body {
       background: linear-gradient(135deg, #e0eafc, #cfdef3);
@@ -52,8 +53,32 @@
   <div class="container">
      @RenderBody()
   </div>
-
+  <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
   <script>
+    const toastr = new Notyf({
+      duration: 1000,
+      position: {
+        x: 'right',
+        y: 'top',
+      },
+      types: [
+        {
+          type: 'warning',
+          background: 'orange',
+          icon: {
+            className: 'material-icons',
+            tagName: 'i',
+            text: 'warning'
+          }
+        },
+        {
+          type: 'error',
+          background: 'indianred',
+          duration: 2000,
+          dismissible: true
+        }
+      ]
+    });
     function togglePassword() {
       const input = document.getElementById("password");
       input.type = input.type === "password" ? "text" : "password";

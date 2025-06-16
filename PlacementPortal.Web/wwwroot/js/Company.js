@@ -12,11 +12,13 @@ let jobFiltersObj = {
 };
 
 function GetCompaniesListMain() {
-    console.log("This is only calling")
     $.ajax({
         url: "/Company/RenderCompanyListMainPage",
         type: "GET",
         success: function (response) {
+            if(response.success == false){
+                toastr.error(response.message);
+            }
             $("#TPOMainContainer").html(response);
             GetCompaniesList();
         },
@@ -91,7 +93,6 @@ $(document).on("click", "#previousJobListing", function () {
 $(document).on('click', '.job-listing-apply-btn', function(){
     const companyId = $(this).attr("data-companyid");
     const companyJobId = $(this).attr("data-joblistingid")
-    console.log(`Comapny Id is ${companyId} and Job listing Id is ${companyJobId}`);
     ApplyForJob(companyJobId)
 })
 
@@ -115,7 +116,7 @@ function ApplyForJob(jobListingId){
 function GetCompaniesList() {
     $.ajax({
         url: "/Company/GetCompaniesList",
-        type: "POST",
+        type: "Post",
         data: {
             pageSize: pageSize,
             currentPage: pageNumber,
@@ -123,6 +124,9 @@ function GetCompaniesList() {
             jobSearchFilters: jobFiltersObj
         },
         success: function (response) {
+            if(response.success == false){
+                toastr.error(response.message);
+            }
             $("#companiesFilteredListContainer").html(response);
         },
         error: function (xhr, status, error) {
@@ -136,22 +140,18 @@ function ResetStorageandRenderInitialView() {
     localStorage.removeItem("PartialViewFunctionName");
     localStorage.removeItem("PartialViewFunctionParams");
     debugger;
-    console.log("Local Storage Items Remvoed")
     GetCompaniesList();
 }
 
 $(document).on('click', "#companyListingsNavigation", function () {
     localStorage.removeItem("PartialViewFunctionName");
     localStorage.removeItem("PartialViewFunctionParams");
-    console.log("That thing is removed in localstorage and now invoking")
     GetCompaniesListMain();
 })
 
 $(document).on('click', '#companyJobsListing', function () {
-    console.log('Job profile modal should be opened');
     const companyId = $(this).attr("data-companyid");
     companyIdForJobsFetching = companyId;
-    console.log(`Job modal opened for company id ${companyId}`)
     RenderJobsByCompany();
 })
 
@@ -165,12 +165,10 @@ $(document).on('click', '#clearJobFilters', function () {
     };
     clearJobFilters();
     GetCompaniesList();
-    console.log("This button is getting clicked")
 });
 
 $(document).on('click', '#submitJobFilters', function (e) {
     e.preventDefault();
-    console.log('The submit button was clicked');
     const minPackageFilter = parseFloat($('input[name="MinPackage"]').val());
     const maxPackageFilter = parseFloat($('input[name="MaxPackage"]').val());
     const searchFilter = ($('input[name="SearchTermJob"]')).val();
@@ -186,17 +184,11 @@ $(document).on('click', '#submitJobFilters', function (e) {
         MinPackage: minPackageFilter
     };
 
-    console.log('Job Filters are as follows');
-    console.log(jobFiltersObj)
-
-    console.log(minPackageFilter, maxPackageFilter)
-
     if (minPackageFilter && maxPackageFilter && minPackageFilter > maxPackageFilter) {
         toastr.error("Min package cannot be greater than Max Package");
         return;
     }
 
-    console.log('Submit happened after all the validations')
     GetCompaniesList();
 })
 
@@ -206,8 +198,6 @@ function clearJobFilters() {
 }
 
 function RenderJobsByCompany() {
-    console.log("When viewing jobs in modals");
-    console.log(jobFiltersObj)
     $.ajax({
         url: "/Company/GetJobListingsByCompany",
         type: "Post",
@@ -219,14 +209,15 @@ function RenderJobsByCompany() {
             jobSearchFilters : jobFiltersObj
         },
         success: function (response) {
-            console.log(`Paginated Companies are as follows`);
+            if(response.success == false){
+                toastr.error(response.message);
+            }
             $("#jobModalBody").html(response);
         },
         error: function (xhr, status, error) {
             console.warn(status)
             console.warn(xhr)
             console.warn(error)
-
         },
     });
 }

@@ -20,12 +20,6 @@ public class AuthenticateService : IAuthenticateService
 
     }
 
-    // public AuthenticateService(IAuthenticationRepository authenticationRepository)
-    // {
-    //     _authenticationRepository = authenticationRepository;
-    // }
-
-
     public AuthenticationResultViewModel AuthenticateUser(UserCredentialsDTO userCredentials)
     {
         AuthenticationResultViewModel result = new() { Message = string.Empty, Token = string.Empty, Role = string.Empty, Email = string.Empty };
@@ -33,7 +27,7 @@ public class AuthenticateService : IAuthenticateService
         {
             var user = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => userCredentials.Email.ToLower().Trim().Equals(u.Email.ToLower().Trim()));
 
-            if (user == null  || !BcryptHash.Verify(userCredentials.Password, user.Password))
+            if (user == null || !BcryptHash.Verify(userCredentials.Password, user.Password))
             {
                 result.Success = false;
                 result.Message = "Invalid Credentials";
@@ -53,7 +47,8 @@ public class AuthenticateService : IAuthenticateService
 
             var token = _jWTService.GenerateJwtToken(user.Email, role, 1440);
 
-            if(string.IsNullOrEmpty(token)){
+            if (string.IsNullOrEmpty(token))
+            {
                 result.Success = false;
                 result.Message = "Error in JWT Token generation";
                 return result;
@@ -72,6 +67,54 @@ public class AuthenticateService : IAuthenticateService
             result.Message = "Some error occurred in log in";
         }
         return result;
+    }
+
+    public OperationStatusViewModel ResetPassword(PasswordResetDTO passwordReset)
+    {
+
+        OperationStatusViewModel result = new() { Success = false };
+
+        var userAccount = _unitOfWork.AuthenticationRepository
+                                     .GetFirstOrDefault(ua => ua.Email.ToLower().Trim() == passwordReset.Email.ToLower().Trim());
+
+        if (userAccount == null)
+        {
+            result.Message = "User does not exist with this email";
+            return result;
+        }
+
+        if (!passwordReset.PasswordReset.Equals(passwordReset.PasswordResetConfirm))
+        {
+            result.Message = "Passwords do not match";
+            return result;
+        }
+
+        userAccount.Password = BcryptHash.HashPassword(passwordReset.PasswordResetConfirm);
+
+        var status = _unitOfWork.AuthenticationRepository.Update(userAccount);
+
+        if (!status.Success)
+        {
+            result.Message = "Password not changed successfully";
+            return result;
+        }
+
+        result.Success = true;
+        result.Message = "Password changed successfully";
+
+        return result;
+    }
+
+    public bool CheckUserExistsByEmail(string email){
+        email = email.Trim().ToLower();
+        var existingUser = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(ua => ua.Email == email);
+
+        if(existingUser != null){
+            return true;
+        }
+
+        return false;
+
     }
 
 }

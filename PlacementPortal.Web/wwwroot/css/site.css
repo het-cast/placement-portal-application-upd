@@ -433,3 +433,8 @@ body {
         /* opacity: 1; */
         transform: translateY(0);
       }
+
+
+      .border-1px{
+        border: 1px solid black !important;
+      }

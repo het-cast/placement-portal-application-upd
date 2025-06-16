@@ -28,6 +28,4 @@ public class UnitOfWork : IUnitOfWork
     public IResumeRepository ResumeRepository => new ResumeRepository(_context);
 
     public IJobApplicationRepository JobApplicationRepository => new JobApplicationRepository(_context);
-    
-
 }

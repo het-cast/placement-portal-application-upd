@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.RequestDecompression;
 using Microsoft.EntityFrameworkCore;
 using PlacementPortal.BLL;
+using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Repository;
@@ -19,7 +20,7 @@ builder.Services.AddDbContext<PlacementPortalDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
 
-builder.Services.AddScoped(typeof (IGenericRepository<>), typeof (GenericRepository<>));
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 // builder.Services.AddScoped<ICompanyProfileRepository, CompanyProfileRespoitory>();
 builder.Services.AddScoped<IAuthenticateService, AuthenticateService>();
@@ -28,6 +29,10 @@ builder.Services.AddScoped<IJWTService, JWTService>();
 builder.Services.AddScoped<IStudentService, StudentService>();
 builder.Services.AddScoped<ICompanyService, CompanyService>();
 builder.Services.AddScoped<IJobApplicationService, JobApplicationService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IResumeService, ResumeService>();
+builder.Services.AddScoped<EmailHelper>();
+
 
 var app = builder.Build();
 

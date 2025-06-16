@@ -15,10 +15,6 @@ public class CustomAuthorize : Attribute, IAuthorizationFilter
 
   private readonly Dictionary<string, string> _redirectUrls;
 
-//   private readonly string _typeOfPermission;
-
-//   private readonly string _module;
-
   public CustomAuthorize(string[] roles, params string[] redirectUrls)
   {
     _roles = roles;

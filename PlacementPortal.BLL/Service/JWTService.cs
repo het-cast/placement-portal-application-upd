@@ -1,9 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using PlacementPortal.BLL.IService;
+using PlacementPortal.DAL.ViewModels;
 
 namespace PlacementPortal.BLL.Service;
 
@@ -11,9 +13,12 @@ public class JWTService : IJWTService
 {
     private readonly IConfiguration _configuration;
 
-    public JWTService(IConfiguration configuration)
+    private readonly IHttpContextAccessor _httpContextAccessor;
+
+    public JWTService(IConfiguration configuration, IHttpContextAccessor httpContextAccessor)
     {
         _configuration = configuration;
+        _httpContextAccessor = httpContextAccessor;
     }
     public string GenerateJwtToken(string email, string role, int? expiryMinutes = null)
     {
@@ -68,7 +73,6 @@ public class JWTService : IJWTService
             var expiryClaim = jwtToken.Claims.FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.Exp)?.Value;
             if (expiryClaim != null && DateTimeOffset.FromUnixTimeSeconds(long.Parse(expiryClaim)) < DateTime.UtcNow)
             {
-                // _logger.LogWarning("Token has expired.");
                 throw new SecurityTokenExpiredException("Token has expired.");
             }
 
@@ -83,4 +87,18 @@ public class JWTService : IJWTService
             throw new Exception("An error occurred while validating the token.");
         }
     }
+
+    public TokenDataDTO GetTokenData(){
+        var token = _httpContextAccessor.HttpContext.Request.Cookies["AuthToken"];
+
+        var (email, role ) = ValidateToken(token!);
+
+        TokenDataDTO tokenData = new(){
+            Email = email,
+            Role = role
+        };
+
+        return tokenData;
+    }
+
 }

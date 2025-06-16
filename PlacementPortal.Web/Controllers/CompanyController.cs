@@ -19,51 +19,104 @@ public class CompanyController : Controller
     return View();
   }
 
-  public IActionResult RenderCompanyListMainPage(){
-    return PartialView("_CompaniesListMain");
+
+  public IActionResult RenderCompaniesList()
+  {
+    return PartialView("_CompaniesList");
+  }
+
+  public IActionResult RenderCompanyListMainPage()
+  {
+    try
+    {
+      return PartialView("_CompaniesListMain");
+    }
+    catch (Exception Ex)
+    {
+      return RedirectToAction("Company");
+    }
   }
 
   public IActionResult RenderCompanyProfileForm()
   {
-    return PartialView("_AddCompanyProfile");
+    try
+    {
+      return PartialView("_AddCompanyProfile");
+    }
+    catch (Exception Ex)
+    {
+      return RedirectToAction("Company");
+    }
   }
 
   public IActionResult RenderJobListingForm()
   {
-    return PartialView("_JobListingForm");
+    try
+    {
+      return PartialView("_JobListingForm");
+    }
+    catch (Exception Ex)
+    {
+      return RedirectToAction("Company");
+    }
   }
 
-  public IActionResult AddComapanyProfile(CompanyProfileDTO companyProfile)
+  public async Task<IActionResult> AddComapanyProfile(CompanyProfileDTO companyProfile)
   {
-    var result = _companyService.AddCompanyProfile(companyProfile);
 
-    return Json(new { success = result.Success, message = result.Message, companyId = result.Data });
+    try
+    {
+      var result = _companyService.AddCompanyProfile(companyProfile);
+
+      return Json(new { success = result.Success, message = result.Message, companyId = result.Data });
+    }
+    catch (Exception Ex)
+    {
+      return Json(new { success = false, message = "Company Profile was not added" });
+    }
+
+
   }
 
   public IActionResult UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId)
   {
-    var result = _companyService.UpdateCompanyProfile(companyProfile, companyId);
+    try
+    {
+      var result = _companyService.UpdateCompanyProfile(companyProfile, companyId);
 
-    return Json(new { success = result.Success, message = result.Message });
+      return Json(new { success = result.Success, message = result.Message });
+    }
+    catch (Exception Ex)
+    {
+      return Json(new { success = false, message = "Company Profile was not updated" });
+    }
   }
 
   [HttpPost]
   public IActionResult AddJobListings(List<CompanyJobListingDTO> jobListings)
   {
-    var result = _companyService.AddJobListings(jobListings);
-    return Json(new { success = result.Success, message = result.Message });
+    try
+    {
+      var result = _companyService.AddJobListings(jobListings);
+      return Json(new { success = result.Success, message = result.Message });
+    }
+    catch (Exception Ex)
+    {
+      return Json(new { success = false, message = "Job listings were not added" });
+    }
   }
 
   public IActionResult UpdateJobListings(List<CompanyJobListingDTO> jobListings)
   {
-    var result = _companyService.UpdateJobListings(jobListings);
-    return Json(new { success = result.Success, message = result.Message });
-  }
-
-  [HttpGet]
-  public IActionResult RenderCompaniesList()
-  {
-    return PartialView("_CompaniesList");
+    try
+    {
+      var result = _companyService.UpdateJobListings(jobListings);
+      return Json(new { success = result.Success, message = result.Message });
+    }
+    catch (Exception Ex)
+    {
+      return Json(new { success = false, message = "Job listings were not updated" });
+    }
   }
 
   [HttpGet]
@@ -80,6 +133,7 @@ public class CompanyController : Controller
     return Json(new { data = data });
   }
 
+  [HttpPost]
   public IActionResult GetCompaniesList(int pageSize, int currentPage, string searchKeyword, string sortColumn, string sortOrder, JobFiltersDTO jobSearchFilters)
   {
     try
@@ -87,13 +141,14 @@ public class CompanyController : Controller
       var CompanyProfiles = _companyService.GetCompanyProfilesPaginated(currentPage, pageSize, searchKeyword, "", "asc", jobSearchFilters);
       return PartialView("_CompaniesList", CompanyProfiles);
     }
-    catch(Exception Ex){
+    catch (Exception Ex)
+    {
       return RedirectToAction("Company", "Company");
       throw new Exception("Companies List not fetched successfully");
     }
   }
 
-  
+  [HttpPost]
   public IActionResult GetJobListingsByCompany(int companyId, int pageSize, int currentPage, string searchKeyword, string sortColumn, string sortOrder, JobFiltersDTO jobSearchFilters)
   {
     try
@@ -104,6 +159,7 @@ public class CompanyController : Controller
     }
     catch (Exception Ex)
     {
+
       throw new Exception();
     }
   }

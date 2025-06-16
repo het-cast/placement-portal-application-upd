@@ -9,6 +9,7 @@ using PlacementPortal.DAL.Models;
 using PlacementPortal.DAL.ViewModels;
 using Microsoft.Extensions.Logging;
 using System;
+using PlacementPortal.BLL.Constants;
 
 namespace PlacementPortal.BLL.Service;
 
@@ -90,7 +91,7 @@ public class JobApplicationService : IJobApplicationService
 
             if (student.Cgpa < jobListing.MinCgpaRequired || student.PendingBacklog > jobListing.MaxBacklogsAllowed)
             {
-                _logger.LogInformation("Student {StudentId} does not meet eligibility criteria for job {JobListingId}. CGPA: {Cgpa}, Required: {RequiredCgpa}, Backlogs: {Backlogs}, MaxAllowed: {MaxBacklogs}", 
+                _logger.LogInformation("Student {StudentId} does not meet eligibility criteria for job {JobListingId}. CGPA: {Cgpa}, Required: {RequiredCgpa}, Backlogs: {Backlogs}, MaxAllowed: {MaxBacklogs}",
                     student.StudentId, jobListingId, student.Cgpa, jobListing.MinCgpaRequired, student.PendingBacklog, jobListing.MaxBacklogsAllowed);
                 return new OperationStatusViewModel
                 {
@@ -124,7 +125,7 @@ public class JobApplicationService : IJobApplicationService
 
             // Save the application to the database
             var addResult = _unitOfWork.JobApplicationRepository.Add(jobApplication);
-            
+
             if (addResult.Success)
             {
                 _logger.LogInformation("Job application submitted successfully. Student: {StudentId}, Job: {JobListingId}", student.StudentId, jobListingId);
@@ -134,7 +135,7 @@ public class JobApplicationService : IJobApplicationService
                     Message = "Job application submitted successfully."
                 };
             }
-            
+
             _logger.LogError("Failed to save job application. Error: {ErrorMessage}", addResult.Message);
             return new OperationStatusViewModel
             {
@@ -189,224 +190,224 @@ public class JobApplicationService : IJobApplicationService
 
     // }
 
-//     public PaginationDTO<StudentJobApplicationDTO> GetPersonalApplicationsPaginated(PaginationRequestDTO paginationRequest)
-// {
-//     var token = _httpContextAccessor.HttpContext.Request.Cookies["AuthToken"];
-//     var (email, role) = _jwtService.ValidateToken(token);
+    //     public PaginationDTO<StudentJobApplicationDTO> GetPersonalApplicationsPaginated(PaginationRequestDTO paginationRequest)
+    // {
+    //     var token = _httpContextAccessor.HttpContext.Request.Cookies["AuthToken"];
+    //     var (email, role) = _jwtService.ValidateToken(token);
 
-//     var student = _unitOfWork.StudentDetailRepository
-//         .GetFirstOrDefault(sd => sd.Student.Email.ToLower().Trim() == email.ToLower().Trim());
+    //     var student = _unitOfWork.StudentDetailRepository
+    //         .GetFirstOrDefault(sd => sd.Student.Email.ToLower().Trim() == email.ToLower().Trim());
 
-//     var (totalCount, applications) = _unitOfWork.JobApplicationRepository
-//         .GetStudentApplicationsPaginated(
-//             studentId: student.StudentId,
-//             currentPage: paginationRequest.CurrentPage,
-//             pageSize: paginationRequest.PageSize,
-//             searchFilter: paginationRequest.SearchFilter,
-//             sortColumn: paginationRequest.SortColumn,
-//             sortOrder: paginationRequest.SortOrder
-//         );
+    //     var (totalCount, applications) = _unitOfWork.JobApplicationRepository
+    //         .GetStudentApplicationsPaginated(
+    //             studentId: student.StudentId,
+    //             currentPage: paginationRequest.CurrentPage,
+    //             pageSize: paginationRequest.PageSize,
+    //             searchFilter: paginationRequest.SearchFilter,
+    //             sortColumn: paginationRequest.SortColumn,
+    //             sortOrder: paginationRequest.SortOrder
+    //         );
 
-//     return new PaginationDTO<StudentJobApplicationDTO>
-//     {
-//         Items = applications,
-//         TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
-//         TotalRecords = totalCount,
-//         PageSize = paginationRequest.PageSize,
-//         CurrentPage = paginationRequest.CurrentPage,
+    //     return new PaginationDTO<StudentJobApplicationDTO>
+    //     {
+    //         Items = applications,
+    //         TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
+    //         TotalRecords = totalCount,
+    //         PageSize = paginationRequest.PageSize,
+    //         CurrentPage = paginationRequest.CurrentPage,
 
-//     };
-// }
+    //     };
+    // }
 
-public PaginationDTO<StudentJobApplicationDTO> GetPersonalApplicationsPaginated(PaginationRequestDTO paginationRequest)
-{
-    try
+    public PaginationDTO<StudentJobApplicationDTO> GetPersonalApplicationsPaginated(PaginationRequestDTO paginationRequest)
     {
-        if (paginationRequest == null)
+        try
         {
-            _logger.LogWarning("Null pagination request provided");
+            if (paginationRequest == null)
+            {
+                _logger.LogWarning("Null pagination request provided");
+                return new PaginationDTO<StudentJobApplicationDTO>
+                {
+                    Items = new List<StudentJobApplicationDTO>(),
+                    TotalPages = 0,
+                    TotalRecords = 0,
+                    PageSize = 0,
+                    CurrentPage = 0
+                };
+            }
+
+            var token = _httpContextAccessor.HttpContext?.Request.Cookies["AuthToken"];
+            if (string.IsNullOrEmpty(token))
+            {
+                _logger.LogWarning("No authentication token found for personal applications");
+                return new PaginationDTO<StudentJobApplicationDTO>
+                {
+                    Items = new List<StudentJobApplicationDTO>(),
+                    TotalPages = 0,
+                    TotalRecords = 0,
+                    PageSize = paginationRequest.PageSize,
+                    CurrentPage = paginationRequest.CurrentPage
+                };
+            }
+
+            var (email, role) = _jwtService.ValidateToken(token);
+            if (string.IsNullOrEmpty(email))
+            {
+                _logger.LogWarning("Invalid authentication token for personal applications");
+                return new PaginationDTO<StudentJobApplicationDTO>
+                {
+                    Items = new List<StudentJobApplicationDTO>(),
+                    TotalPages = 0,
+                    TotalRecords = 0,
+                    PageSize = paginationRequest.PageSize,
+                    CurrentPage = paginationRequest.CurrentPage
+                };
+            }
+
+            var student = _unitOfWork.StudentDetailRepository
+                .GetFirstOrDefault(sd => sd.Student.Email.ToLower().Trim() == email.ToLower().Trim());
+
+            if (student == null)
+            {
+                _logger.LogWarning("Student not found for email: {Email}", email);
+                return new PaginationDTO<StudentJobApplicationDTO>
+                {
+                    Items = new List<StudentJobApplicationDTO>(),
+                    TotalPages = 0,
+                    TotalRecords = 0,
+                    PageSize = paginationRequest.PageSize,
+                    CurrentPage = paginationRequest.CurrentPage
+                };
+            }
+
+            var (totalCount, applications) = _unitOfWork.JobApplicationRepository
+                .GetStudentApplicationsPaginated(
+                    studentId: student.StudentId,
+                    currentPage: paginationRequest.CurrentPage,
+                    pageSize: paginationRequest.PageSize,
+                    searchFilter: paginationRequest.SearchFilter,
+                    sortColumn: paginationRequest.SortColumn,
+                    sortOrder: paginationRequest.SortOrder
+                );
+
+            var dtoList = applications.Select(app => new StudentJobApplicationDTO
+            {
+                StudentId = app.StudentId,
+                AppliedDate = app.AppliedDate,
+                ModifiedDate = app.ModifiedDate,
+                JobListingId = app.CompanyListingId,
+                ApplyStatus = app.ApplyStatus,
+                MinPackageOffered = app.CompanyListing.MinimumSalary ?? 0,
+                MaxPackageOffered = app.CompanyListing.MaximumSalary ?? 0,
+                JobDomain = app.CompanyListing.JobDomain!,
+                JobProfile = app.CompanyListing.JobProfile,
+                CompanyName = app.CompanyListing.Company.Name
+            }).ToList();
+
             return new PaginationDTO<StudentJobApplicationDTO>
             {
-                Items = new List<StudentJobApplicationDTO>(),
-                TotalPages = 0,
-                TotalRecords = 0,
-                PageSize = 0,
-                CurrentPage = 0
+                Items = dtoList,
+                TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
+                TotalRecords = totalCount,
+                PageSize = paginationRequest.PageSize,
+                CurrentPage = paginationRequest.CurrentPage,
+                StartIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + 1,
+                EndIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + dtoList.Count
             };
         }
-
-        var token = _httpContextAccessor.HttpContext?.Request.Cookies["AuthToken"];
-        if (string.IsNullOrEmpty(token))
+        catch (Exception ex)
         {
-            _logger.LogWarning("No authentication token found for personal applications");
+            _logger.LogError(ex, "Error occurred while getting personal applications paginated");
             return new PaginationDTO<StudentJobApplicationDTO>
             {
                 Items = new List<StudentJobApplicationDTO>(),
                 TotalPages = 0,
                 TotalRecords = 0,
+                PageSize = paginationRequest?.PageSize ?? 10,
+                CurrentPage = paginationRequest?.CurrentPage ?? 1
+            };
+        }
+    }
+
+    public PaginationDTO<StudentJobApplicationDTO> GetApplicationsForTpoPaginated(PaginationRequestDTO paginationRequest)
+    {
+        try
+        {
+            if (paginationRequest == null)
+            {
+                _logger.LogWarning("Null pagination request provided for TPO applications");
+                return new PaginationDTO<StudentJobApplicationDTO>
+                {
+                    Items = new List<StudentJobApplicationDTO>(),
+                    TotalPages = 0,
+                    TotalRecords = 0,
+                    PageSize = 0,
+                    CurrentPage = 0
+                };
+            }
+
+            var (totalCount, jobApplications) = _unitOfWork.JobApplicationRepository
+                .GetApplicationsForTpoPaginated(
+                    currentPage: paginationRequest.CurrentPage,
+                    pageSize: paginationRequest.PageSize,
+                    searchFilter: paginationRequest.SearchFilter,
+                    sortColumn: paginationRequest.SortColumn,
+                    sortOrder: paginationRequest.SortOrder
+                );
+
+            var dtoList = jobApplications.Select(app => new StudentJobApplicationDTO
+            {
+                ApplicationId = app.Id,
+                JobProfile = app.CompanyListing.JobProfile,
+                CompanyName = app.CompanyListing.Company.Name,
+                StudentId = app.StudentId,
+                AppliedDate = app.AppliedDate,
+                ModifiedDate = app.ModifiedDate,
+                JobListingId = app.CompanyListingId,
+                ApplyStatus = app.ApplyStatus,
+                MinPackageOffered = app.CompanyListing?.MinimumSalary ?? 0,
+                MaxPackageOffered = app.CompanyListing?.MaximumSalary ?? 0,
+                StudentName = app.Student.UserDetails
+                    .Select(sd => $"{sd.FirstName} {sd.MiddleName} {sd.LastName}".Trim())
+                    .FirstOrDefault() ?? "N/A"
+            }).ToList();
+
+            return new PaginationDTO<StudentJobApplicationDTO>
+            {
+                Items = dtoList,
+                TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
+                TotalRecords = totalCount,
                 PageSize = paginationRequest.PageSize,
                 CurrentPage = paginationRequest.CurrentPage
             };
         }
-
-        var (email, role) = _jwtService.ValidateToken(token);
-        if (string.IsNullOrEmpty(email))
+        catch (Exception ex)
         {
-            _logger.LogWarning("Invalid authentication token for personal applications");
+            _logger.LogError(ex, "Error occurred while getting TPO applications paginated");
             return new PaginationDTO<StudentJobApplicationDTO>
             {
                 Items = new List<StudentJobApplicationDTO>(),
                 TotalPages = 0,
                 TotalRecords = 0,
-                PageSize = paginationRequest.PageSize,
-                CurrentPage = paginationRequest.CurrentPage
+                PageSize = paginationRequest?.PageSize ?? 10,
+                CurrentPage = paginationRequest?.CurrentPage ?? 1
             };
         }
-
-        var student = _unitOfWork.StudentDetailRepository
-            .GetFirstOrDefault(sd => sd.Student.Email.ToLower().Trim() == email.ToLower().Trim());
-
-        if (student == null)
-        {
-            _logger.LogWarning("Student not found for email: {Email}", email);
-            return new PaginationDTO<StudentJobApplicationDTO>
-            {
-                Items = new List<StudentJobApplicationDTO>(),
-                TotalPages = 0,
-                TotalRecords = 0,
-                PageSize = paginationRequest.PageSize,
-                CurrentPage = paginationRequest.CurrentPage
-            };
-        }
-
-        var (totalCount, applications) = _unitOfWork.JobApplicationRepository
-            .GetStudentApplicationsPaginated(
-                studentId: student.StudentId,
-                currentPage: paginationRequest.CurrentPage,
-                pageSize: paginationRequest.PageSize,
-                searchFilter: paginationRequest.SearchFilter,
-                sortColumn: paginationRequest.SortColumn,
-                sortOrder: paginationRequest.SortOrder
-            );
-
-        var dtoList = applications.Select(app => new StudentJobApplicationDTO
-        {
-            StudentId = app.StudentId,
-            AppliedDate = app.AppliedDate,
-            ModifiedDate = app.ModifiedDate,
-            JobListingId = app.CompanyListingId,
-            ApplyStatus = app.ApplyStatus,
-            MinPackageOffered = app.CompanyListing.MinimumSalary ?? 0,
-            MaxPackageOffered = app.CompanyListing.MaximumSalary ?? 0,
-            JobDomain = app.CompanyListing.JobDomain!,
-            JobProfile = app.CompanyListing.JobProfile,
-            CompanyName = app.CompanyListing.Company.Name
-        }).ToList();
-
-        return new PaginationDTO<StudentJobApplicationDTO>
-        {
-            Items = dtoList,
-            TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
-            TotalRecords = totalCount,
-            PageSize = paginationRequest.PageSize,
-            CurrentPage = paginationRequest.CurrentPage,
-            StartIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + 1,
-            EndIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + dtoList.Count
-        };
     }
-    catch (Exception ex)
-    {
-        _logger.LogError(ex, "Error occurred while getting personal applications paginated");
-        return new PaginationDTO<StudentJobApplicationDTO>
-        {
-            Items = new List<StudentJobApplicationDTO>(),
-            TotalPages = 0,
-            TotalRecords = 0,
-            PageSize = paginationRequest?.PageSize ?? 10,
-            CurrentPage = paginationRequest?.CurrentPage ?? 1
-        };
-    }
-}
 
-public PaginationDTO<StudentJobApplicationDTO> GetApplicationsForTpoPaginated(PaginationRequestDTO paginationRequest)
-{
-    try
-    {
-        if (paginationRequest == null)
-        {
-            _logger.LogWarning("Null pagination request provided for TPO applications");
-            return new PaginationDTO<StudentJobApplicationDTO>
-            {
-                Items = new List<StudentJobApplicationDTO>(),
-                TotalPages = 0,
-                TotalRecords = 0,
-                PageSize = 0,
-                CurrentPage = 0
-            };
-        }
+    // public JobApplicationDataDTO GetApplicationDetails(int applicationId){
+    //         var applicationDetails = _unitOfWork.JobApplicationRepository.GetFirstOrDefault(ja => ja.Id == applicationId);
 
-        var (totalCount, jobApplications) = _unitOfWork.JobApplicationRepository
-            .GetApplicationsForTpoPaginated(
-                currentPage: paginationRequest.CurrentPage,
-                pageSize: paginationRequest.PageSize,
-                searchFilter: paginationRequest.SearchFilter,
-                sortColumn: paginationRequest.SortColumn,
-                sortOrder: paginationRequest.SortOrder
-            );
+    //         var studentDetails = _unitOfWork.StudentDetailRepository.GetFirstOrDefault(sd => sd.StudentId == applicationDetails.StudentId);
 
-        var dtoList = jobApplications.Select(app => new StudentJobApplicationDTO
-        {
-            ApplicationId = app.Id,
-            JobProfile = app.CompanyListing.JobProfile,
-            CompanyName = app.CompanyListing.Company.Name,
-            StudentId = app.StudentId,
-            AppliedDate = app.AppliedDate,
-            ModifiedDate = app.ModifiedDate,
-            JobListingId = app.CompanyListingId,
-            ApplyStatus = app.ApplyStatus,
-            MinPackageOffered = app.CompanyListing?.MinimumSalary ?? 0,
-            MaxPackageOffered = app.CompanyListing?.MaximumSalary ?? 0,
-            StudentName = app.Student.UserDetails
-                .Select(sd => $"{sd.FirstName} {sd.MiddleName} {sd.LastName}".Trim())
-                .FirstOrDefault() ?? "N/A"
-        }).ToList();
+    //         var userDetails = _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.UserId == applicationDetails.StudentId);
 
-        return new PaginationDTO<StudentJobApplicationDTO>
-        {
-            Items = dtoList,
-            TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
-            TotalRecords = totalCount,
-            PageSize = paginationRequest.PageSize,
-            CurrentPage = paginationRequest.CurrentPage
-        };
-    }
-    catch (Exception ex)
-    {
-        _logger.LogError(ex, "Error occurred while getting TPO applications paginated");
-        return new PaginationDTO<StudentJobApplicationDTO>
-        {
-            Items = new List<StudentJobApplicationDTO>(),
-            TotalPages = 0,
-            TotalRecords = 0,
-            PageSize = paginationRequest?.PageSize ?? 10,
-            CurrentPage = paginationRequest?.CurrentPage ?? 1
-        };
-    }
-}
+    //         JobApplicationDataDTO applicationData = new JobApplicationDataDTO{
+    //             StudentEmail = studentDetails!.Student.Email,
+    //             StudentName = userDetails.FirstName + userDetails.MiddleName + userDetails.LastName
+    //         }
 
-// public JobApplicationDataDTO GetApplicationDetails(int applicationId){
-//         var applicationDetails = _unitOfWork.JobApplicationRepository.GetFirstOrDefault(ja => ja.Id == applicationId);
-
-//         var studentDetails = _unitOfWork.StudentDetailRepository.GetFirstOrDefault(sd => sd.StudentId == applicationDetails.StudentId);
-
-//         var userDetails = _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.UserId == applicationDetails.StudentId);
-
-//         JobApplicationDataDTO applicationData = new JobApplicationDataDTO{
-//             StudentEmail = studentDetails!.Student.Email,
-//             StudentName = userDetails.FirstName + userDetails.MiddleName + userDetails.LastName
-//         }
-
-//     } 
+    //     } 
 
 
     public JobApplicationDataDTO GetApplicationDetails(int applicationId)
@@ -469,7 +470,24 @@ public PaginationDTO<StudentJobApplicationDTO> GetApplicationsForTpoPaginated(Pa
             _logger.LogError(ex, "Error occurred while getting application details for ID: {ApplicationId}", applicationId);
             return null;
         }
-    } 
+    }
+
+    
+
+
+
+    // public int GetActiveJobListingCount(){
+    //     var activeListingCount = _unitOfWork.CompanyJobListingRepository.Count(jl => jl.IsDeleted == false);
+    //     return activeListingCount;
+    // }
+
+    // public int StudentsAppliedToJobListing(){
+
+    // }
+
+    // public TPODashboardDTO GetDashboardDetails(string timeFilter){
+    //     // var activeListingCount = _unitOfWork.CompanyJobListingRepository.Count(jl => jl.IsDeleted == false && )
+    // }
 
 
 

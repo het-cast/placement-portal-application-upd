@@ -17,77 +17,50 @@
                         <label for="enrollmentNumber">Company Name</label>
                         <span asp-validation-for="Name" class="text-danger"></span>
                     </div>
-                    @* <div class="form-floating mb-1">
-                    <select class="form-select" id="addNewModifierUnit">
-                    <option value="">Select Degree</option>
-                    <option>Bachelors</option>
-                    <option>Masters</option>
-                    </select>
-                    <label for="addNewModifierUnit">Degree</label>
-                    <span asp-validation-for="" class="text-danger"></span>
-                    </div> *@
                 </div>
-                @* <div class="col-12 col-md mb-2 mb-md-0">
-                <div class="form-floating mb-1">
-                <input type="text" class="form-control" id="enrollmentNumber"
-                placeholder="Enrollment Number : ">
-                <label for="enrollmentNumber">Company Type</label>
-                <span class="text-danger"></span>
-                </div>
-                </div> *@
+                <div class="row row-cols-2 mb-3">
 
-                @* <div>
-                <label class="form-label">Middle Name</label>
-                <input type="text" class="form-control" placeholder="Enter your full name" />
-                </div>
-                <div>
-                <label class="form-label">Last Name</label>
-                <input type="text" class="form-control" placeholder="Enter your full name" />
-                </div> *@
-            </div>
-            <div class="row row-cols-2 mb-3">
-
-                <div class="col-12 col-md mb-2 mb-md-0">
-                    <div class="form-floating mb-1">
-                        <input asp-for="CompanyWebsite" type="text" class="form-control" id="enrollmentNumber"
-                            placeholder="Enrollment Number : ">
-                        <label for="enrollmentNumber">Company Website</label>
-                        <span asp-validation-for="CompanyWebsite" class="text-danger"></span>
+                    <div class="col-12 col-md mb-2 mb-md-0">
+                        <div class="form-floating mb-1">
+                            <input asp-for="CompanyWebsite" type="text" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Company Website</label>
+                            <span asp-validation-for="CompanyWebsite" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md mb-2 mb-md-0">
+                        <div class="form-floating mb-1">
+                            <input asp-for="Location" type="text" class="form-control" id="enrollmentNumber"
+                                placeholder="Enrollment Number : ">
+                            <label for="enrollmentNumber">Company Location</label>
+                            <span asp-validation-for="Location" class="text-danger"></span>
+                        </div>
                     </div>
                 </div>
-                <div class="col-12 col-md mb-2 mb-md-0">
-                    <div class="form-floating mb-1">
-                        <input asp-for="Location" type="text" class="form-control" id="enrollmentNumber"
-                            placeholder="Enrollment Number : ">
-                        <label for="enrollmentNumber">Company Location</label>
-                        <span asp-validation-for="Location" class="text-danger"></span>
+                <div class="row mb-3">
+                    <div class="col-12 col-md mb-2 mb-md-0">
+                        <div class="form-floating mb-1">
+                            <input asp-for="Description" type="text" class="form-control" id="floatingInput"
+                                placeholder="Address">
+                            <label for="floatingInput">Description</label>
+                            <span asp-validation-for="Description" class="ms-2 text-danger"></span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="row mb-3">
-                <div class="col-12 col-md mb-2 mb-md-0">
-                    <div class="form-floating mb-1">
-                        <input asp-for="Description" type="text" class="form-control" id="floatingInput"
-                            placeholder="Address">
-                        <label for="floatingInput">Description</label>
-                        <span asp-validation-for="Description" class="ms-2 text-danger"></span>
-                    </div>
-                </div>
-            </div>
 
-            <div class="d-grid mt-4">
-                @if (Model == null || Model.CompanyId <= 0)
-                {
-                    <button type="submit" class="btn text-white" id="SaveCompanyAndNavigateJob"
-                        style="background-color: #667eea;">Save Company Profile and
-                        Next</button>
-                }
-                else if (Model.CompanyId > 0)
-                {
-                    <button type="submit" class="btn text-white" data-companyid="@Model.CompanyId" id="updateCompanyProfileSubmit"
-                        style="background-color: #667eea;">Update Profile</button>
-                }
-            </div>
+                <div class="d-grid mt-4">
+                    @if (Model == null || Model.CompanyId <= 0)
+                    {
+                        <button type="submit" class="btn text-white" id="SaveCompanyAndNavigateJob"
+                            style="background-color: #667eea;">Save Company Profile and
+                            Next</button>
+                    }
+                    else if (Model.CompanyId > 0)
+                    {
+                        <button type="submit" class="btn text-white" data-companyid="@Model.CompanyId"
+                            id="updateCompanyProfileSubmit" style="background-color: #667eea;">Update Profile</button>
+                    }
+                </div>
         </form>
     </div>
 </div>

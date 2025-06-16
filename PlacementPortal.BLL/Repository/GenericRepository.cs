@@ -66,8 +66,10 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
-    public GenericReturnDTO Remove(T entity){
-        try{
+    public GenericReturnDTO Remove(T entity)
+    {
+        try
+        {
             _dbSet.Remove(entity);
             _context.SaveChanges();
             return new GenericReturnDTO
@@ -77,7 +79,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
                 Data = entity
             };
         }
-        catch(Exception Ex)
+        catch (Exception Ex)
         {
             return new GenericReturnDTO
             {
@@ -86,10 +88,6 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
             };
         }
     }
-
-    // public GenericReturnDTO SoftDelete(T entity){
-
-    // }
 
     public GenericReturnDTO AddRange(List<T> entities)
     {
@@ -137,12 +135,6 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
-    // public void Update(T entity)
-    // {
-    //     _dbSet.Update(entity);
-    //     _context.SaveChanges();
-    // }
-
     public T? GetFirstOrDefault(Expression<Func<T, bool>> expression)
     {
         return _dbSet.Where(expression).FirstOrDefault();
@@ -158,8 +150,30 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         return _dbSet.Where(expression).ToList();
     }
 
-    // public (int, List<TResult>)
+    public List<TResult> GetListDesired<TResult>(Expression<Func<T, bool>> expression, Expression<Func<T, TResult>> selectExpression)
+    {
+        return _dbSet.Where(expression).Select(selectExpression).ToList();
+    }
 
+
+    public IQueryable<T> GetQueryable(Expression<Func<T, bool>> expression)
+    {
+        return _dbSet.Where(expression).AsQueryable();
+    }
+
+    public int Count(Expression<Func<T, bool>> expression)
+    {
+        try
+        {
+            var list = _dbSet.Where(expression).ToList();
+            return list.Count;
+        }
+        catch(Exception Ex){
+            throw;
+        }
+
+
+    }
 
     public (int, List<TResult>) GetListPaginated<TResult>(
     Expression<Func<T, bool>> expression,
@@ -195,32 +209,45 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
     Expression<Func<T, bool>> filter,
     params Expression<Func<T, object>>[] includes
 )
-{
-    try
     {
-        IQueryable<T> query = _dbSet;
-
-        if (filter != null)
+        try
         {
-            query = query.Where(filter);
-        }
+            IQueryable<T> query = _dbSet;
 
-        if (includes != null)
-        {
-            foreach (var include in includes)
+            if (filter != null)
             {
-                query = query.Include(include);
+                query = query.Where(filter);
             }
+
+            if (includes != null)
+            {
+                foreach (var include in includes)
+                {
+                    query = query.Include(include);
+                }
+            }
+
+            return query.FirstOrDefault();
         }
-
-        return query.FirstOrDefault();
+        catch (Exception ex)
+        {
+            throw;
+        }
     }
-    catch (Exception ex)
-    {
-        throw; // Optionally log or wrap the exception here
-    }
-}
 
+    // public IQueryable<T> ApplyDateFilter(IQueryable<T> query, string dateSelect,
+    // Expression<Func<T,bool>> dateSelector)
+    // {
+    //     var today = DateTime.Today;
+
+    //     return dateSelect?.ToLower() switch
+    //     {
+    //         "last7days" => query.Where(e => EF.Property<DateTime>(e, dateSelector.GetPropertyName()) >= today.AddDays(-7)),
+    //     }
+
+    // }
+
+    
 
 
 }

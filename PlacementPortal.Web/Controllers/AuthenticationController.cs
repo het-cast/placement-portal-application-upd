@@ -1,5 +1,8 @@
+using System.Net;
+using System.Web;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Binders;
+using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.DAL.ViewModels;
 
@@ -11,15 +14,19 @@ public class AuthenticationController : Controller
 
     private readonly IJWTService _jWTService;
 
-    public AuthenticationController(IAuthenticateService authenticateService, IJWTService jWTService)
+    private readonly EmailHelper emailHelper;
+
+    public AuthenticationController(IAuthenticateService authenticateService, IJWTService jWTService, EmailHelper emailHelper)
     {
         _authenticateService = authenticateService;
         _jWTService = jWTService;
+        this.emailHelper = emailHelper;
     }
 
     public IActionResult Login()
     {
-        try{
+        try
+        {
             string rememberMe = Request.Cookies["RememberMe"];
             string authToken = Request.Cookies["AuthToken"];
 
@@ -108,19 +115,131 @@ public class AuthenticationController : Controller
         }
     }
 
-    public IActionResult LogOut(){
-        try{
-            if(Request.Cookies["AuthToken"] != null){
+    public IActionResult LogOut()
+    {
+        try
+        {
+            if (Request.Cookies["AuthToken"] != null)
+            {
                 Response.Cookies.Delete("AuthToken");
                 Response.Cookies.Delete("Email");
                 Response.Cookies.Delete("Role");
             }
 
-            return RedirectToAction("Login", "Authentication"); 
+            return RedirectToAction("Login", "Authentication");
         }
-        catch(Exception Ex){
+        catch (Exception Ex)
+        {
             return RedirectToAction("Login", "Authentication");
         }
     }
+
+    public IActionResult ForgotPassword(string email)
+    {
+
+        if (!string.IsNullOrEmpty(email))
+        {
+            email = string.IsNullOrWhiteSpace(email) ? string.Empty : email.Trim().ToLower();
+        }
+        return View("ForgotPassword", new ForgotPasswordViewModel() { Email = email });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ForgotPasswordPost(string email)
+    {
+        try
+        {
+            email = email.Trim().ToLower();
+
+            if (string.IsNullOrEmpty(email))
+            {
+                TempData["ErrorMessage"] = "No Email found";
+                return RedirectToAction("ForgotPassword");
+            }
+
+            var userExists = _authenticateService.CheckUserExistsByEmail(email);
+
+            if (!userExists)
+            {
+                TempData["ErrorMessage"] = "User Does not exist with this email";
+                return RedirectToAction("Login");
+            }
+
+            var token = _jWTService.GenerateJwtToken(email, "User", 1440);
+
+            var resetUrl = Url.Action("ResetPassword", "Authentication", new
+            {
+                email = email,
+                token = token
+            }, Request.Scheme);
+
+            string htmlMessage = $@" 
+                                    <div style='background-color: #0066a7; height: 100px; display: flex;justify-content:center; gap-2;          align-items:center ' class=''> 
+                                    <h2 style='color:white;'>Placement Portal Application</h2> 
+                                    </div> 
+                                    <div class='m-3'> 
+                                    <p>Please click <a href='{HttpUtility.HtmlEncode(resetUrl)}'>here</a> to reset your account Password</p>
+                                    <p>If you encounter any issues or have any questions, please do not hesitate to contact our support team.</p>
+                                    <p><span style='color: orange;'>Important Note:</span> For security reasons, the link will expire in 24 hours. If you did not request a password reset, please ignore this email or contact our support team immediately</p>
+                                    </div>";
+
+            bool emailSent = await emailHelper.SendEmailAsync(email, "Password Reset Request", htmlMessage);
+
+            if (emailSent)
+            {
+                TempData["SuccessMessage"] = "Password reset Link sent successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to send email. Please try again.";
+            }
+
+            return RedirectToAction("Login");
+        }
+        catch (Exception ex)
+        {
+            TempData["ErrorMessage"] = "An unexpected error occurred. Please try again later.";
+            return RedirectToAction("ForgotPassword");
+        }
+    }
+
+    public IActionResult ResetPassword(string email, string token){
+        var (emailFromToken, role ) = _jWTService.ValidateToken(token);
+
+        if(email != emailFromToken) {
+            TempData["ErrorMessage"] = "Email Mismatch, Please Try Again later!";
+            return RedirectToAction("ForgotPassword");
+        };
+
+        if(!string.IsNullOrEmpty(email)){
+            email = WebUtility.UrlDecode(email.Trim().ToLower());
+        }
+        else {
+            email = "";
+        }
+        PasswordResetDTO resetData = new(){Email = email};
+
+        return View("ResetPassword", resetData);
+    }
+
+    [HttpPost]
+    public IActionResult ResetPasswordPost(PasswordResetDTO passwordResetDTO){
+        try{
+            var result = _authenticateService.ResetPassword(passwordResetDTO);
+            if(result.Success){
+                TempData["SuccessMessage"] = "Password Changed Successfully";
+            }
+            TempData["ErrorMessage"] = "Password not changed Successfully!";
+
+            return RedirectToAction("Login");
+        }
+        catch(Exception Ex){
+            TempData["ErrorMessage"] = "Password not changed Successfully!";
+
+            return RedirectToAction("ResetPassword", new { email = passwordResetDTO.Email });
+        }
+    }
+
+
 
 }

@@ -12,4 +12,3 @@ public class JobFiltersDTO
 
     public string JobDomain { get ; set ; }
 }
-

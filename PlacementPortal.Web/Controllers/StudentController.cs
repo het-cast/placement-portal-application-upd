@@ -95,6 +95,7 @@ public class StudentController : Controller
 
     return Json(new { success = result.Success, message = result.Message });
   }
+  
   [HttpGet]
   public IActionResult GetDepartments()
   {
