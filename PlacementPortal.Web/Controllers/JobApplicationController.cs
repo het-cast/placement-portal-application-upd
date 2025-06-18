@@ -32,11 +32,11 @@ public class JobApplicationController : Controller
     }
 
     [HttpPost]
-    public IActionResult ApplyForJob(int jobListingId)
+    public async Task<IActionResult> ApplyForJob(int jobListingId)
     {
         try
         {
-            var result = _jobApplicationService.SubmitJobApplicationAsync(jobListingId);
+            OperationStatusViewModel result = await _jobApplicationService.SubmitJobApplicationAsync(jobListingId);
             return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
         }
         catch (Exception ex)
@@ -51,39 +51,39 @@ public class JobApplicationController : Controller
     }
 
     [HttpGet]    
-    public IActionResult ViewApplicationByStudentPaginated(PaginationRequestDTO paginationRequest)
+    public async Task<IActionResult> ViewApplicationByStudentPaginated(PaginationRequestDTO paginationRequest)
     {
         try
         {
-            var jobApplications = _jobApplicationService.GetPersonalApplicationsPaginated(paginationRequest);
+            PaginationDTO<StudentJobApplicationDTO> jobApplications = await _jobApplicationService.GetPersonalApplicationsPaginated(paginationRequest);
             return PartialView("_JobApplicationByStudent", jobApplications);
         }
-        catch (Exception Ex)
+        catch (Exception)
         {
             return Json(new { success = false, message = "Failed to load Applications" });
         }
     }
 
     [HttpGet]
-    public IActionResult ViewApplicationsPaginated(PaginationRequestDTO paginationRequest)
+    public async Task<IActionResult> ViewApplicationsPaginated(PaginationRequestDTO paginationRequest)
     {
         try
         {
-            var jobApplications = _jobApplicationService.GetApplicationsForTpoPaginated(paginationRequest);
+            PaginationDTO<StudentJobApplicationDTO> jobApplications = await _jobApplicationService.GetApplicationsForTpoPaginated(paginationRequest);
             return PartialView("_JobApplicationsPaginated", jobApplications);
         }
-        catch (Exception Ex)
+        catch (Exception)
         {
             return Json(new { success = false, message = "Failed to load Student Applications" });
         }
     }
 
     [HttpGet]
-    public IActionResult GetJobApplicationDetails(int applicationId)
+    public async Task<IActionResult> GetJobApplicationDetails(int applicationId)
     {
         try
         {
-            var applicationData = _jobApplicationService.GetApplicationDetails(applicationId);
+            JobApplicationDataDTO applicationData = await _jobApplicationService.GetApplicationDetails(applicationId);
             return PartialView("_ApplicationDetails", applicationData);
         }
         catch (Exception Ex)
@@ -100,14 +100,14 @@ public class JobApplicationController : Controller
 
         fileName = Uri.UnescapeDataString(fileName);
 
-        var justFileName = Path.GetFileName(fileName); // Only get file name, not folders
+        string justFileName = Path.GetFileName(fileName); // Only get file name, not folders
 
-        var resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "resumes");
-        var fullPath = Path.Combine(resumeFolder, justFileName);
+        string resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "resumes");
+        string fullPath = Path.Combine(resumeFolder, justFileName);
 
         if (!System.IO.File.Exists(fullPath))
             return NotFound("Resume not found.");
-        var ext = Path.GetExtension(justFileName).ToLowerInvariant();
+        string ext = Path.GetExtension(justFileName).ToLowerInvariant();
         if (ext != ".pdf")
             return Content("Preview not supported. Please download the file.");
 
@@ -120,17 +120,17 @@ public class JobApplicationController : Controller
         if (string.IsNullOrWhiteSpace(fileName))
             return BadRequest("Invalid file name.");
 
-        var sanitizedPath = fileName.Replace("/", Path.DirectorySeparatorChar.ToString());
+        string sanitizedPath = fileName.Replace("/", Path.DirectorySeparatorChar.ToString());
 
-        var resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-        var fullPath = Path.Combine(resumeFolder, sanitizedPath);
+        string resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+        string fullPath = Path.Combine(resumeFolder, sanitizedPath);
 
         if (!System.IO.File.Exists(fullPath))
             return NotFound("Resume not found.");
 
-        var contentType = "application/octet-stream"; 
-        var downloadFileName = Path.GetFileName(fullPath); 
-        var fileBytes = System.IO.File.ReadAllBytes(fullPath);
+        string contentType = "application/octet-stream"; 
+        string downloadFileName = Path.GetFileName(fullPath); 
+        byte[] fileBytes = System.IO.File.ReadAllBytes(fullPath);
 
         return File(fileBytes, contentType, downloadFileName);
     }

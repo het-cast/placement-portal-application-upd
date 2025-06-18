@@ -18,12 +18,12 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
 
     }
 
-    public GenericReturnDTO Add(T entity)
+    public async Task<GenericReturnDTO> Add(T entity)
     {
         try
         {
-            _dbSet.Add(entity);
-            _context.SaveChanges();
+            await _dbSet.AddAsync(entity);
+            await _context.SaveChangesAsync();
 
             return new GenericReturnDTO
             {
@@ -47,7 +47,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         try
         {
             _dbSet.Update(entity);
-            _context.SaveChanges();
+            _context.SaveChangesAsync();
 
             return new GenericReturnDTO
             {
@@ -75,7 +75,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
             return new GenericReturnDTO
             {
                 Success = true,
-                Message = "Entity Updated Successfully",
+                Message = "Entity Removed Successfully",
                 Data = entity
             };
         }
@@ -89,12 +89,12 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
-    public GenericReturnDTO AddRange(List<T> entities)
+    public async Task<GenericReturnDTO> AddRange(List<T> entities)
     {
         try
         {
-            _dbSet.AddRange(entities);
-            _context.SaveChanges();
+            await _dbSet.AddRangeAsync(entities);
+            await _context.SaveChangesAsync();
             return new GenericReturnDTO
             {
                 Success = true,
@@ -135,24 +135,24 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
-    public T? GetFirstOrDefault(Expression<Func<T, bool>> expression)
+    public async Task<T> GetFirstOrDefault(Expression<Func<T, bool>> expression)
     {
-        return _dbSet.Where(expression).FirstOrDefault();
+        return await _dbSet.Where(expression).FirstOrDefaultAsync() ?? throw new InvalidOperationException("Entity not found.");
     }
 
-    public bool Exists(Expression<Func<T, bool>> expression)
+    public async Task<bool> Exists(Expression<Func<T, bool>> expression)
     {
-        return _dbSet.Any(expression);
+        return await _dbSet.AnyAsync(expression);
     }
 
-    public List<T> GetList(Expression<Func<T, bool>> expression)
+    public async Task<List<T>> GetList(Expression<Func<T, bool>> expression)
     {
-        return _dbSet.Where(expression).ToList();
+        return await _dbSet.Where(expression).ToListAsync();
     }
 
-    public List<TResult> GetListDesired<TResult>(Expression<Func<T, bool>> expression, Expression<Func<T, TResult>> selectExpression)
+    public async Task<List<TResult>> GetListDesired<TResult>(Expression<Func<T, bool>> expression, Expression<Func<T, TResult>> selectExpression)
     {
-        return _dbSet.Where(expression).Select(selectExpression).ToList();
+        return await _dbSet.Where(expression).Select(selectExpression).ToListAsync();
     }
 
 
@@ -161,22 +161,20 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         return _dbSet.Where(expression).AsQueryable();
     }
 
-    public int Count(Expression<Func<T, bool>> expression)
+    public async Task<int> Count(Expression<Func<T, bool>> expression)
     {
         try
         {
-            var list = _dbSet.Where(expression).ToList();
+            var list = await _dbSet.Where(expression).ToListAsync();
             return list.Count;
         }
-        catch (Exception Ex)
+        catch (Exception)
         {
             throw;
         }
-
-
     }
 
-    public (int, List<TResult>) GetListPaginated<TResult>(
+    public async Task<(int, List<TResult>)> GetListPaginated<TResult>(
     Expression<Func<T, bool>> expression,
     Expression<Func<T, TResult>> selector,
     Expression<Func<T, object>> orderBy,
@@ -195,7 +193,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
                 ? query.OrderBy(orderBy).ThenBy(orderThenBy)
                 : query.OrderByDescending(orderBy).ThenBy(orderThenBy);
 
-            var list = query.Select(selector).Skip(skip).Take(pageSize).ToList();
+            var list = await query.Select(selector).Skip(skip).Take(pageSize).ToListAsync();
 
             return (_dbSet.Count(expression), list);
         }
@@ -205,7 +203,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
-    public virtual T GetFirstOrDefaultInclude(
+    public async virtual Task<T> GetFirstOrDefaultInclude(
         Expression<Func<T, bool>> filter,
         params Expression<Func<T, object>>[] includes
     )
@@ -229,7 +227,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
 
             return query.FirstOrDefault();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             throw;
         }

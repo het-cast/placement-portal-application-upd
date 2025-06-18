@@ -22,14 +22,14 @@ public class ResumeController : Controller
   }
 
   [HttpPost]
-  public IActionResult GetResumesPaginated(PaginationRequestDTO paginationRequest)
+  public async Task<IActionResult> GetResumesPaginated(PaginationRequestDTO paginationRequest)
   {
     try
     {
-      var resumes = _resumeService.GetResumesPaginated(paginationRequest);
+      PaginationDTO<ResumeUploadDTO> resumes = await _resumeService.GetResumesPaginated(paginationRequest);
       return PartialView("_ResumeList", resumes);
     }
-    catch (Exception ex)
+    catch (Exception)
     {
       return Json(new ApiResponseDTO<string>(false, "Error in fetching resume list."));
     }

@@ -63,7 +63,60 @@ const jobListingFormTemplate = `
                     </div>
 `;
 
-$(document).ready(function () {
+// window.addEventListener("hashchange", function () {
+//   location.reload(); 
+// });
+
+// This function checks the has from the url and redirects to that page if present;
+async function HashRedirection(hash) {
+  if (hash.startsWith("#edit-jobs-")) {
+    toastr.error("Edit edit hash")
+    const companyId = parseInt(hash.replace("#edit-jobs-", ""));
+    if (!isNaN(companyId)) {
+      await RenderJobListingFormWithData(companyId)
+    }
+    return
+  }
+  if(!isStringNullOrEmpty(hash)){
+    GetCompaniesListMain();
+  }
+  
+}
+
+function isStringNullOrEmpty(str) {
+  return str === null || str === undefined || str.trim() === "";
+}
+
+$(document).ready(async function () {
+  const hash = window.location.hash;
+  console.log()
+  if(!isStringNullOrEmpty(hash)){
+    HashRedirection(hash);
+    return;
+  }
+  GetCompaniesListMain();
+  
+
+  // if (hash.startsWith("#edit-jobs-")) {
+  //   const companyId = parseInt(hash.replace("#edit-jobs-", ""));
+  //   if (!isNaN(companyId)) {
+  //     await RenderJobListingFormWithData(companyId)
+  //   }
+  //   return
+  // }
+
+  // Below thing I have used for concept of History API that is used in SPA's
+  // const url = new URL(window.location.href);
+  // const pathSegments = url.pathname.split('/').filter(Boolean);
+  // console.log(pathSegments);
+  // if (pathSegments[0] === 'company' && pathSegments[2] === 'edit-job-listings') {
+  //   const companyId = parseInt(pathSegments[1]);
+  //   if (!isNaN(companyId)) {
+  //     RenderJobListingFormWithData(companyId)
+  //   }
+  // }
+
+  // Below is local storage thing
   const funcName = localStorage.getItem("PartialViewFunctionName");
   const param = localStorage.getItem("PartialViewFunctionParams");
 
@@ -73,7 +126,7 @@ $(document).ready(function () {
   if (funcName && typeof window[funcName] === "function") {
     window[funcName](param); // Call function dynamically
   }
-  GetCompaniesListMain();
+  
 });
 
 $(document).on("click", ".delete-job-profile", function () {
@@ -206,6 +259,7 @@ $(document).on("click", "#updateCompanyProfile", function (e) {
   e.preventDefault();
   const companyId = $(this).attr("data-companyid");
   currentlyUpdatingCompanyId = companyId;
+  toastr.error("this wokr")
   localStorage.setItem(
     "PartialViewFunctionName",
     `RenderUpdateCompanyProfileForm`
@@ -229,11 +283,18 @@ $(document).on("click", "#updateCompanyProfileSubmit", function (e) {
 
 $(document).on("click", "#updateCompanyJobListings", async function () {
   const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
+  window.location.hash = `edit-jobs-${companyIdToBeUpdated}`;
+  // history.pushState({ view: 'updateCompanyJobListings', companyId: companyIdToBeUpdated },
+  //   '', `/company/${companyIdToBeUpdated}/edit-job-listings`);
+  CompanyProfileAddedId = companyIdToBeUpdated;
+  RenderJobListingFormWithData(companyIdToBeUpdated);
+});
+
+async function RenderJobListingFormWithData(companyIdToBeUpdated) {
   RenderCompanyJobListingsForm();
   const data = await GetJobListingByCompanyData(companyIdToBeUpdated);
-  CompanyProfileAddedId = companyIdToBeUpdated;
   await UpdateListingsFormWithData(data);
-});
+}
 
 function AddJobProfiles(JobProfileData) {
   $.ajax({
@@ -355,6 +416,8 @@ function RenderUpdateCompanyProfileForm(companyId) {
     type: "GET",
     success: function (data) {
       $("#TPOMainContainer").html(data);
+      toastr.error('asdlkf')
+      console.log('asdlfjk')
     },
     error: function (xhr, status, error) {
       alert("An error occurred: " + error);
@@ -363,6 +426,7 @@ function RenderUpdateCompanyProfileForm(companyId) {
 }
 
 function RenderCompanyJobListingsForm() {
+  toastr.success(`RenderCompanyJobListingsForm function called`)
   $.ajax({
     url: "/Company/RenderJobListingForm",
     type: "GET",

@@ -4,11 +4,11 @@ namespace PlacementPortal.BLL.IService;
 
 public interface IAuthenticateService
 {
-    AuthenticationResultViewModel AuthenticateUser(UserCredentialsDTO userCredentials);
+    Task<AuthenticationResultViewModel> AuthenticateUser(UserCredentialsDTO userCredentials);
 
-    OperationStatusViewModel ResetPassword(PasswordResetDTO passwordReset);
+    Task<OperationStatusViewModel> ResetPassword(PasswordResetDTO passwordReset);
 
-    bool CheckUserExistsByEmail(string email);
+    Task<bool> CheckUserExistsByEmail(string email);
 
-    OperationStatusViewModel AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent);
+    Task<OperationStatusViewModel> AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent);
 }

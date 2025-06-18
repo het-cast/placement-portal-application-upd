@@ -32,7 +32,7 @@ public class JobApplicationService : IJobApplicationService
         _globalService = globalService;
     }
 
-    public OperationStatusViewModel SubmitJobApplicationAsync(int jobListingId)
+    public async Task<OperationStatusViewModel> SubmitJobApplicationAsync(int jobListingId)
     {
 
         try
@@ -58,14 +58,14 @@ public class JobApplicationService : IJobApplicationService
                 };
             }
 
-            bool IsStudentRegistrationComplete = _globalService.IsStudentRegistrationComplete();
+            bool IsStudentRegistrationComplete = await _globalService.IsStudentRegistrationComplete();
 
             if (!IsStudentRegistrationComplete)
             {
                 throw new Exception(CustomExceptionConst.StudentRegistrationInComplete);
             }
 
-            CompanyJobListing? jobListing = _unitOfWork.CompanyJobListingRepository.GetFirstOrDefault(jl => jl.Id == jobListingId);
+            CompanyJobListing? jobListing = await _unitOfWork.CompanyJobListingRepository.GetFirstOrDefault(jl => jl.Id == jobListingId)!;
             if (jobListing == null)
             {
                 return new OperationStatusViewModel
@@ -75,7 +75,7 @@ public class JobApplicationService : IJobApplicationService
                 };
             }
 
-            StudentDetail? student = _unitOfWork.StudentDetailRepository.GetFirstOrDefault(s => s.Student.Email == tokenData.Email);
+            StudentDetail? student = await _unitOfWork.StudentDetailRepository.GetFirstOrDefault(s => s.Student.Email == tokenData.Email)!;
             if (student == null)
             {
                 return new OperationStatusViewModel
@@ -94,8 +94,8 @@ public class JobApplicationService : IJobApplicationService
                 };
             }
 
-            JobApplication? existingApplication = _unitOfWork.JobApplicationRepository
-                                                   .GetFirstOrDefault(a => a.StudentId == student.StudentId && a.CompanyListingId == jobListingId);
+            JobApplication? existingApplication = await _unitOfWork.JobApplicationRepository
+                                                   .GetFirstOrDefault(a => a.StudentId == student.StudentId && a.CompanyListingId == jobListingId)!;
             if (existingApplication != null)
             {
                 return new OperationStatusViewModel
@@ -114,7 +114,8 @@ public class JobApplicationService : IJobApplicationService
                 ModifiedDate = DateTime.Now
             };
 
-            GenericReturnDTO addResult = _unitOfWork.JobApplicationRepository.Add(jobApplication);
+            GenericReturnDTO addResult = await _unitOfWork.JobApplicationRepository.Add(jobApplication);
+            await _unitOfWork.SaveChangesAsync();
 
             if (addResult.Success)
             {
@@ -149,7 +150,7 @@ public class JobApplicationService : IJobApplicationService
         }
     }
 
-    public PaginationDTO<StudentJobApplicationDTO> GetPersonalApplicationsPaginated(PaginationRequestDTO paginationRequest)
+    public async Task<PaginationDTO<StudentJobApplicationDTO>> GetPersonalApplicationsPaginated(PaginationRequestDTO paginationRequest)
     {
         try
         {
@@ -191,8 +192,8 @@ public class JobApplicationService : IJobApplicationService
                 };
             }
 
-            StudentDetail? student = _unitOfWork.StudentDetailRepository
-                .GetFirstOrDefault(sd => sd.Student.Email.ToLower().Trim() == email.ToLower().Trim());
+            StudentDetail? student = await _unitOfWork.StudentDetailRepository
+                .GetFirstOrDefault(sd => sd.Student.Email.ToLower().Trim() == email.ToLower().Trim())!;
 
             if (student == null)
             {
@@ -206,7 +207,7 @@ public class JobApplicationService : IJobApplicationService
                 };
             }
 
-            (int totalCount, List<JobApplication> applications) = _unitOfWork.JobApplicationRepository
+            (int totalCount, List<JobApplication> applications) = await _unitOfWork.JobApplicationRepository
                 .GetStudentApplicationsPaginated(
                     studentId: student.StudentId,
                     currentPage: paginationRequest.CurrentPage,
@@ -254,7 +255,7 @@ public class JobApplicationService : IJobApplicationService
         }
     }
 
-    public PaginationDTO<StudentJobApplicationDTO> GetApplicationsForTpoPaginated(PaginationRequestDTO paginationRequest)
+    public async Task<PaginationDTO<StudentJobApplicationDTO>> GetApplicationsForTpoPaginated(PaginationRequestDTO paginationRequest)
     {
         try
         {
@@ -270,14 +271,14 @@ public class JobApplicationService : IJobApplicationService
                 };
             }
 
-            (int totalCount, List<JobApplication> jobApplications) = _unitOfWork.JobApplicationRepository
-                                                                                .GetApplicationsForTpoPaginated(
-                                                                                    currentPage: paginationRequest.CurrentPage,
-                                                                                    pageSize: paginationRequest.PageSize,
-                                                                                    searchFilter: paginationRequest.SearchFilter,
-                                                                                    sortColumn: paginationRequest.SortColumn,
-                                                                                    sortOrder: paginationRequest.SortOrder
-                                                                                );
+            (int totalCount, List<JobApplication> jobApplications) = await _unitOfWork.JobApplicationRepository
+                                                                                        .GetApplicationsForTpoPaginated(
+                                                                                            currentPage: paginationRequest.CurrentPage,
+                                                                                            pageSize: paginationRequest.PageSize,
+                                                                                            searchFilter: paginationRequest.SearchFilter,
+                                                                                            sortColumn: paginationRequest.SortColumn,
+                                                                                            sortOrder: paginationRequest.SortOrder
+                                                                                        );
 
             List<StudentJobApplicationDTO> dtoList = jobApplications.Select(app => new StudentJobApplicationDTO
             {
@@ -318,7 +319,7 @@ public class JobApplicationService : IJobApplicationService
         }
     }
 
-    public JobApplicationDataDTO GetApplicationDetails(int applicationId)
+    public async Task<JobApplicationDataDTO> GetApplicationDetails(int applicationId)
     {
         try
         {
@@ -327,7 +328,7 @@ public class JobApplicationService : IJobApplicationService
                 return null;
             }
 
-            JobApplication application = _unitOfWork.JobApplicationRepository.GetFirstOrDefaultInclude(
+            JobApplication application = await _unitOfWork.JobApplicationRepository.GetFirstOrDefaultInclude(
                                                             ja => ja.Id == applicationId,
                                                             a => a.CompanyListing,
                                                             a => a.CompanyListing.Company,
@@ -341,12 +342,12 @@ public class JobApplicationService : IJobApplicationService
                 return null;
             }
 
-            var studentDetails = _unitOfWork.StudentDetailRepository.GetFirstOrDefaultInclude(
+            var studentDetails = await _unitOfWork.StudentDetailRepository.GetFirstOrDefaultInclude(
                 sd => sd.StudentId == application.StudentId,
                 sd => sd.BranchNavigation
             );
 
-            Resume? resume = _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.StudentId == application.StudentId);
+            Resume? resume = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.StudentId == application.StudentId);
 
             JobApplicationDataDTO applicationData = new JobApplicationDataDTO
             {

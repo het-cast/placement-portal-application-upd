@@ -8,8 +8,6 @@ namespace PlacementPortal.BLL.Service;
 
 public class AuthenticateService : IAuthenticateService
 {
-    // private readonly IAuthenticationRepository _authenticationRepository;
-
     private readonly IUnitOfWork _unitOfWork;
 
     private readonly IJWTService _jWTService;
@@ -21,21 +19,28 @@ public class AuthenticateService : IAuthenticateService
 
     }
 
-    public AuthenticationResultViewModel AuthenticateUser(UserCredentialsDTO userCredentials)
+    public async Task<AuthenticationResultViewModel> AuthenticateUser(UserCredentialsDTO userCredentials)
     {
         AuthenticationResultViewModel result = new() { Message = string.Empty, Token = string.Empty, Role = string.Empty, Email = string.Empty };
         try
         {
-            UserAccount? user = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => userCredentials.Email.ToLower().Trim().Equals(u.Email.ToLower().Trim()));
 
-            if (user == null || !BcryptHash.Verify(userCredentials.Password, user.Password))
+            UserAccount? user = await _unitOfWork.AuthenticationRepository
+                                                 .GetFirstOrDefault(u => u.Email.Equals(userCredentials.Email.ToLower().Trim()));
+
+            if (user == null)
             {
                 result.Success = false;
                 result.Message = "Invalid Credentials";
                 return result;
             }
 
-            int roleId = 2;
+            if(!BcryptHash.Verify(userCredentials.Password, user.Password)){
+                result.Success = false;
+                result.Message = "Invalid Credentials";
+                return result;
+            }
+
 
             string role = user.RoleId switch
             {
@@ -61,7 +66,7 @@ public class AuthenticateService : IAuthenticateService
             result.Email = user.Email;
 
         }
-        catch (Exception Ex)
+        catch (Exception)
         {
             result.Success = false;
             result.Message = "Some error occurred in log in";
@@ -69,13 +74,13 @@ public class AuthenticateService : IAuthenticateService
         return result;
     }
 
-    public OperationStatusViewModel ResetPassword(PasswordResetDTO passwordReset)
+    public async Task<OperationStatusViewModel> ResetPassword(PasswordResetDTO passwordReset)
     {
 
         OperationStatusViewModel result = new() { Success = false };
 
-        UserAccount? userAccount = _unitOfWork.AuthenticationRepository
-                                     .GetFirstOrDefault(ua => ua.Email.ToLower().Trim() == passwordReset.Email.ToLower().Trim());
+        UserAccount? userAccount = await _unitOfWork.AuthenticationRepository
+                                     .GetFirstOrDefault(ua => ua.Email.ToLower().Trim() == passwordReset.Email.ToLower().Trim())!;
 
         if (userAccount == null)
         {
@@ -92,6 +97,7 @@ public class AuthenticateService : IAuthenticateService
         userAccount.Password = BcryptHash.HashPassword(passwordReset.PasswordResetConfirm);
 
         GenericReturnDTO status = _unitOfWork.AuthenticationRepository.Update(userAccount);
+        await _unitOfWork.SaveChangesAsync();
 
         if (!status.Success)
         {
@@ -105,11 +111,13 @@ public class AuthenticateService : IAuthenticateService
         return result;
     }
 
-    public bool CheckUserExistsByEmail(string email){
+    public async Task<bool> CheckUserExistsByEmail(string email)
+    {
         string emailToBeSearched = email.Trim().ToLower();
-        UserAccount? existingUser = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(ua => ua.Email == emailToBeSearched);
+        UserAccount? existingUser = await _unitOfWork.AuthenticationRepository.GetFirstOrDefault(ua => ua.Email == emailToBeSearched)!;
 
-        if(existingUser != null){
+        if (existingUser != null)
+        {
             return true;
         }
 
@@ -117,27 +125,29 @@ public class AuthenticateService : IAuthenticateService
 
     }
 
-    public OperationStatusViewModel AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent){
+    public async Task<OperationStatusViewModel> AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent)
+    {
         OperationStatusViewModel result = new();
         string formattedEmail = addRegisterStudent.Email!.ToLower().Trim();
-        UserAccount? existingStudent = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => u.Email == formattedEmail);
+        UserAccount? existingStudent = await _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => u.Email == formattedEmail)!;
 
-        if(existingStudent == null){
+        if (existingStudent == null)
+        {
             result.Message = "Student already exists";
             return result;
         }
 
-        UserAccount newStudent = new UserAccount{
+        UserAccount newStudent = new UserAccount
+        {
             Email = formattedEmail,
             Password = BcryptHash.HashPassword(addRegisterStudent.Password)
         };
 
-        GenericReturnDTO addStudentResult = _unitOfWork.AuthenticationRepository.Add(newStudent);
+        GenericReturnDTO addStudentResult = await _unitOfWork.AuthenticationRepository.Add(newStudent);
+        await _unitOfWork.SaveChangesAsync();
 
         result.Success = true;
         result.Message = "Student added successfully";
         return result;
-
     }
-
 }

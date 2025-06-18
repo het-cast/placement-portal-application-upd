@@ -16,12 +16,12 @@ public class DashboardService : IDashboardService
         _unitOfWork = unitOfWork;
     }
 
-    public TPODashboardDTO GetTPODashboardDetails(string dateSelect)
+    public async Task<TPODashboardDTO> GetTPODashboardDetails(string dateSelect)
     {
-        int activeJobListings = GetActiveJobListingCount(dateSelect);
-        int activeStudents = GetStudentCount(dateSelect);
-        int applicationsCount = GetApplicationsCount(dateSelect);
-        int companiesCount = GetCompaniesCount(dateSelect);
+        int activeJobListings = await GetActiveJobListingCount(dateSelect);
+        int activeStudents = await GetStudentCount(dateSelect);
+        int applicationsCount = await GetApplicationsCount(dateSelect);
+        int companiesCount = await GetCompaniesCount(dateSelect);
 
         TPODashboardDTO tPODashboard = new()
         {
@@ -34,9 +34,9 @@ public class DashboardService : IDashboardService
         return tPODashboard;
     }
 
-    public StudentDashboardDTO GetStudentDashboardDetails(string dateSelect)
+    public async Task<StudentDashboardDTO> GetStudentDashboardDetails(string dateSelect)
     {
-        int UpcomingJobRoles = GetUpcomingJobRoles();
+        int UpcomingJobRoles = await GetUpcomingJobRoles();
 
         StudentDashboardDTO studentDashboard = new()
         {
@@ -46,7 +46,7 @@ public class DashboardService : IDashboardService
         return studentDashboard;
     }
 
-    public int GetActiveJobListingCount(string dateSelect)
+    public async Task<int> GetActiveJobListingCount(string dateSelect)
     {
         DateTime today = DateTime.Today;
         
@@ -64,10 +64,10 @@ public class DashboardService : IDashboardService
         };
 
         // Execute the query using the dynamically built expression
-        return _unitOfWork.CompanyJobListingRepository.Count(countQuery);
+        return await _unitOfWork.CompanyJobListingRepository.Count(countQuery);
     }
 
-    public int GetStudentCount(string dateSelect)
+    public async Task<int> GetStudentCount(string dateSelect)
     {
         DateTime today = DateTime.Today;
 
@@ -83,10 +83,10 @@ public class DashboardService : IDashboardService
             _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
         };
 
-        return _unitOfWork.StudentDetailRepository.Count(countQuery);
+        return await _unitOfWork.StudentDetailRepository.Count(countQuery);
     }
 
-    public int GetApplicationsCount(string dateSelect)
+    public async Task<int> GetApplicationsCount(string dateSelect)
     {
         DateTime today = DateTime.Today;
 
@@ -102,10 +102,10 @@ public class DashboardService : IDashboardService
             _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
         };
 
-        return _unitOfWork.JobApplicationRepository.Count(countQuery);
+        return await _unitOfWork.JobApplicationRepository.Count(countQuery);
     }
 
-    public int GetCompaniesCount(string dateSelect)
+    public async Task<int> GetCompaniesCount(string dateSelect)
     {
         DateTime today = DateTime.Today;
 
@@ -121,16 +121,16 @@ public class DashboardService : IDashboardService
             _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
         };
 
-        return _unitOfWork.CompanyProfileRepository.Count(countQuery);
+        return await _unitOfWork.CompanyProfileRepository.Count(countQuery);
     }
 
-    public int GetUpcomingJobRoles()
+    public async Task<int> GetUpcomingJobRoles()
     {
         DateOnly today = DateOnly.FromDateTime(DateTime.Today); 
 
         Expression<Func<CompanyJobListing, bool>> countQuery = jl => (jl.ApplicationEndDate >= today || jl.ApplicationStartDate >= today) && jl.IsDeleted == false;
 
-        return _unitOfWork.CompanyJobListingRepository.Count(countQuery);
+        return await _unitOfWork.CompanyJobListingRepository.Count(countQuery);
     }
 
 }

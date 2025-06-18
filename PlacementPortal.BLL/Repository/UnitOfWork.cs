@@ -1,5 +1,7 @@
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.DAL.Data;
+using PlacementPortal.DAL.ViewModels;
 
 namespace PlacementPortal.BLL.Repository;
 
@@ -12,8 +14,7 @@ public class UnitOfWork : IUnitOfWork
         _context = context;
     }
 
-                                                                    
-    public ICompanyProfileRepository CompanyProfileRepository=> new CompanyProfileRepository(_context);
+    public ICompanyProfileRepository CompanyProfileRepository => new CompanyProfileRepository(_context);
 
     public IAuthenticationRepository AuthenticationRepository => new AuthenticateRepository(_context);
 
@@ -28,4 +29,21 @@ public class UnitOfWork : IUnitOfWork
     public IResumeRepository ResumeRepository => new ResumeRepository(_context);
 
     public IJobApplicationRepository JobApplicationRepository => new JobApplicationRepository(_context);
+
+    public async Task<OperationStatusViewModel> SaveChangesAsync()
+    {
+        OperationStatusViewModel result = new();
+        try
+        {
+            await _context.SaveChangesAsync();
+            result.Success = true;
+            result.Message = GeneralConst.SavedChangesInDb;
+
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+        return result;
+    }
 }

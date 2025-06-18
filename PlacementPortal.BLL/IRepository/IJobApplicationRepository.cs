@@ -5,7 +5,7 @@ namespace PlacementPortal.BLL.IRepository;
 
 public interface IJobApplicationRepository : IGenericRepository<JobApplication>
 {
-  (int TotalCount, List<JobApplication> Items) GetStudentApplicationsPaginated(
+    Task<(int TotalCount, List<JobApplication> Items)> GetStudentApplicationsPaginated(
     int studentId,
     int currentPage,
     int pageSize,
@@ -13,7 +13,7 @@ public interface IJobApplicationRepository : IGenericRepository<JobApplication>
     string sortColumn,
     string sortOrder);
 
-    public (int TotalCount, List<JobApplication> Items) GetApplicationsForTpoPaginated(
+    Task<(int TotalCount, List<JobApplication> Items)> GetApplicationsForTpoPaginated(
     int currentPage,
     int pageSize,
     string searchFilter,

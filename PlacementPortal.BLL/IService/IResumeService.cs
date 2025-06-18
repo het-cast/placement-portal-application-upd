@@ -4,7 +4,7 @@ namespace PlacementPortal.BLL.IService;
 
 public interface IResumeService
 {
-    ResumeUploadDTO GetResumeForStudent();
+    Task<ResumeUploadDTO> GetResumeForStudent();
     
-    PaginationDTO<ResumeUploadDTO> GetResumesPaginated(PaginationRequestDTO paginatedData);
+    Task<PaginationDTO<ResumeUploadDTO>> GetResumesPaginated(PaginationRequestDTO paginatedData);
 }  

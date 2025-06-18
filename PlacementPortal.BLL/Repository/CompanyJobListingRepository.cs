@@ -1,3 +1,5 @@
+
+using Microsoft.EntityFrameworkCore;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.DAL.Data;
 using PlacementPortal.DAL.Models;
@@ -14,7 +16,7 @@ public class CompanyJobListingRepository : GenericRepository<CompanyJobListing>,
         _context = placementPortalDbContext;
     }
 
-    public (int TotalCount, List<CompanyJobListing> Items) GetFilteredJobListings(
+    public async Task<(int TotalCount, List<CompanyJobListing> Items)> GetFilteredJobListisdngs(
     int companyId,
     int currentPage,
     int pageSize,
@@ -76,9 +78,9 @@ public class CompanyJobListingRepository : GenericRepository<CompanyJobListing>,
                 : query.OrderBy(x => x.Job.Id),
         };
 
-        int totalCount = listingsQuery.Count();
+        int totalCount = await listingsQuery.CountAsync();
 
-        var jobListings = listingsQuery
+        var jobListings = await listingsQuery
             .Skip((currentPage - 1) * pageSize)
             .Take(pageSize)
             .Select(x => new CompanyJobListing
@@ -96,8 +98,74 @@ public class CompanyJobListingRepository : GenericRepository<CompanyJobListing>,
                 SalaryUnit = x.Job.SalaryUnit,
                 Id = x.Job.Id
             })
-            .ToList();
+            .ToListAsync();
 
+        return (totalCount, jobListings);
+    }
+
+    public async Task<(int TotalCount, List<CompanyJobListing> Items)> GetFilteredJobListings(
+    int companyId,
+    int currentPage,
+    int pageSize,
+    string searchFilter,
+    string sortColumn,
+    string sortOrder,
+    JobFiltersDTO jobFilters)
+    {
+        IQueryable<CompanyJobListing> query = _context.CompanyJobListings
+                                                      .Where(j => j.CompanyId == companyId && j.IsDeleted == false)
+                                                      .Include(j => j.Company);
+        // Company Profiles already comes after being gone through this search filter
+        // if (!string.IsNullOrWhiteSpace(searchFilter))
+        // {
+        //     string keyword = searchFilter.ToLower();
+
+        //     query = query.Where(j => j.Company.Name.ToLower().Contains(keyword));
+        // }
+
+        if (!string.IsNullOrEmpty(jobFilters.JobDomain))
+            query = query.Where(x => x.JobDomain == jobFilters.JobDomain);
+
+        if (jobFilters.MinCgpaRequired > 0)
+            query = query.Where(x => x.MinCgpaRequired >= jobFilters.MinCgpaRequired);
+
+        if (jobFilters.MaxBacklogsAllowed >= 0)
+            query = query.Where(x => x.MaxBacklogsAllowed <= jobFilters.MaxBacklogsAllowed);
+
+        if (jobFilters.MinPackage > 0)
+            query = query.Where(x => x.MinimumSalary >= jobFilters.MinPackage);
+
+        if (jobFilters.MaxPackage >= 0)
+            query = query.Where(x => x.MaximumSalary <= jobFilters.MaxPackage);
+
+        if (!string.IsNullOrEmpty(sortColumn))
+        {
+            query = sortOrder == "asc" ?
+                    query.OrderBy(o => EF.Property<object>(o, sortColumn)) :
+                    query.OrderByDescending(o => EF.Property<object>(o, sortColumn));
+        }
+
+        int totalCount = await query.CountAsync();
+
+        List<CompanyJobListing> jobListings = await query
+                                            .Skip((currentPage - 1) * pageSize)
+                                            .Take(pageSize)
+                                            .Select(x => new CompanyJobListing
+                                            {
+                                                CompanyId = x.CompanyId,
+                                                GeneratedKey = x.GeneratedKey,
+                                                JobDomain = x.JobDomain,
+                                                JobProfile = x.JobProfile,
+                                                ApplicationStartDate = x.ApplicationStartDate,
+                                                ApplicationEndDate = x.ApplicationEndDate,
+                                                MinCgpaRequired = x.MinCgpaRequired ?? 0,
+                                                MaxBacklogsAllowed = x.MaxBacklogsAllowed ?? 0,
+                                                MinimumSalary = x.MinimumSalary ?? 0,
+                                                MaximumSalary = x.MaximumSalary ?? 0,
+                                                SalaryUnit = x.SalaryUnit,
+                                                Id = x.Id
+                                            })
+                                            .ToListAsync();
         return (totalCount, jobListings);
     }
 

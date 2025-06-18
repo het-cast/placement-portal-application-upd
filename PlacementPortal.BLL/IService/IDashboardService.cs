@@ -4,18 +4,18 @@ namespace PlacementPortal.BLL.IService;
 
 public interface IDashboardService
 {
-    int GetActiveJobListingCount(string dateSelect);
+    Task<int> GetActiveJobListingCount(string dateSelect);
 
-    StudentDashboardDTO GetStudentDashboardDetails(string dateSelect);
+    Task<StudentDashboardDTO> GetStudentDashboardDetails(string dateSelect);
 
-    int GetStudentCount(string dateSelect);
+    Task<int> GetStudentCount(string dateSelect);
 
-    int GetApplicationsCount(string dateSelect);
+    Task<int> GetApplicationsCount(string dateSelect);
 
-    int GetCompaniesCount(string dateSelect);
+    Task<int> GetCompaniesCount(string dateSelect);
 
-    TPODashboardDTO GetTPODashboardDetails(string dateSelect);
+    Task<TPODashboardDTO> GetTPODashboardDetails(string dateSelect);
 
-    int GetUpcomingJobRoles();
+    Task<int> GetUpcomingJobRoles();
 
 }

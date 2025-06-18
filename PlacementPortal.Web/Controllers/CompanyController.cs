@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.Mvc;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IService;
@@ -47,11 +48,11 @@ public class CompanyController : Controller
   }
 
   [HttpPost]
-  public IActionResult AddComapanyProfile(CompanyProfileDTO companyProfile)
+  public async Task<IActionResult> AddComapanyProfile(CompanyProfileDTO companyProfile)
   {
     try
     {
-      var result = _companyService.AddCompanyProfile(companyProfile);
+      GenericReturnDTO result = await _companyService.AddCompanyProfile(companyProfile);
 
       return Json(new ApiResponseDTO<string>(result.Success, result.Message));
     }
@@ -62,11 +63,11 @@ public class CompanyController : Controller
   }
 
   [HttpPost]
-  public IActionResult UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId)
+  public async Task<IActionResult> UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId)
   {
     try
     {
-      var result = _companyService.UpdateCompanyProfile(companyProfile, companyId);
+      OperationStatusViewModel result = await _companyService.UpdateCompanyProfile(companyProfile, companyId);
 
       return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
     }
@@ -77,11 +78,11 @@ public class CompanyController : Controller
   }
 
   [HttpPost]
-  public IActionResult AddJobListings(List<CompanyJobListingDTO> jobListings)
+  public async Task<IActionResult> AddJobListings(List<CompanyJobListingDTO> jobListings)
   {
     try
     {
-      var result = _companyService.AddJobListings(jobListings);
+      OperationStatusViewModel result = await _companyService.AddJobListings(jobListings);
       return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
     }
     catch (Exception Ex)
@@ -91,11 +92,11 @@ public class CompanyController : Controller
   }
 
   [HttpPost]
-  public IActionResult UpdateJobListings(List<CompanyJobListingDTO> jobListings)
+  public async Task<IActionResult> UpdateJobListings(List<CompanyJobListingDTO> jobListings)
   {
     try
     {
-      var result = _companyService.UpdateJobListings(jobListings);
+      OperationStatusViewModel result = await _companyService.UpdateJobListings(jobListings);
       return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
     }
     catch (Exception Ex)
@@ -105,45 +106,44 @@ public class CompanyController : Controller
   }
 
   [HttpGet]
-  public IActionResult RenderUpdateCompanyProfile(int companyId)
+  public async Task<IActionResult> RenderUpdateCompanyProfile(int companyId)
   {
-    var companyData = _companyService.GetCompanyDetailById(companyId);
+    CompanyProfileDTO companyData = await _companyService.GetCompanyDetailById(companyId);
     return PartialView("_AddCompanyProfile", companyData);
   }
 
   [HttpPost]
-  public IActionResult GetJobListings(int companyId)
+  public async Task<IActionResult> GetJobListings(int companyId)
   {
-    var data = _companyService.GetCompanyJobListings(companyId);
+    List<CompanyJobListingDTO> data = await _companyService.GetCompanyJobListings(companyId);
     return Json(new { data = data });
   }
 
   [HttpPost]
-  public IActionResult GetCompaniesList(int pageSize, int currentPage, string searchKeyword, string sortColumn, string sortOrder, JobFiltersDTO jobSearchFilters)
+  public async Task<IActionResult> GetCompaniesList(int pageSize, int currentPage, string searchKeyword, string sortColumn, string sortOrder, JobFiltersDTO jobSearchFilters)
   {
     try
     {
-      var CompanyProfiles = _companyService.GetCompanyProfilesPaginated(currentPage, pageSize, searchKeyword, "", "asc", jobSearchFilters);
+      PaginationDTO<CompanyProfileDTO>? CompanyProfiles = await _companyService.GetCompanyProfilesPaginated(currentPage, pageSize, searchKeyword, "", "asc", jobSearchFilters);
       return PartialView("_CompaniesList", CompanyProfiles);
     }
-    catch (Exception Ex)
+    catch (Exception)
     {
-      return RedirectToAction("Company", "Company");
+      return Json(new ApiResponseDTO<string>(false, GeneralConst.ErrorFetchingDetails));
       throw new Exception("Companies List not fetched successfully");
     }
   }
 
   [HttpPost]
-  public IActionResult GetJobListingsByCompany(int companyId, int pageSize, int currentPage, string searchKeyword, string sortColumn, string sortOrder, JobFiltersDTO jobSearchFilters)
+  public async Task<IActionResult> GetJobListingsByCompany(int companyId, int pageSize, int currentPage, string searchKeyword, string sortColumn, string sortOrder, JobFiltersDTO jobSearchFilters)
   {
     try
     {
-      var companyJobListings = _companyService.GetCompanyJobListingsPaginated(companyId, currentPage, pageSize, "", "", "asc", jobSearchFilters);
+      PaginationDTO<CompanyJobListingDTO>? companyJobListings = await _companyService.GetCompanyJobListingsPaginated(companyId, currentPage, pageSize, "", "", "asc", jobSearchFilters);
       return PartialView("_CompanyJobListings", companyJobListings);
     }
-    catch (Exception Ex)
+    catch (Exception)
     {
-
       throw new Exception();
     }
   }

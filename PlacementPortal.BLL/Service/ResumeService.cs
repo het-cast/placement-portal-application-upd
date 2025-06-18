@@ -19,10 +19,12 @@ public class ResumeService : IResumeService
     }
 
 
-    public ResumeUploadDTO GetResumeForStudent()
+    public async Task<ResumeUploadDTO> GetResumeForStudent()
     {
+
+
         TokenDataDTO tokenData = _globalService.GetTokenData();
-        Resume? resumeDetails = _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email);
+        Resume? resumeDetails = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email);
 
         if (resumeDetails == null)
         {
@@ -39,7 +41,7 @@ public class ResumeService : IResumeService
         return resumeUpload;
     }
 
-    public PaginationDTO<ResumeUploadDTO> GetResumesPaginated(PaginationRequestDTO paginationRequest)
+    public async Task<PaginationDTO<ResumeUploadDTO>> GetResumesPaginated(PaginationRequestDTO paginationRequest)
     {
         Expression<Func<Resume, bool>> expression;
 
@@ -62,7 +64,7 @@ public class ResumeService : IResumeService
         Expression<Func<Resume, int>> orderBy = r => r.StudentId;
         Expression<Func<Resume, int>> orderThenBy = r => r.Id;
 
-        (int totalCount, List<ResumeUploadDTO> resumeDataListing) = _unitOfWork.ResumeRepository.GetListPaginated(
+        (int totalCount, List<ResumeUploadDTO> resumeDataListing) = await _unitOfWork.ResumeRepository.GetListPaginated(
             expression,
             x => new ResumeUploadDTO
             {

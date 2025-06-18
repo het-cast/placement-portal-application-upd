@@ -32,50 +32,50 @@ public class DashboardController : Controller
     }
 
     [HttpGet]
-    public IActionResult GetDashboardDetails(string dateSelect)
+    public async Task<IActionResult> GetDashboardDetails(string dateSelect)
     {
         try
         {
             var tokenDetails = _globalService.GetTokenData();
             if (tokenDetails.Role == RoleEnum.TPO.ToString())
             {
-                return GetTPODashboardDetails(dateSelect);
+                return await GetTPODashboardDetails(dateSelect);
             }
             else if (tokenDetails.Role == RoleEnum.Student.ToString())
             {
-                return GetStudentDashboardDetails(dateSelect);
+                return await GetStudentDashboardDetails(dateSelect);
             }
             return RedirectToAction("Login", "Authentication");
         }
-        catch (Exception Ex)
+        catch (Exception)
         {
             return RedirectToAction("Dashboard");
         }
     }
 
     [HttpGet]
-    public IActionResult GetTPODashboardDetails(string dateSelect)
+    public async Task<IActionResult> GetTPODashboardDetails(string dateSelect)
     {
         try
         {
-            var dashboardDetails = _dashboardService.GetTPODashboardDetails(dateSelect);
+            var dashboardDetails = await _dashboardService.GetTPODashboardDetails(dateSelect);
             return PartialView("_TPODashboard", dashboardDetails);
         }
-        catch (Exception Ex)
+        catch (Exception)
         {
             return Json(new { success = false, message = "Failed to Load Dashboard Details" });
         }
     }
 
     [HttpGet]
-    public IActionResult GetStudentDashboardDetails(string dateSelect)
+    public async Task<IActionResult> GetStudentDashboardDetails(string dateSelect)
     {
         try
         {
-            var dashboardDetails = _dashboardService.GetStudentDashboardDetails(dateSelect);
+            var dashboardDetails = await _dashboardService.GetStudentDashboardDetails(dateSelect);
             return PartialView("_StudentDashboard", dashboardDetails);
         }
-        catch (Exception Ex)
+        catch (Exception)
         {
             return Json(new { success = false, message = "Failed to Load Dashboard Details" });
         }

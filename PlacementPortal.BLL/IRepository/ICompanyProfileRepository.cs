@@ -5,7 +5,7 @@ namespace PlacementPortal.BLL.IRepository;
 
 public interface ICompanyProfileRepository : IGenericRepository<CompanyProfile>
 {
-    (int TotalCount, List<CompanyProfile> Items) GetFilteredCompanyProfiles(
+    Task<(int TotalCount, List<CompanyProfile> Items)> GetFilteredCompanyProfiles(
     int currentPage,
     int pageSize,
     string searchFilter,
