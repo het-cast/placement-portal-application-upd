@@ -15,6 +15,7 @@ public class CompanyJobListingRepository : GenericRepository<CompanyJobListing>,
     }
 
     public (int TotalCount, List<CompanyJobListing> Items) GetFilteredJobListings(
+    int companyId,
     int currentPage,
     int pageSize,
     string searchFilter,
@@ -23,19 +24,20 @@ public class CompanyJobListingRepository : GenericRepository<CompanyJobListing>,
     JobFiltersDTO jobFilters)
     {
         var query = _context.CompanyJobListings
-            .Where(j => j.IsDeleted == null || j.IsDeleted == false)
-            .Join(_context.CompanyProfiles,
-                job => job.CompanyId,
-                company => company.Id,
-                (job, company) => new { Job = job, Company = company });
+                            .Where(j => j.CompanyId == companyId
+                            && (j.IsDeleted == null || j.IsDeleted == false))
+                            .Join(_context.CompanyProfiles,
+                                job => job.CompanyId,
+                                company => company.Id,
+                                (job, company) => new { Job = job, Company = company });
 
         // Apply search filter (company name/location)
-        if (!string.IsNullOrEmpty(searchFilter))
+        if (!string.IsNullOrWhiteSpace(searchFilter))
         {
             string keyword = searchFilter.ToLower();
             query = query.Where(x =>
-                x.Company.Name.ToLower().Contains(keyword) ||
-                x.Company.Location.ToLower().Contains(keyword));
+                                x.Company.Name.ToLower().Contains(keyword) ||
+                                x.Company.Location.ToLower().Contains(keyword));
         }
 
         // Apply job filters
@@ -93,7 +95,6 @@ public class CompanyJobListingRepository : GenericRepository<CompanyJobListing>,
                 MaximumSalary = x.Job.MaximumSalary ?? 0,
                 SalaryUnit = x.Job.SalaryUnit,
                 Id = x.Job.Id
-
             })
             .ToList();
 

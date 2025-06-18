@@ -83,17 +83,26 @@ public class JWTService : IJWTService
         }
         catch (Exception ex)
         {
-            // _logger.LogError($"Unexpected error during token validation: {ex.Message}", ex);
             throw new Exception("An error occurred while validating the token.");
         }
     }
 
-    public TokenDataDTO GetTokenData(){
+    public TokenDataDTO GetTokenData()
+    {
         var token = _httpContextAccessor.HttpContext.Request.Cookies["AuthToken"];
 
-        var (email, role ) = ValidateToken(token!);
+        if (token == null)
+        {
+            return new TokenDataDTO()
+            {
+                IsTokenPresent = false,
+            };
+        }
 
-        TokenDataDTO tokenData = new(){
+        (string email, string role) = ValidateToken(token!);
+
+        TokenDataDTO tokenData = new()
+        {
             Email = email,
             Role = role
         };

@@ -1,5 +1,6 @@
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
+using PlacementPortal.DAL.Models;
 using PlacementPortal.DAL.ViewModels;
 using BcryptHash = BCrypt.Net.BCrypt;
 
@@ -25,19 +26,18 @@ public class AuthenticateService : IAuthenticateService
         AuthenticationResultViewModel result = new() { Message = string.Empty, Token = string.Empty, Role = string.Empty, Email = string.Empty };
         try
         {
-            var user = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => userCredentials.Email.ToLower().Trim().Equals(u.Email.ToLower().Trim()));
+            UserAccount? user = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => userCredentials.Email.ToLower().Trim().Equals(u.Email.ToLower().Trim()));
 
             if (user == null || !BcryptHash.Verify(userCredentials.Password, user.Password))
             {
                 result.Success = false;
                 result.Message = "Invalid Credentials";
-                // result.Token = '';
                 return result;
             }
 
             int roleId = 2;
 
-            var role = user.RoleId switch
+            string role = user.RoleId switch
             {
                 1 => "Admin",
                 2 => "TPO",
@@ -45,7 +45,7 @@ public class AuthenticateService : IAuthenticateService
                 _ => "Unknown"
             };
 
-            var token = _jWTService.GenerateJwtToken(user.Email, role, 1440);
+            string token = _jWTService.GenerateJwtToken(user.Email, role, 1440);
 
             if (string.IsNullOrEmpty(token))
             {
@@ -74,7 +74,7 @@ public class AuthenticateService : IAuthenticateService
 
         OperationStatusViewModel result = new() { Success = false };
 
-        var userAccount = _unitOfWork.AuthenticationRepository
+        UserAccount? userAccount = _unitOfWork.AuthenticationRepository
                                      .GetFirstOrDefault(ua => ua.Email.ToLower().Trim() == passwordReset.Email.ToLower().Trim());
 
         if (userAccount == null)
@@ -91,7 +91,7 @@ public class AuthenticateService : IAuthenticateService
 
         userAccount.Password = BcryptHash.HashPassword(passwordReset.PasswordResetConfirm);
 
-        var status = _unitOfWork.AuthenticationRepository.Update(userAccount);
+        GenericReturnDTO status = _unitOfWork.AuthenticationRepository.Update(userAccount);
 
         if (!status.Success)
         {
@@ -106,14 +106,37 @@ public class AuthenticateService : IAuthenticateService
     }
 
     public bool CheckUserExistsByEmail(string email){
-        email = email.Trim().ToLower();
-        var existingUser = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(ua => ua.Email == email);
+        string emailToBeSearched = email.Trim().ToLower();
+        UserAccount? existingUser = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(ua => ua.Email == emailToBeSearched);
 
         if(existingUser != null){
             return true;
         }
 
         return false;
+
+    }
+
+    public OperationStatusViewModel AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent){
+        OperationStatusViewModel result = new();
+        string formattedEmail = addRegisterStudent.Email!.ToLower().Trim();
+        UserAccount? existingStudent = _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => u.Email == formattedEmail);
+
+        if(existingStudent == null){
+            result.Message = "Student already exists";
+            return result;
+        }
+
+        UserAccount newStudent = new UserAccount{
+            Email = formattedEmail,
+            Password = BcryptHash.HashPassword(addRegisterStudent.Password)
+        };
+
+        GenericReturnDTO addStudentResult = _unitOfWork.AuthenticationRepository.Add(newStudent);
+
+        result.Success = true;
+        result.Message = "Student added successfully";
+        return result;
 
     }
 

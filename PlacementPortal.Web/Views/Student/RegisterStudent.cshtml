@@ -12,35 +12,11 @@
                             data-tab="personal">Personal Details</button>
                         <button class="btn btn-secondary form-tab-student" id="btn-academic"
                             data-tab="academic">Academic Details</button>
+                        <button class="btn btn-secondary form-tab-student" id="btn-academic"
+                            data-tab="resumeupload">Resume</button>
                     </div>
 
                     <div>
-                        <div>
-                            <form asp-action="UploadResume" asp-controller="Student" id="addResumeForm" method="post"
-                                enctype="multipart/form-data">
-                                @* <button class="btn border-1 px-2 py-1" type="button" id=""
-                                    style="background-color: rgb(131, 160, 255); color: white">Add Resume File</button> *@
-
-                                <div class="row mb-2 position-relative">
-                                    <div class="col-12">
-                                        <div
-                                            class="mb-1 rounded form-control pt-4 pb-4 d-flex align-items-center justify-content-center ">
-                                            <label for="formfile"
-                                                class="form-label d-flex flex-column align-items-center">
-                                                <i class="fa-solid fa-upload"></i>
-                                                <span>Browse Files</span>
-                                            </label>
-                                            <input type="file" name="ResumeFile" class="form-control" />
-                                        </div>
-                                        <span id="file-name-display" class="ms-2 text-success"></span>
-                                    </div>
-                                </div>
-                                <button class="btn border-1 px-3 py-2 resume-upload-submit" type="submit" id="addResumeUpload"
-                                    style="color: rgb(131, 160, 255); background-color: white; border: 1px solid rgb(131, 160, 255); ">
-                                    Upload Resume
-                                </button>
-                            </form>
-                        </div>
                         <button class="btn border-1 px-2 py-1" type="button" id="navigateToStudentDetails"
                             style="background-color: rgb(131, 160, 255); color: white">Back to details</button>
                     </div>
@@ -50,46 +26,7 @@
                     @* @await Html.PartialAsync("_PersonalDetailsStudent") *@
 
                 </div>
-                <!-- Sections to Load Content -->
-                @* <div id="personal" class="tab-content">
-                <!-- Personal Details will be loaded here -->
-                </div>
-                using Microsoft.AspNetCore.Mvc.TagHelpers;
-
-                <div id="academic" class="mt-4" style="display: none;">
-                <!-- Academic Details will be loaded here -->
-                </div> *@
             </div>
-
-            @* <div class="card-body"> *@
-
-            <!-- Tab Navigation -->
-            @* <ul class="nav nav-tabs mb-4" id="registrationTabs" role="tablist">
-            <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="personal-tab" data-bs-toggle="tab"
-            data-bs-target="#personal" type="button" role="tab">Personal Details</button>
-            </li>
-            <li class="nav-item" role="presentation">
-            <button class="nav-link" id="academic-tab" data-bs-toggle="tab" data-bs-target="#academic"
-            type="button" role="tab">Academic Details</button>
-            </li>
-            </ul> *@
-
-            <!-- Tab Content -->
-
-            @* <div class="tab-content" id="registrationTabsContent">
-            <!-- Personal Details Tab -->
-            <div class="tab-pane fade show active" id="personal" role="tabpanel">
-
-            </div>
-
-            <!-- Academic Details Tab -->
-            <div class="tab-pane fade" id="academic" role="tabpanel">
-
-            </div>
-
-            </div> *@
-            @* </div> *@
         </div>
     </div>
 </div>

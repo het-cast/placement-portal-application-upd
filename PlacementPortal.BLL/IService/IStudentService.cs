@@ -6,7 +6,7 @@ public interface IStudentService
 {
     bool CheckIfUserPerformInititalLogin(string token);
 
-    UserDetailsDTO GetUserDetails(string email, string retrievalForm);
+    UserDetailsDTO GetUserDetails(string email, bool IsInitialLogin);
 
     OperationStatusViewModel AddPersonalDetails(UserDetailsDTO userDetailsDTO);
 
@@ -18,7 +18,7 @@ public interface IStudentService
 
     StudentViewModel GetCompleteStudentDetails(string email);
 
-    OperationStatusViewModel AddResume(ResumeUploadDTO resumeUpload);
+    Task<OperationStatusViewModel> AddResume(ResumeUploadDTO resumeUpload);
 
     // OperationStatusViewModel UpdateCompanyProfile(CompanyProfileDTO companyProfile);
 }

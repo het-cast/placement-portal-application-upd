@@ -6,7 +6,6 @@
   <table class="table table-bordered table-hover text-center align-middle">
     <thead style="background-color: #eae6f9; color: #5f4dbf;">
       <tr>
-        <th>#</th>
         <th>Comapny Name</th>
         <th>Job Profile</th>
         <th>Applied Date</th>
@@ -18,10 +17,7 @@
     <tbody>
       @foreach (var app in Model.Items)
       {
-
-
         <tr>
-          <td>1</td>
           <td>@app.CompanyName</td>
           <td>@app.JobProfile</td>
           <td>@app.AppliedDate.ToString()</td>

@@ -2,6 +2,8 @@ const jobListingRowsContainer = $("#companyProfileFormRows");
 let CompanyProfileAddedId = 0;
 let uniqueKeys = [];
 let currentlyUpdatingCompanyId;
+let currentlyUpdatedJobListingCompanyId;
+
 const jobListingFormTemplate = `
 <div class="row row-cols-5 mb-3 job-profile-row">
                     
@@ -61,25 +63,15 @@ const jobListingFormTemplate = `
                     </div>
 `;
 
-// $(document).ready(function () {
-//   const funcName = localStorage.getItem("PartialViewFunctionName");
-//   const param = localStorage.getItem("PartialViewFunctionParams");
-
-//   if (funcName && typeof window[funcName] === "function") {
-//     window[funcName](param); // Call function dynamically
-//   }
-//   GetCompaniesList();
-// });
-
 $(document).ready(function () {
   const funcName = localStorage.getItem("PartialViewFunctionName");
   const param = localStorage.getItem("PartialViewFunctionParams");
 
   console.log(funcName);
-  console.log(param)
+  console.log(param);
 
   if (funcName && typeof window[funcName] === "function") {
-      window[funcName](param); // Call function dynamically
+    window[funcName](param); // Call function dynamically
   }
   GetCompaniesListMain();
 });
@@ -114,15 +106,23 @@ $(document).on("click", "#saveJobProfiles", function (e) {
   let isValid = true;
   const jobListings = [];
 
-  const companyId = 1;
+  // const companyId = 1;
+  const companyId = CompanyProfileAddedId;
   const applicationStartDate = $("#applicationStartDate").val();
   const applicationEndDate = $("#applicationEndDate").val();
   const minCgpaRequired = parseFloat($("#minimumCGPAReq").val());
   const maxBacklogsAllowed = parseInt($("#maximumBacksAllowed").val());
 
   // Validating general form fields
-  if (!applicationStartDate || !applicationEndDate || isNaN(minCgpaRequired) || isNaN(maxBacklogsAllowed)) {
-    toastr.error("Please fill out all required company details (dates, CGPA, backlogs).");
+  if (
+    !applicationStartDate ||
+    !applicationEndDate ||
+    isNaN(minCgpaRequired) ||
+    isNaN(maxBacklogsAllowed)
+  ) {
+    toastr.error(
+      "Please fill out all required company details (dates, CGPA, backlogs)."
+    );
     return;
   }
 
@@ -139,7 +139,13 @@ $(document).on("click", "#saveJobProfiles", function (e) {
     $row.find("input, select").removeClass("is-invalid");
 
     // Initial Validations (Then I will change later)
-    if (!jobProfile || !jobDomain || isNaN(minSalary) || isNaN(maxSalary) || !salaryUnit) {
+    if (
+      !jobProfile ||
+      !jobDomain ||
+      isNaN(minSalary) ||
+      isNaN(maxSalary) ||
+      !salaryUnit
+    ) {
       toastr.error("Please fill out all fields in each job listing.");
       $row.find("input, select").each(function () {
         if (!$(this).val().trim()) {
@@ -173,14 +179,14 @@ $(document).on("click", "#saveJobProfiles", function (e) {
       MaxBacklogsAllowed: maxBacklogsAllowed,
       MinimumSalary: minSalary,
       MaximumSalary: maxSalary,
-      SalaryUnit: salaryUnit
+      SalaryUnit: salaryUnit,
     });
   });
 
   const JobProfileData = {
     companyId: parseInt(companyId),
-    JobListings: jobListings
-  }
+    JobListings: jobListings,
+  };
 
   if (!isValid) return;
 
@@ -191,8 +197,7 @@ $(document).on("click", "#saveJobProfiles", function (e) {
 
   if ($(this).attr("data-submittype") == "Add") {
     AddJobProfiles(JobProfileData);
-  }
-  else {
+  } else {
     UpdateJobProfiles(JobProfileData);
   }
 });
@@ -201,7 +206,10 @@ $(document).on("click", "#updateCompanyProfile", function (e) {
   e.preventDefault();
   const companyId = $(this).attr("data-companyid");
   currentlyUpdatingCompanyId = companyId;
-  localStorage.setItem("PartialViewFunctionName", `RenderUpdateCompanyProfileForm`);
+  localStorage.setItem(
+    "PartialViewFunctionName",
+    `RenderUpdateCompanyProfileForm`
+  );
   localStorage.setItem("PartialViewFunctionParams", `${companyId}`);
   RenderUpdateCompanyProfileForm(companyId);
 });
@@ -223,8 +231,9 @@ $(document).on("click", "#updateCompanyJobListings", async function () {
   const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
   RenderCompanyJobListingsForm();
   const data = await GetJobListingByCompanyData(companyIdToBeUpdated);
+  CompanyProfileAddedId = companyIdToBeUpdated;
   await UpdateListingsFormWithData(data);
-})
+});
 
 function AddJobProfiles(JobProfileData) {
   $.ajax({
@@ -341,7 +350,7 @@ function RenderUpdateCompanyProfileForm(companyId) {
   $.ajax({
     url: "/Company/RenderUpdateCompanyProfile",
     data: {
-      CompanyId: companyId
+      CompanyId: companyId,
     },
     type: "GET",
     success: function (data) {
@@ -379,8 +388,8 @@ function GetJobListingsByCompany(companyId) {
         reject(0);
       },
     });
-  })
-};
+  });
+}
 
 async function GetJobListingByCompanyData(companyId) {
   const jsonData = await GetJobListingsByCompany(companyId);
@@ -388,28 +397,39 @@ async function GetJobListingByCompanyData(companyId) {
 }
 
 async function UpdateListingsFormWithData(data) {
-
   const jobListings = data;
-  await $('#applicationEndDate').val(data[0].applicationEndDate);
-  $('#applicationStartDate').val(data[0].applicationStartDate);
-  $('#minimumCGPAReq').val(data[0].minCgpaRequired);
-  $('#maximumBacksAllowed').val(data[0].maxBacklogsAllowed);
+  let areJobListingsEmpty = $.isEmptyObject(jobListings)
+  if (!areJobListingsEmpty) {
+    $("#applicationEndDate").val(data[0].applicationEndDate);
+    $("#applicationStartDate").val(data[0].applicationStartDate);
+    $("#minimumCGPAReq").val(data[0].minCgpaRequired);
+    $("#maximumBacksAllowed").val(data[0].maxBacklogsAllowed);
 
-  jobListings.forEach((job, index) => {
-    const rowHtml = `
-    <div class="row row-cols-5 mb-3 job-profile-row" data-uniquekey="${job.uniqueGeneratedKey}"> 
+
+    jobListings.forEach((job, index) => {
+      const rowHtml = `
+    <div class="row row-cols-5 mb-3 job-profile-row" data-uniquekey="${job.uniqueGeneratedKey
+        }"> 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
           <select class="form-select" name="jobDomain">
             <option value="">Select Job Domain / Industry</option>
-            <option value="IT" ${job.jobDomain === "IT" ? "selected" : ""}>Computer Science</option>
-            <option value="ECE" ${job.jobDomain === "ECE" ? "selected" : ""}>Electronics and Comm.</option>
-            <option value="MECH" ${job.jobDomain === "MECH" ? "selected" : ""}>Mechanical Engg.</option>
-            <option value="ELECTRICAL" ${job.jobDomain === "ELECTRICAL" ? "selected" : ""}>Electrical Engg.</option>
-            <option value="AUTOMOBILE" ${job.jobDomain === "AUTOMOBILE" ? "selected" : ""}>Automobile</option>
-            <option value="PRINTING" ${job.jobDomain === "PRINTING" ? "selected" : ""}>Printing</option>
-            <option value="CIVIL" ${job.jobDomain === "CIVIL" ? "selected" : ""}>Civil</option>
-            <option value="TEXTILE" ${job.jobDomain === "TEXTILE" ? "selected" : ""}>Textile</option>
+            <option value="IT" ${job.jobDomain === "IT" ? "selected" : ""
+        }>Computer Science</option>
+            <option value="ECE" ${job.jobDomain === "ECE" ? "selected" : ""
+        }>Electronics and Comm.</option>
+            <option value="MECH" ${job.jobDomain === "MECH" ? "selected" : ""
+        }>Mechanical Engg.</option>
+            <option value="ELECTRICAL" ${job.jobDomain === "ELECTRICAL" ? "selected" : ""
+        }>Electrical Engg.</option>
+            <option value="AUTOMOBILE" ${job.jobDomain === "AUTOMOBILE" ? "selected" : ""
+        }>Automobile</option>
+            <option value="PRINTING" ${job.jobDomain === "PRINTING" ? "selected" : ""
+        }>Printing</option>
+            <option value="CIVIL" ${job.jobDomain === "CIVIL" ? "selected" : ""
+        }>Civil</option>
+            <option value="TEXTILE" ${job.jobDomain === "TEXTILE" ? "selected" : ""
+        }>Textile</option>
           </select>
           <label>Domain</label>
         </div>
@@ -417,28 +437,32 @@ async function UpdateListingsFormWithData(data) {
 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
-          <input type="text" class="form-control" name="jobProfile" value="${job.jobProfie}" />
+          <input type="text" class="form-control" name="jobProfile" value="${job.jobProfie
+        }" />
           <label>Job Profile</label>
         </div>
       </div>
 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
-          <input type="text" class="form-control" name="minSalary" value="${job.minimumSalary}" />
+          <input type="text" class="form-control" name="minSalary" value="${job.minimumSalary
+        }" />
           <label>Min. Salary</label>
         </div>
       </div>
 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
-          <input type="text" class="form-control" name="maxSalary" value="${job.maximumSalary}" />
+          <input type="text" class="form-control" name="maxSalary" value="${job.maximumSalary
+        }" />
           <label>Max. Salary</label>
         </div>
       </div>
 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
-          <input type="text" class="form-control" name="salaryUnit" value="${job.salaryUnit}" />
+          <input type="text" class="form-control" name="salaryUnit" value="${job.salaryUnit
+        }" />
           <label>Salary Unit</label>
         </div>
       </div>
@@ -450,7 +474,8 @@ async function UpdateListingsFormWithData(data) {
       </div>
     </div>
     `;
-    $('#companyProfileFormRows').append(rowHtml);
-  });
-  $('#saveJobProfiles').attr("data-submittype", 'Update');
+      $("#companyProfileFormRows").append(rowHtml);
+    });
+  }
+  $("#saveJobProfiles").attr("data-submittype", "Update");
 }

@@ -16,7 +16,7 @@
     </div>
 
     <div class="row g-4 w-100" id="companiesFilteredListContainer">
-        <!-- Cards will be displayed here -->
+        <!-- Cards will be rendered here -->
     </div>
 </div>
 
@@ -32,7 +32,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" id="jobModalBody">
-                <!-- Job listings will be displayed here -->
+                <!-- Job listings will be rendered here -->
             </div>
         </div>
     </div>
@@ -48,46 +48,15 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" id="jobModalBody">
-                <!-- Job listings will be displayed here -->
+                <!-- Job listings will be rendered here -->
             </div>
         </div>
     </div>
 </div>
 
-
-
-
-
 <Partial name="_validationScriptsPartial" />
 @section Scripts {
-    @* <script>
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px",
-        };
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll(".fade-in").forEach((el) => {
-            observer.observe(el);
-        });
-
-        // Add some initial animations
-        setTimeout(() => {
-            document.querySelectorAll(".fade-in").forEach((el, index) => {
-                setTimeout(() => {
-                    el.classList.add("visible");
-                }, index * 100);
-            });
-        }, 200);
-    </script> *@
-
-    <script src="~/js/Company.js"></script>
-    <script src="~/js/TPO.js"></script>
+    <script src="~/js/company.js"></script>
+    <script src="~/js/companyOperations.js"></script>
 }

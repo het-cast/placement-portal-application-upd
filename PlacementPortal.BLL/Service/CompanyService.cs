@@ -8,6 +8,7 @@ using PlacementPortal.DAL.Models;
 using PlacementPortal.DAL.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
+using LinqKit;
 
 namespace PlacementPortal.BLL.Service;
 
@@ -25,26 +26,29 @@ public class CompanyService : ICompanyService
         _jWTService = jWTService;
     }
 
+    // 
+    
+
     public PaginationDTO<CompanyJobListingDTO> GetCompanyJobListingsPaginated(int companyId, int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder, JobFiltersDTO jobFilters)
     {
-        var (totalCount, jobListings) = _unitOfWork.CompanyJobListingRepository
-            .GetFilteredJobListings(currentPage, pageSize, searchFilter, sortColumn, sortOrder, jobFilters);
-        
-        var jobListingsDTO = jobListings.Select(x => new CompanyJobListingDTO
-            {
-                JobListingId = x.Id,
-                CompanyId = x.CompanyId,
-                UniqueGeneratedKey = x.GeneratedKey,
-                JobDomain = x.JobDomain,
-                JobProfie = x.JobProfile,
-                ApplicationStartDate = x.ApplicationStartDate,
-                ApplicationEndDate = x.ApplicationEndDate,
-                MinCgpaRequired = x.MinCgpaRequired ?? 0,
-                MaxBacklogsAllowed = x.MaxBacklogsAllowed ?? 0,
-                MinimumSalary = x.MinimumSalary ?? 0,
-                MaximumSalary = x.MaximumSalary ?? 0,
-                SalaryUnit = x.SalaryUnit
-            }).ToList();
+        (int totalCount, List<CompanyJobListing> jobListings) = _unitOfWork.CompanyJobListingRepository
+            .GetFilteredJobListings(companyId, currentPage, pageSize, searchFilter, sortColumn, sortOrder, jobFilters);
+
+        List<CompanyJobListingDTO> jobListingsDTO = jobListings.Select(x => new CompanyJobListingDTO
+        {
+            JobListingId = x.Id,
+            CompanyId = x.CompanyId,
+            UniqueGeneratedKey = x.GeneratedKey,
+            JobDomain = x.JobDomain,
+            JobProfie = x.JobProfile,
+            ApplicationStartDate = x.ApplicationStartDate,
+            ApplicationEndDate = x.ApplicationEndDate,
+            MinCgpaRequired = x.MinCgpaRequired ?? 0,
+            MaxBacklogsAllowed = x.MaxBacklogsAllowed ?? 0,
+            MinimumSalary = x.MinimumSalary ?? 0,
+            MaximumSalary = x.MaximumSalary ?? 0,
+            SalaryUnit = x.SalaryUnit
+        }).ToList();
 
         return new PaginationDTO<CompanyJobListingDTO>
         {
@@ -53,18 +57,20 @@ public class CompanyService : ICompanyService
             TotalRecords = totalCount,
             PageSize = pageSize,
             CurrentPage = currentPage,
-            StartIndex = (currentPage-1) * pageSize + 1,
-            EndIndex = (currentPage-1) * pageSize + jobListings.Count
+            StartIndex = (currentPage - 1) * pageSize + 1,
+            EndIndex = (currentPage - 1) * pageSize + jobListings.Count
         };
     }
 
-    public PaginationDTO<CompanyJobListingDTO> GetJobListingsPaginated(int companyId, PaginationRequestDTO paginationRequest){
-        
+    public PaginationDTO<CompanyJobListingDTO> GetJobListingsPaginated(int companyId, PaginationRequestDTO paginationRequest)
+    {
+
         Expression<Func<CompanyJobListing, bool>> expression = jl => jl.CompanyId == companyId && jl.IsDeleted == true;
-        
-        var (totalCount, jobListingsPaginated) = _unitOfWork.CompanyJobListingRepository.GetListPaginated(
+
+        (int totalCount, List<CompanyJobListingDTO> jobListingsPaginated) = _unitOfWork.CompanyJobListingRepository.GetListPaginated(
             expression,
-            x => new CompanyJobListingDTO(){
+            x => new CompanyJobListingDTO()
+            {
                 JobListingId = x.Id,
                 CompanyId = x.CompanyId,
                 UniqueGeneratedKey = x.GeneratedKey,
@@ -85,7 +91,7 @@ public class CompanyService : ICompanyService
             paginationRequest.PageSize
         );
 
-       return new PaginationDTO<CompanyJobListingDTO>
+        return new PaginationDTO<CompanyJobListingDTO>
         {
             StartIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + 1,
             EndIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + jobListingsPaginated.Count,
@@ -220,10 +226,10 @@ public class CompanyService : ICompanyService
     public PaginationDTO<CompanyProfileDTO> GetCompanyProfilesPaginated(int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder, JobFiltersDTO jobFilters)
     {
 
-        var (totalCount, companies) = _unitOfWork.CompanyProfileRepository
-            .GetFilteredCompanyProfiles(currentPage, pageSize, searchFilter, sortColumn, sortOrder, jobFilters);
+        (int totalCount, List<CompanyProfile> companies) = _unitOfWork.CompanyProfileRepository
+                                                 .GetFilteredCompanyProfiles(currentPage, pageSize, searchFilter, sortColumn, sortOrder, jobFilters);
 
-        var companiesDTO = companies.Select(c => new CompanyProfileDTO
+        List<CompanyProfileDTO> companiesDTO = companies.Select(c => new CompanyProfileDTO
         {
             CompanyId = c.Id,
             Name = c.Name,
@@ -239,20 +245,20 @@ public class CompanyService : ICompanyService
             TotalRecords = totalCount,
             PageSize = pageSize,
             CurrentPage = currentPage,
-            StartIndex = (currentPage-1) * pageSize + 1,
-            EndIndex = (currentPage-1) * pageSize + companiesDTO.Count
+            StartIndex = (currentPage - 1) * pageSize + 1,
+            EndIndex = (currentPage - 1) * pageSize + companiesDTO.Count
         };
     }
 
     public GenericReturnDTO AddCompanyProfile(CompanyProfileDTO companyProfile)
     {
-        GenericReturnDTO result = new GenericReturnDTO
+        GenericReturnDTO result = new()
         {
             Success = false
         };
 
         // Check if company already exists
-        var existingCompany = _unitOfWork.CompanyProfileRepository
+        CompanyProfile? existingCompany = _unitOfWork.CompanyProfileRepository
             .GetFirstOrDefault(c => c.Name.ToLower().Trim() == companyProfile.Name.ToLower().Trim());
 
         if (existingCompany != null)
@@ -282,9 +288,8 @@ public class CompanyService : ICompanyService
     {
 
         OperationStatusViewModel result = new OperationStatusViewModel();
-        result.Success = false;
         companyProfile.CompanyId = companyId;
-        var existingCompany = _unitOfWork.CompanyProfileRepository
+        CompanyProfile? existingCompany = _unitOfWork.CompanyProfileRepository
             .GetFirstOrDefault(c => (c.Name.ToLower().Trim() == companyProfile.Name.ToLower().Trim() ||
                                      c.CompanyWebsite.ToLower().Trim() == companyProfile.CompanyWebsite.ToLower().Trim()) && c.Id != companyId);
 
@@ -294,15 +299,18 @@ public class CompanyService : ICompanyService
             return result;
         }
 
-        var targetedCompany = _unitOfWork.CompanyProfileRepository
+        CompanyProfile? targetedCompany = _unitOfWork.CompanyProfileRepository
                                          .GetFirstOrDefault(c => c.Id == companyId);
 
-        targetedCompany.CompanyWebsite = companyProfile.CompanyWebsite;
-        targetedCompany.Name = companyProfile.Name;
-        targetedCompany.Location = companyProfile.Location;
-        targetedCompany.Description = companyProfile.Description;
+        if (targetedCompany != null)
+        {
+            targetedCompany.CompanyWebsite = companyProfile.CompanyWebsite;
+            targetedCompany.Name = companyProfile.Name;
+            targetedCompany.Location = companyProfile.Location;
+            targetedCompany.Description = companyProfile.Description;
+        }
 
-        var operationResult = _unitOfWork.CompanyProfileRepository.Update(targetedCompany);
+        GenericReturnDTO operationResult = _unitOfWork.CompanyProfileRepository.Update(targetedCompany);
 
         result.Success = operationResult.Success;
         if (result.Success)
@@ -317,7 +325,7 @@ public class CompanyService : ICompanyService
 
     public OperationStatusViewModel UpdateJobListings(List<CompanyJobListingDTO> jobListings)
     {
-        OperationStatusViewModel result = new OperationStatusViewModel { Success = false };
+        OperationStatusViewModel result = new();
 
         if (jobListings == null || !jobListings.Any() || jobListings.First().CompanyId <= 0)
         {
@@ -327,12 +335,11 @@ public class CompanyService : ICompanyService
 
         int companyId = jobListings.First().CompanyId;
 
-        // 1. Fetch existing job listings from DB
-        var existingListings = _unitOfWork.CompanyJobListingRepository
+        List<CompanyJobListing> existingListings = _unitOfWork.CompanyJobListingRepository
                                           .GetList(x => x.CompanyId == companyId && x.IsDeleted == false)
                                           .ToList();
 
-        // 2. Prepare mappings of existing and incoming
+        // Prepare mappings of existing and incoming
         var existingMap = existingListings.ToDictionary(x => $"{x.JobProfile.ToLower()}-{x.JobDomain.ToLower()}");
         var incomingMap = jobListings.ToDictionary(x => $"{x.JobProfie.ToLower()}-{x.JobDomain.ToLower()}");
 
@@ -340,16 +347,15 @@ public class CompanyService : ICompanyService
         List<CompanyJobListing> toUpdate = new List<CompanyJobListing>();
         List<CompanyJobListing> toDelete = new List<CompanyJobListing>();
 
-        // 3. Process incoming listings
         foreach (var dto in jobListings)
         {
             // var key = $"{dto.JobProfie.ToLower()}-{dto.JobDomain.ToLower()}";
-            var key = dto.UniqueGeneratedKey;
+            string key = dto.UniqueGeneratedKey;
 
             if (existingMap.ContainsKey(key))
             {
                 // Update existing
-                var entity = existingMap[key];
+                CompanyJobListing entity = existingMap[key];
                 entity.ApplicationStartDate = dto.ApplicationStartDate;
                 entity.ApplicationEndDate = dto.ApplicationEndDate;
                 entity.MinCgpaRequired = dto.MinCgpaRequired;
@@ -362,7 +368,7 @@ public class CompanyService : ICompanyService
             else
             {
                 // Add new
-                var newEntity = new CompanyJobListing
+                CompanyJobListing newEntity = new()
                 {
                     CompanyId = dto.CompanyId,
                     ApplicationStartDate = dto.ApplicationStartDate,
@@ -385,7 +391,7 @@ public class CompanyService : ICompanyService
         {
             if (!incomingMap.ContainsKey(key))
             {
-                var entity = existingMap[key];
+                CompanyJobListing entity = existingMap[key];
                 entity.IsDeleted = true;
                 toUpdate.Add(entity); // We soft-delete, so update
             }
@@ -393,31 +399,30 @@ public class CompanyService : ICompanyService
 
         // 5. Execute operations
         if (toAdd.Any())
-            _unitOfWork.CompanyJobListingRepository.AddRange(toAdd);
+        {
+            GenericReturnDTO addResult = _unitOfWork.CompanyJobListingRepository.AddRange(toAdd);
+        }
 
         if (toUpdate.Any())
-            _unitOfWork.CompanyJobListingRepository.UpdateRange(toUpdate);
-
-        // _unitOfWork.Save(); // Save changes to DB
+        {
+            GenericReturnDTO updateResult = _unitOfWork.CompanyJobListingRepository.UpdateRange(toUpdate);
+        }
 
         result.Success = true;
         result.Message = "Job Profiles updated successfully";
         return result;
     }
 
-
     public OperationStatusViewModel AddJobListings(List<CompanyJobListingDTO> jobListings)
     {
-        OperationStatusViewModel result = new OperationStatusViewModel();
-        result.Success = false;
-
+        OperationStatusViewModel result = new();
         if (jobListings == null || jobListings.First().CompanyId <= 0)
         {
             result.Message = "No Job Profiles to be added";
             return result;
         }
 
-        var companyJobListings = jobListings.Select(jl => new CompanyJobListing
+        List<CompanyJobListing> companyJobListings = jobListings.Select(jl => new CompanyJobListing
         {
             CompanyId = jl.CompanyId,
             ApplicationStartDate = jl.ApplicationStartDate,
@@ -431,7 +436,7 @@ public class CompanyService : ICompanyService
             SalaryUnit = jl.SalaryUnit,
         }).ToList();
 
-        var operationResult = _unitOfWork.CompanyJobListingRepository.AddRange(companyJobListings);
+        GenericReturnDTO operationResult = _unitOfWork.CompanyJobListingRepository.AddRange(companyJobListings);
 
         if (operationResult.Success)
         {
@@ -447,9 +452,9 @@ public class CompanyService : ICompanyService
     public CompanyProfileDTO GetCompanyDetailById(int companyId)
     {
         OperationStatusViewModel result = new OperationStatusViewModel();
-        result.Success = false;
 
-        var existingCompanyProfile = _unitOfWork.CompanyProfileRepository.GetFirstOrDefault(c => c.IsDeleted == false && c.Id == companyId);
+
+        CompanyProfile? existingCompanyProfile = _unitOfWork.CompanyProfileRepository.GetFirstOrDefault(c => c.IsDeleted == false && c.Id == companyId);
 
         if (existingCompanyProfile == null)
         {
@@ -457,7 +462,7 @@ public class CompanyService : ICompanyService
             return new CompanyProfileDTO();
         }
 
-        var companyData = new CompanyProfileDTO
+        CompanyProfileDTO companyData = new()
         {
             CompanyId = existingCompanyProfile.Id,
             CompanyWebsite = existingCompanyProfile.CompanyWebsite,
@@ -471,21 +476,21 @@ public class CompanyService : ICompanyService
 
     public List<CompanyJobListingDTO> GetCompanyJobListings(int companyId)
     {
-        var jobListings = _unitOfWork.CompanyJobListingRepository.GetList(jl => jl.CompanyId == companyId && jl.IsDeleted == false);
+        List<CompanyJobListing> jobListings = _unitOfWork.CompanyJobListingRepository.GetList(jl => jl.CompanyId == companyId && jl.IsDeleted == false);
 
-        var jobListingsDTO = jobListings.Select(jl => new CompanyJobListingDTO
+        List<CompanyJobListingDTO> jobListingsDTO = jobListings.Select(jl => new CompanyJobListingDTO
         {
             ApplicationEndDate = jl.ApplicationEndDate,
             ApplicationStartDate = jl.ApplicationStartDate,
             CompanyId = jl.CompanyId,
-            JobDomain = jl.JobDomain,
-            JobProfie = jl.JobProfile,
+            JobDomain = jl.JobDomain!,
+            JobProfie = jl.JobProfile!,
             MaxBacklogsAllowed = jl.MaxBacklogsAllowed,
             MaximumSalary = jl.MaximumSalary,
             MinCgpaRequired = jl.MinCgpaRequired,
             MinimumSalary = jl.MinimumSalary,
             SalaryUnit = jl.SalaryUnit,
-            UniqueGeneratedKey = jl.GeneratedKey
+            UniqueGeneratedKey = jl.GeneratedKey!
         }).ToList();
 
         return jobListingsDTO;

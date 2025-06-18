@@ -52,6 +52,21 @@ $(document).on("click", "#navigateToStudentDetails", function (e) {
   RenderStudentDetailsPartialView();
 });
 
+$(document).on("click", "#addResumeUpload", function(e){
+  e.preventDefault();
+  let resumeForm = $("#addResumeForm");
+  $.validator.unobtrusive.parse(resumeForm);
+  let resumeFormData = new FormData(resumeForm[0]);
+
+  for (let pair of resumeFormData) {
+    console.log(pair);
+  }
+
+  if (resumeForm.valid()) {
+    AddResume(resumeFormData);
+  }
+})
+
 function AddResume(resumeFormData) {
   $.ajax({
     url: "/Student/UploadResume",
@@ -62,8 +77,8 @@ function AddResume(resumeFormData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
-        loadTabContent(academic);
       } else {
+        GetResumeInfo();
         toastr.error(response.message);
       }
     },
@@ -117,29 +132,41 @@ function AddStudentAcademicDetails(academicDetailsFormData) {
 function loadTabContent(tabName) {
   let url = "";
 
-  if (isInitialLoginStudent) {
-    if (tabName === "personal") {
-      url = "/Student/PersonalDetails";
-    } else if (tabName === "academic") {
-      url = "/Student/AcademicDetails";
-    }
-  } else {
-    if (tabName === "personal") {
-      url = "/Student/GetPersonalDetails";
-    } else if (tabName === "academic") {
-      url = "/Student/GetAcademicDetails";
-    }
+  // if (isInitialLoginStudent) {
+  //   if (tabName === "personal") {
+  //     url = "/Student/PersonalDetails";
+  //   } else if (tabName === "academic") {
+  //     url = "/Student/AcademicDetails";
+  //   }
+  // } else {
+  if (tabName === "personal") {
+    url = "/Student/GetPersonalDetails";
+  } else if (tabName === "academic") {
+    url = "/Student/GetAcademicDetails";
+  } else if (tabName === "resumeupload") {
+    url = "/Student/ResumeUploadView"
   }
+
+
+  console.log(`Value of initalLogin is ${isInitialLoginStudent}`)
+
+  console.log(`Tab name is ${tabName}`)
 
   $("#tabContent").html('<div class="text-center my-3">Loading...</div>');
 
   $.ajax({
     url: url,
+    data: {
+      initialLogin: isInitialLoginStudent
+    },
     type: "GET",
     success: function (data) {
       $("#tabContent").html(data);
       if (tabName === "academic") {
         GetDepartmentsList();
+      }
+      if (tabName == "resumeupload") {
+        GetResumeInfo();
       }
     },
     error: function (xhr, status, error) {
@@ -151,13 +178,38 @@ function loadTabContent(tabName) {
   });
 }
 
+function GetResumeInfo() {
+  console.log("GETRESUMEINFO WAS CALLED")
+  $.ajax({
+    url: "/Student/GetResumeInfo",
+    type: "GET",
+    data: {
+    },
+    success: function (data) {
+      const resumeDetails = data.data;
+      console.log(data);
+      if(resumeDetails && resumeDetails.originalFileName){
+        $('#file-name-display').text(resumeDetails.originalFileName);
+      }
+      else {
+        $('#file-name-display').addClass("text-danger").text('No file uploaded yet');
+      }
+      
+    },
+    error: function (xhr, status, error) {
+      console.error("Error checking student progress", error);
+    },
+  });
+}
+
 function IsInitialLoginStudent() {
   $.ajax({
     url: "/Student/CheckStudentProgress",
     type: "GET",
-    data: {},
+    data: {
+    },
     success: function (data) {
-      const isInitialLoginStudent = data.initialLogin;
+      isInitialLoginStudent = data.initialLogin;
       if (isInitialLoginStudent === true) {
         RenderStudentDetailsEditPartialView();
       } else {
@@ -243,6 +295,11 @@ function GetDepartmentIdForStudent() {
       console.error("Failed to fetch department list");
     },
   });
+}
+
+function displayFileName(input) {
+  const fileName = input.files.length > 0 ? input.files[0].name : 'No file chosen';
+  $('#file-name-display').text(fileName);
 }
 
 function LoadUpdateStudentsPartialView() {

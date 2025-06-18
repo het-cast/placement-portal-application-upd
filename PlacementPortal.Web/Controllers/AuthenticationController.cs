@@ -1,4 +1,5 @@
 using System.Net;
+using System.Security.Permissions;
 using System.Web;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Binders;
@@ -8,6 +9,7 @@ using PlacementPortal.DAL.ViewModels;
 
 namespace PlacementPortal.Web.Controllers;
 
+[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public class AuthenticationController : Controller
 {
     private readonly IAuthenticateService _authenticateService;
@@ -23,6 +25,7 @@ public class AuthenticationController : Controller
         this.emailHelper = emailHelper;
     }
 
+    [HttpGet]
     public IActionResult Login()
     {
         try
@@ -47,6 +50,26 @@ public class AuthenticationController : Controller
         catch (Exception Ex)
         {
             return View();
+        }
+    }
+
+    [HttpGet]
+    public IActionResult AddStudent()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent)
+    {
+        try
+        {
+            OperationStatusViewModel result = _authenticateService.AddStudentCredentials(addRegisterStudent);
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+        }
+        catch (Exception ex)
+        {
+            return Json(new ApiResponseDTO<string>(false, "User Credentials not added successfully"));
         }
     }
 
@@ -115,6 +138,7 @@ public class AuthenticationController : Controller
         }
     }
 
+    [HttpGet]
     public IActionResult LogOut()
     {
         try
@@ -134,6 +158,7 @@ public class AuthenticationController : Controller
         }
     }
 
+    [HttpGet]
     public IActionResult ForgotPassword(string email)
     {
 
@@ -203,37 +228,46 @@ public class AuthenticationController : Controller
         }
     }
 
-    public IActionResult ResetPassword(string email, string token){
-        var (emailFromToken, role ) = _jWTService.ValidateToken(token);
+    [HttpGet]
+    public IActionResult ResetPassword(string email, string token)
+    {
+        var (emailFromToken, role) = _jWTService.ValidateToken(token);
 
-        if(email != emailFromToken) {
+        if (email != emailFromToken)
+        {
             TempData["ErrorMessage"] = "Email Mismatch, Please Try Again later!";
             return RedirectToAction("ForgotPassword");
         };
 
-        if(!string.IsNullOrEmpty(email)){
+        if (!string.IsNullOrEmpty(email))
+        {
             email = WebUtility.UrlDecode(email.Trim().ToLower());
         }
-        else {
+        else
+        {
             email = "";
         }
-        PasswordResetDTO resetData = new(){Email = email};
+        PasswordResetDTO resetData = new() { Email = email };
 
         return View("ResetPassword", resetData);
     }
 
     [HttpPost]
-    public IActionResult ResetPasswordPost(PasswordResetDTO passwordResetDTO){
-        try{
+    public IActionResult ResetPasswordPost(PasswordResetDTO passwordResetDTO)
+    {
+        try
+        {
             var result = _authenticateService.ResetPassword(passwordResetDTO);
-            if(result.Success){
+            if (result.Success)
+            {
                 TempData["SuccessMessage"] = "Password Changed Successfully";
             }
             TempData["ErrorMessage"] = "Password not changed Successfully!";
 
             return RedirectToAction("Login");
         }
-        catch(Exception Ex){
+        catch (Exception Ex)
+        {
             TempData["ErrorMessage"] = "Password not changed Successfully!";
 
             return RedirectToAction("ResetPassword", new { email = passwordResetDTO.Email });

@@ -168,7 +168,8 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
             var list = _dbSet.Where(expression).ToList();
             return list.Count;
         }
-        catch(Exception Ex){
+        catch (Exception Ex)
+        {
             throw;
         }
 
@@ -204,11 +205,10 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
-    // Get First or Default Method using joins / includes
     public virtual T GetFirstOrDefaultInclude(
-    Expression<Func<T, bool>> filter,
-    params Expression<Func<T, object>>[] includes
-)
+        Expression<Func<T, bool>> filter,
+        params Expression<Func<T, object>>[] includes
+    )
     {
         try
         {
@@ -234,20 +234,4 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
             throw;
         }
     }
-
-    // public IQueryable<T> ApplyDateFilter(IQueryable<T> query, string dateSelect,
-    // Expression<Func<T,bool>> dateSelector)
-    // {
-    //     var today = DateTime.Today;
-
-    //     return dateSelect?.ToLower() switch
-    //     {
-    //         "last7days" => query.Where(e => EF.Property<DateTime>(e, dateSelector.GetPropertyName()) >= today.AddDays(-7)),
-    //     }
-
-    // }
-
-    
-
-
 }

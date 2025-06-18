@@ -21,7 +21,6 @@
                 <span asp-validation-for="DepartmentId" class="text-danger"></span>
             </div>
         </div>
-
     </div>
 
     <div class="row row-cols-3">
@@ -33,6 +32,7 @@
                 <span asp-validation-for="SscPercentage" class="text-danger"></span>
             </div>
         </div>
+
         <div class="col-12 col-md mb-2 mb-md-0">
             <div class="form-floating mb-1">
                 <div class="form-floating mb-1">
@@ -49,6 +49,7 @@
                 </div>
             </div>
         </div>
+
         <div class="col-12 col-md mb-2 mb-md-0">
             <div class="form-floating mb-1">
                 <input asp-for="SscPassingYear" type="number" class="form-control" id="sscPassingYear"
@@ -67,6 +68,7 @@
                 <span asp-validation-for="HscPercentage" class="text-danger"></span>
             </div>
         </div>
+
         <div class="col-12 col-md mb-2 mb-md-0">
             <div class="form-floating mb-1">
                 <div class="form-floating mb-1">
@@ -83,6 +85,7 @@
                 </div>
             </div>
         </div>
+
         <div class="col-12 col-md mb-2 mb-md-0">
             <div class="form-floating mb-1">
                 <input asp-for="HscPassingYear" type="number" class="form-control" id="hscPassingYear"
@@ -92,6 +95,7 @@
             </div>
         </div>
     </div>
+
     <div class="row row-cols-2">
         <div class="col-12 col-md mb-2 mb-md-0">
             <div class="form-floating mb-1">
@@ -101,6 +105,7 @@
                 <span asp-validation-for="CpiDiploma" class="text-danger"></span>
             </div>
         </div>
+
         <div class="col-12 col-md mb-2 mb-md-0">
             <div class="form-floating mb-1">
                 <input asp-for="EnrollmentYear" type="number" class="form-control" id="passoutYear"
@@ -119,6 +124,7 @@
                 <span asp-validation-for="PendingBacklog" class="text-danger"></span>
             </div>
         </div>
+
         <div class="col-12 col-md mb-2 mb-md-0">
             <div class="form-floating mb-1">
                 <input asp-for="Cpi" type="number" class="form-control" id="totalCPI" placeholder="CPI">
@@ -126,6 +132,7 @@
                 <span asp-validation-for="Cpi" class="text-danger"></span>
             </div>
         </div>
+
         <div class="col-12 col-md mb-2 mb-md-0">
             <div class="form-floating mb-1">
                 <input asp-for="Cgpa" type="number" class="form-control" id="totalCGPA" placeholder="CGPA">
@@ -134,11 +141,6 @@
             </div>
         </div>
     </div>
-    @* <div class="mb-3">
-    <label class="form-label">Branch</label>
-    <input type="text" class="form-control" placeholder="e.g., Computer Science" />
-    </div> *@
-
     <div class="d-grid mt-4">
         <button type="submit" class="btn btn-success" id="StudentAcadmicDetailsFormSubmit">Register</button>
     </div>

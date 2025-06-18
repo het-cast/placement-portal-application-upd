@@ -36,21 +36,19 @@ public class JobApplicationRepository : GenericRepository<JobApplication>, IJobA
         }
 
         var query = _context.JobApplications
-            .Include(a => a.CompanyListing)
-            .ThenInclude(c => c.Company)
-            .Where(a => a.StudentId == studentId && !a.IsDeleted);
+                            .Include(a => a.CompanyListing)
+                            .ThenInclude(c => c.Company)
+                            .Where(a => a.StudentId == studentId && !a.IsDeleted);
 
-        // Apply search filter
         if (!string.IsNullOrEmpty(searchFilter))
         {
             string keyword = searchFilter.ToLower();
             query = query.Where(x =>
-                x.CompanyListing.JobProfile.ToLower().Contains(keyword) ||
-                x.CompanyListing.JobDomain.ToLower().Contains(keyword) ||
+                x.CompanyListing.JobProfile!.ToLower().Contains(keyword) ||
+                x.CompanyListing.JobDomain!.ToLower().Contains(keyword) ||
                 x.CompanyListing.Company.Name.ToLower().Contains(keyword));
         }
 
-        // Sorting
         query = sortColumn?.ToLower() switch
         {
             "createdat" => sortOrder == "desc"
@@ -68,10 +66,10 @@ public class JobApplicationRepository : GenericRepository<JobApplication>, IJobA
 
         int totalCount = query.Count();
 
-        var items = query
-            .Skip((currentPage - 1) * pageSize)
-            .Take(pageSize)
-            .ToList();
+        List<JobApplication> items = query
+                                        .Skip((currentPage - 1) * pageSize)
+                                        .Take(pageSize)
+                                        .ToList();
 
         return (totalCount, items);
     }
@@ -97,7 +95,6 @@ public class JobApplicationRepository : GenericRepository<JobApplication>, IJobA
                 .ThenInclude(ua => ua.StudentDetails)
             .Where(a => !a.IsDeleted);
 
-        // 🔍 Search Filter
         if (!string.IsNullOrEmpty(searchFilter))
         {
             var keyword = searchFilter.ToLower();
@@ -112,7 +109,6 @@ public class JobApplicationRepository : GenericRepository<JobApplication>, IJobA
                 a.CompanyListing.Company.Name.ToLower().Contains(keyword));
         }
 
-        // 🔃 Sorting
         query = sortColumn?.ToLower() switch
         {
             "createdat" => sortOrder == "desc"
@@ -128,13 +124,12 @@ public class JobApplicationRepository : GenericRepository<JobApplication>, IJobA
                 : query.OrderBy(a => a.Id)
         };
 
-        // 📄 Pagination
         int totalCount = query.Count();
 
-        var result = query
-            .Skip((currentPage - 1) * pageSize)
-            .Take(pageSize)
-            .ToList();
+        List<JobApplication> result = query
+                                        .Skip((currentPage - 1) * pageSize)
+                                        .Take(pageSize)
+                                        .ToList();
 
         return (totalCount, result);
     }

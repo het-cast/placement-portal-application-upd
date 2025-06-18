@@ -13,7 +13,6 @@ public class EmailHelper
         _configuration = configuration;
     }
 
-
     public async Task<bool> SendEmailAsync(string email, string subject, string htmlMessage)
     {
         try
@@ -29,7 +28,7 @@ public class EmailHelper
                 Text = htmlMessage
             };
 
-            using var emailClient = new SmtpClient();
+            using SmtpClient emailClient = new();
             await emailClient.ConnectAsync(emailSettings["SmtpServer"], int.Parse(emailSettings["Port"]), MailKit.Security.SecureSocketOptions.StartTls);
             await emailClient.AuthenticateAsync(emailSettings["SenderEmail"], emailSettings["SenderPassword"]);
             await emailClient.SendAsync(emailToSend);

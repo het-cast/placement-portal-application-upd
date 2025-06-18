@@ -13,17 +13,22 @@ public class StudentController : Controller
 
   private readonly IStudentService _studentService;
 
-  public StudentController(IStudentService studentService)
+  private readonly IResumeService _resumeService;
+
+  public StudentController(IStudentService studentService, IResumeService resumeService)
   {
     _studentService = studentService;
+    _resumeService = resumeService;
   }
 
   [CustomAuthorize(new string[] { "Student", "TPO" }, "/Student/Student", "/Company/Company")]
+  [HttpGet]
   public IActionResult Student()
   {
     return View();
   }
 
+  [HttpGet]
   public IActionResult CheckStudentProgress()
   {
     string authToken = Request.Cookies["AuthToken"];
@@ -32,13 +37,15 @@ public class StudentController : Controller
     return Json(new { initialLogin = result });
   }
 
-  public IActionResult GetPersonalDetails()
+  [HttpGet]
+  public IActionResult GetPersonalDetails(bool initialLogin)
   {
     string email = Request.Cookies["Email"];
-    var userDetails = _studentService.GetUserDetails(email, "Update");
+    var userDetails = _studentService.GetUserDetails(email, initialLogin);
     return PartialView("_PersonalDetailsStudent", userDetails);
   }
 
+  [HttpGet]
   public IActionResult GetAcademicDetails()
   {
     string email = Request.Cookies["Email"];
@@ -46,6 +53,20 @@ public class StudentController : Controller
     return PartialView("_AcademicDetailsStudent", studentDetails);
   }
 
+  [HttpGet]
+  public IActionResult ResumeUploadView()
+  {
+    return PartialView("_ResumeUpload");
+  }
+
+  [HttpGet]
+  public IActionResult GetResumeInfo()
+  {
+    var resumeInfo = _resumeService.GetResumeForStudent();
+    return Json(new { data = resumeInfo });
+  }
+
+  [HttpGet]
   public IActionResult GetDepartmentForStudent()
   {
     string email = Request.Cookies["Email"];
@@ -53,15 +74,7 @@ public class StudentController : Controller
     return Json(new { departmentId = studentDetails.DepartmentId });
   }
 
-
-  // [HttpGet("PersonalDetails")]
-  public IActionResult PersonalDetails()
-  {
-    string email = Request.Cookies["Email"];
-    var userDetails = _studentService.GetUserDetails(email, "Register");
-    return PartialView("_PersonalDetailsStudent", userDetails);
-  }
-
+  [HttpGet]
   public IActionResult GetStudentData()
   {
     string email = Request.Cookies["Email"];
@@ -69,16 +82,15 @@ public class StudentController : Controller
     return PartialView("StudentDetails", studentDetails);
   }
 
+  [HttpGet]
   public IActionResult UpdateStudentData()
   {
     return PartialView("UpdateStudentDetails");
   }
 
-
-  // [HttpGet("AcademicDetails")]
+  [HttpGet]
   public IActionResult AcademicDetails()
   {
-    // return View();
     return PartialView("_AcademicDetailsStudent");
   }
 
@@ -95,7 +107,7 @@ public class StudentController : Controller
 
     return Json(new { success = result.Success, message = result.Message });
   }
-  
+
   [HttpGet]
   public IActionResult GetDepartments()
   {
@@ -104,6 +116,7 @@ public class StudentController : Controller
     return Json(new { departments = departments });
   }
 
+  [HttpPost]
   public IActionResult UpdateAcademicDetails(StudentAcademicDetailsDTO studentDetails)
   {
     string email = Request.Cookies["Email"];
@@ -118,19 +131,13 @@ public class StudentController : Controller
   {
     try
     {
-      if (resumeUpload.ResumeFile != null)
-      {
-        var (resumePath, originalFileName) = await FileHelper.SaveResumeAsync(resumeUpload.ResumeFile);
-        resumeUpload.ResumePath = resumePath;
-        resumeUpload.OriginalFileName = originalFileName;
-        var result = _studentService.AddResume(resumeUpload);
-      }
+      var result = await _studentService.AddResume(resumeUpload);
 
-      return RedirectToAction("Student", "Student");
+      return Json(new ApiResponseDTO<string>(result.Success, result.Message));
     }
     catch (Exception Ex)
     {
-      return RedirectToAction("Company", "Company");
+      return Json(new ApiResponseDTO<string>(false, "Error In Updating Resume"));
     }
   }
 

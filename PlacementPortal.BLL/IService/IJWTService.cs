@@ -8,5 +8,5 @@ public interface IJWTService
 
   (string, string) ValidateToken(string token);
 
-  TokenDataDTO GetTokenData();
+  
 }

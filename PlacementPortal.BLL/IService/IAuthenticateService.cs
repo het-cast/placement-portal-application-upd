@@ -9,4 +9,6 @@ public interface IAuthenticateService
     OperationStatusViewModel ResetPassword(PasswordResetDTO passwordReset);
 
     bool CheckUserExistsByEmail(string email);
+
+    OperationStatusViewModel AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent);
 }

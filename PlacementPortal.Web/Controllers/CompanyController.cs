@@ -6,6 +6,7 @@ using PlacementPortal.DAL.ViewModels;
 
 namespace PlacementPortal.Web.Controllers;
 
+[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public class CompanyController : Controller
 {
   private readonly ICompanyService _companyService;
@@ -15,56 +16,39 @@ public class CompanyController : Controller
   }
 
   [CustomAuthorize(new string[] { "Student", "TPO" }, "/Company/Company")]
+  [HttpGet]
   public IActionResult Company()
   {
     return View();
   }
 
-
+  [HttpGet]
   public IActionResult RenderCompaniesList()
   {
     return PartialView("_CompaniesList");
   }
 
+  [HttpGet]
   public IActionResult RenderCompanyListMainPage()
   {
-    try
-    {
-      return PartialView("_CompaniesListMain");
-    }
-    catch (Exception Ex)
-    {
-      return RedirectToAction("Company");
-    }
+    return PartialView("_CompaniesListMain");
   }
 
+  [HttpGet]
   public IActionResult RenderCompanyProfileForm()
   {
-    try
-    {
-      return PartialView("_AddCompanyProfile");
-    }
-    catch (Exception Ex)
-    {
-      return RedirectToAction("Company");
-    }
+    return PartialView("_AddCompanyProfile");
   }
 
+  [HttpGet]
   public IActionResult RenderJobListingForm()
   {
-    try
-    {
-      return PartialView("_JobListingForm");
-    }
-    catch (Exception Ex)
-    {
-      return RedirectToAction("Company");
-    }
+    return PartialView("_JobListingForm");
   }
 
+  [HttpPost]
   public IActionResult AddComapanyProfile(CompanyProfileDTO companyProfile)
   {
-
     try
     {
       var result = _companyService.AddCompanyProfile(companyProfile);
@@ -77,6 +61,7 @@ public class CompanyController : Controller
     }
   }
 
+  [HttpPost]
   public IActionResult UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId)
   {
     try
@@ -105,6 +90,7 @@ public class CompanyController : Controller
     }
   }
 
+  [HttpPost]
   public IActionResult UpdateJobListings(List<CompanyJobListingDTO> jobListings)
   {
     try

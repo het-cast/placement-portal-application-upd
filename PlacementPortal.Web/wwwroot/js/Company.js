@@ -31,8 +31,6 @@ function GetCompaniesListMain() {
     });
 }
 
-
-
 $(document).on("keyup", "#searchFilterProfile", function (e) {
     e.preventDefault();
     e.stopPropagation();
@@ -41,29 +39,32 @@ $(document).on("keyup", "#searchFilterProfile", function (e) {
     GetCompaniesList();
 });
 
-// Item Size Dropdown
 $(document).on("change", "#pageSize", function () {
     pageNumber = 1;
     pageSize = $(this).val();
     GetCompaniesList();
 });
 
-// Next Page Button in Pagination
 $(document).on("click", "#next", function () {
     pageNumber = pageNumber + 1;
     GetCompaniesList();
 });
 
-// Previous Page Button in Pagination
 $(document).on("click", "#previous", function () {
     pageNumber = pageNumber - 1;
     GetCompaniesList();
 });
 
-// Comapany Job Listing Navigation
 let searchFilterJobListing = $("#searchFunctionalityJobListing").val();
 let pageSizeJobListing = 5;
 let pageNumberJobListing = 1;
+
+function ResetJobListingVariables(){
+    pageNumberJobListing = 1;
+    pageSizeJobListing = 5;
+    searchFilterJobListing ="";
+    searchFilter = "";
+}
 
 $(document).on("keyup", "#searchFunctionalityJobListing", function () {
     searchFilter = $(this).val();
@@ -71,20 +72,17 @@ $(document).on("keyup", "#searchFunctionalityJobListing", function () {
     RenderJobsByCompany();
 });
 
-// Item Size Dropdown
 $(document).on("change", "#pageSizeJobListing", function () {
     pageNumberJobListing = 1;
     pageSizeJobListing = $(this).val();
     RenderJobsByCompany();
 });
 
-// Next Page Button in Pagination
 $(document).on("click", "#nextJobListing", function () {
     pageNumberJobListing = pageNumberJobListing + 1;
     RenderJobsByCompany();
 });
 
-// Previous Page Button in Pagination
 $(document).on("click", "#previousJobListing", function () {
     pageNumberJobListing = pageNumberJobListing - 1;
     RenderJobsByCompany();
@@ -150,8 +148,10 @@ $(document).on('click', "#companyListingsNavigation", function () {
 })
 
 $(document).on('click', '#companyJobsListing', function () {
-    const companyId = $(this).attr("data-companyid");
+    const companyId = $(this).attr("data-companyid"); 
     companyIdForJobsFetching = companyId;
+    console.log(`Company Id is ${companyId}`)
+    ResetJobListingVariables();
     RenderJobsByCompany();
 })
 
@@ -163,6 +163,8 @@ $(document).on('click', '#clearJobFilters', function () {
         MaxBacklogsAllowed: -1,
         MinCgpaRequired: -1
     };
+    searchFilter = "";
+    $("#searchFilterProfile").val("")
     clearJobFilters();
     GetCompaniesList();
 });

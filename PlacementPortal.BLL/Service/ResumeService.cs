@@ -10,24 +10,59 @@ public class ResumeService : IResumeService
 {
     private readonly IUnitOfWork _unitOfWork;
 
-    public ResumeService(IUnitOfWork unitOfWork)
+    private readonly IGlobalService _globalService;
+
+    public ResumeService(IUnitOfWork unitOfWork, IGlobalService globalService)
     {
         _unitOfWork = unitOfWork;
+        _globalService = globalService;
     }
 
-    // public PaginationDTO<ResumeUploadDTO> GetResumesPaginated(){
-    //     // var resumes = _unitOfWork.ResumeRepository.GetListPaginated()
-    // }
+
+    public ResumeUploadDTO GetResumeForStudent()
+    {
+        TokenDataDTO tokenData = _globalService.GetTokenData();
+        Resume? resumeDetails = _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email);
+
+        if (resumeDetails == null)
+        {
+            return new ResumeUploadDTO();
+        }
+
+        ResumeUploadDTO resumeUpload = new()
+        {
+            OriginalFileName = resumeDetails.ResumeName,
+            ResumePath = resumeDetails.ResumeFileUrl,
+            ResumeId = resumeDetails.Id,
+        };
+
+        return resumeUpload;
+    }
 
     public PaginationDTO<ResumeUploadDTO> GetResumesPaginated(PaginationRequestDTO paginationRequest)
     {
+        Expression<Func<Resume, bool>> expression;
 
+        if (string.IsNullOrWhiteSpace(paginationRequest.SearchFilter))
+        {
+            expression = r => true;
+        }
+        else
+        {
+            string lowerSearch = paginationRequest.SearchFilter.ToLower().Trim();
+            expression = r =>
+                r.Student.Email.ToLower().Trim().Contains(lowerSearch) ||
+                r.Student.UserDetails.Any(ud =>
+                    ud.FirstName.ToLower().Trim().Contains(lowerSearch) ||
+                    ud.MiddleName.ToLower().Trim().Contains(lowerSearch) ||
+                    ud.LastName.ToLower().Trim().Contains(lowerSearch)) ||
+                r.ResumeName.ToLower().Trim().Contains(lowerSearch);
+        }
 
-        Expression<Func<Resume, bool>> expression = r => true;
         Expression<Func<Resume, int>> orderBy = r => r.StudentId;
         Expression<Func<Resume, int>> orderThenBy = r => r.Id;
 
-        var (totalCount, resumeDataListing) = _unitOfWork.ResumeRepository.GetListPaginated(
+        (int totalCount, List<ResumeUploadDTO> resumeDataListing) = _unitOfWork.ResumeRepository.GetListPaginated(
             expression,
             x => new ResumeUploadDTO
             {
@@ -36,7 +71,9 @@ public class ResumeService : IResumeService
                 ResumePath = x.ResumeFileUrl,
                 StudentId = x.StudentId,
                 StudentEmail = x.Student.Email,
-                ResumeId = x.Id 
+                ResumeId = x.Id,
+                Branch = x.Student.StudentDetails.Select(ud => ud.BranchNavigation.Name).FirstOrDefault(),
+                UploadDate = x.CreatedAt
             },
             r => r.StudentId,
             r => r.Id,
@@ -54,50 +91,6 @@ public class ResumeService : IResumeService
             Items = resumeDataListing,
             TotalRecords = totalCount
         };
-
-        // var query = _unitOfWork.ResumeRepository.GetAllResumesWithUserInfo();
-
-        // var today = DateTime.Today;
-        // // if (!string.IsNullOrEmpty(paginatedData.SearchFilter))
-        // // {
-        // //     switch (paginatedData.DateSelect.ToLower())
-        // //     {
-        // //         case "thisyear":
-        // //             query = query.Where(r => r.UploadedAt.Year == today.Year);
-        // //             break;
-        // //         case "currentmonth":
-        // //             query = query.Where(r => r.UploadedAt.Month == today.Month && r.UploadedAt.Year == today.Year);
-        // //             break;
-        // //         case "overall":
-        // //             break;
-        // //     }
-        // // }
-
-        // int page = paginatedData.CurrentPage;
-        // int pageSize = paginatedData.PageSize;
-        // int totalCount = query.Count();
-
-        // var data = query
-        //             .OrderByDescending(r => r.Id)
-        //             .Skip((page - 1) * pageSize)
-        //             .Take(pageSize)
-        //             .Select(r => new ResumeUploadDTO
-        //             {
-        //                 OriginalFileName = r.ResumeName,
-        //                 ResumePath = r.ResumeFileUrl,
-        //                 StudentName = $"{r.Student.UserDetails.Select(ud => ud.FirstName).FirstOrDefault()} {r.Student.UserDetails.Select(ud => ud.MiddleName).FirstOrDefault()} {r.Student.UserDetails.Select(ud => ud.LastName).FirstOrDefault()}",
-        //                 StudentId = r.,
-        //                 Branch = r.UserAccount.StudentDetails.Branch
-        //             })
-        //             .ToList();
-
-        // return new PaginationDTO<ResumeUploadDTO>
-        // {
-        //     Data = data,
-        //     TotalRecords = totalCount,
-        //     PageNumber = page,
-        //     PageSize = pageSize
-        // };
     }
 
 

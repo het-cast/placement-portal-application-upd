@@ -24,28 +24,32 @@ public class CompanyProfileRepository : GenericRepository<CompanyProfile>, IComp
     {
         var query = _context.CompanyProfiles
                             .Where(c => !c.IsDeleted ?? true)
-                            .Join(_context.CompanyJobListings,
-                                            company => company.Id,
-                                            job => job.CompanyId,
-                                            (company, job) => new { Company = company, Job = job });
+                            .GroupJoin(
+                                _context.CompanyJobListings,
+                                company => company.Id,
+                                job => job.CompanyId,
+                                (company, jobs) => new { Company = company, Jobs = jobs })
+                            .SelectMany(
+                                cj => cj.Jobs.DefaultIfEmpty(),
+                                (cj, job) => new { Company = cj.Company, Job = job });
 
-        // Apply job filters
+
         if (!string.IsNullOrEmpty(jobFilters.JobDomain))
-            query = query.Where(x => x.Job.JobDomain == jobFilters.JobDomain);
+            query = query.Where(x => x.Job != null && x.Job.JobDomain == jobFilters.JobDomain);
 
         if (jobFilters.MinCgpaRequired > 0)
-            query = query.Where(x => x.Job.MinCgpaRequired >= jobFilters.MinCgpaRequired);
+            query = query.Where(x => x.Job != null && x.Job.MinCgpaRequired >= jobFilters.MinCgpaRequired);
 
         if (jobFilters.MaxBacklogsAllowed >= 0)
-            query = query.Where(x => x.Job.MaxBacklogsAllowed <= jobFilters.MaxBacklogsAllowed);
+            query = query.Where(x => x.Job != null && x.Job.MaxBacklogsAllowed <= jobFilters.MaxBacklogsAllowed);
 
         if (jobFilters.MinPackage > 0)
-            query = query.Where(x => x.Job.MinimumSalary >= jobFilters.MinPackage);
+            query = query.Where(x => x.Job != null && x.Job.MinimumSalary >= jobFilters.MinPackage);
 
         if (jobFilters.MaxPackage > 0)
-            query = query.Where(x => x.Job.MaximumSalary <= jobFilters.MaxPackage);
+            query = query.Where(x => x.Job != null && x.Job.MaximumSalary <= jobFilters.MaxPackage);
 
-        // Apply search filter
+
         if (!string.IsNullOrEmpty(searchFilter))
         {
             var keyword = searchFilter.ToLower();
@@ -54,12 +58,10 @@ public class CompanyProfileRepository : GenericRepository<CompanyProfile>, IComp
                 x.Company.Location.ToLower().Contains(keyword));
         }
 
-        // Select only unique companies
         var companiesQuery = query
-            .Select(x => x.Company)
-            .Distinct();
+                                .Select(x => x.Company)
+                                .Distinct();
 
-        // Sorting
         companiesQuery = sortColumn?.ToLower() switch
         {
             "name" => sortOrder == "desc"
@@ -81,10 +83,10 @@ public class CompanyProfileRepository : GenericRepository<CompanyProfile>, IComp
 
         int totalCount = companiesQuery.Count();
 
-        var companies = companiesQuery
-            .Skip((currentPage - 1) * pageSize)
-            .Take(pageSize)
-            .ToList();
+        List<CompanyProfile> companies = companiesQuery
+                                            .Skip((currentPage - 1) * pageSize)
+                                            .Take(pageSize)
+                                            .ToList();
 
         return (totalCount, companies);
     }

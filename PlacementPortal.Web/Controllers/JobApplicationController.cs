@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IService;
+using PlacementPortal.BLL.Services;
 using PlacementPortal.DAL.ViewModels;
 
 namespace PlacementPortal.Web.Controllers;
 
+[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public class JobApplicationController : Controller
 {
     private readonly IJobApplicationService _jobApplicationService;
@@ -15,11 +17,21 @@ public class JobApplicationController : Controller
 
     }
 
+    [CustomAuthorize(new string[] { "TPO" })]
+    [HttpGet]
     public IActionResult ViewApplications()
     {
         return View("JobApplications");
     }
 
+    [CustomAuthorize(new string[] { "Student", "TPO" })]
+    [HttpGet]
+    public IActionResult ViewApplicationsByStudent()
+    {
+        return View("StudentApplication");
+    }
+
+    [HttpPost]
     public IActionResult ApplyForJob(int jobListingId)
     {
         try
@@ -27,18 +39,18 @@ public class JobApplicationController : Controller
             var result = _jobApplicationService.SubmitJobApplicationAsync(jobListingId);
             return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
         }
-        catch (Exception Ex)
+        catch (Exception ex)
         {
+            if (ex.Message == CustomExceptionConst.StudentRegistrationInComplete)
+            {
+                return RedirectToAction("Student", "Student");
+            }
+
             return Json(new ApiResponseDTO<string>(false, JobApplicationConst.FailedToApply));
         }
     }
 
-    public IActionResult ViewApplicationsByStudent()
-    {
-
-        return View("StudentApplication");
-    }
-
+    [HttpGet]    
     public IActionResult ViewApplicationByStudentPaginated(PaginationRequestDTO paginationRequest)
     {
         try
@@ -50,10 +62,9 @@ public class JobApplicationController : Controller
         {
             return Json(new { success = false, message = "Failed to load Applications" });
         }
-
-
     }
 
+    [HttpGet]
     public IActionResult ViewApplicationsPaginated(PaginationRequestDTO paginationRequest)
     {
         try
@@ -67,6 +78,7 @@ public class JobApplicationController : Controller
         }
     }
 
+    [HttpGet]
     public IActionResult GetJobApplicationDetails(int applicationId)
     {
         try
@@ -80,15 +92,14 @@ public class JobApplicationController : Controller
         }
     }
 
+    [HttpGet]
     public IActionResult PreviewResume(string fileName)
     {
         if (string.IsNullOrWhiteSpace(fileName))
             return BadRequest("Invalid file name.");
 
-        // Decode once for correct value from URL
         fileName = Uri.UnescapeDataString(fileName);
 
-        // ✅ Remove any path prefix like "resumes/"
         var justFileName = Path.GetFileName(fileName); // Only get file name, not folders
 
         var resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "resumes");
@@ -96,8 +107,6 @@ public class JobApplicationController : Controller
 
         if (!System.IO.File.Exists(fullPath))
             return NotFound("Resume not found.");
-
-        // Only preview PDFs
         var ext = Path.GetExtension(justFileName).ToLowerInvariant();
         if (ext != ".pdf")
             return Content("Preview not supported. Please download the file.");
@@ -105,12 +114,12 @@ public class JobApplicationController : Controller
         return PhysicalFile(fullPath, "application/pdf");
     }
 
+    [HttpGet]
     public IActionResult DownloadResume(string fileName)
     {
         if (string.IsNullOrWhiteSpace(fileName))
             return BadRequest("Invalid file name.");
 
-        // Clean path (e.g., resumes/RUTURAJ_resume.pdf)
         var sanitizedPath = fileName.Replace("/", Path.DirectorySeparatorChar.ToString());
 
         var resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
@@ -119,8 +128,8 @@ public class JobApplicationController : Controller
         if (!System.IO.File.Exists(fullPath))
             return NotFound("Resume not found.");
 
-        var contentType = "application/octet-stream"; // generic download
-        var downloadFileName = Path.GetFileName(fullPath); // extract actual file name
+        var contentType = "application/octet-stream"; 
+        var downloadFileName = Path.GetFileName(fullPath); 
         var fileBytes = System.IO.File.ReadAllBytes(fullPath);
 
         return File(fileBytes, contentType, downloadFileName);

@@ -48,7 +48,7 @@ public class DashboardService : IDashboardService
 
     public int GetActiveJobListingCount(string dateSelect)
     {
-        var today = DateTime.Today;
+        DateTime today = DateTime.Today;
         
         Expression<Func<CompanyJobListing, bool>> countQuery = dateSelect switch
         {
@@ -69,7 +69,7 @@ public class DashboardService : IDashboardService
 
     public int GetStudentCount(string dateSelect)
     {
-        var today = DateTime.Today;
+        DateTime today = DateTime.Today;
 
         Expression<Func<StudentDetail, bool>> countQuery = dateSelect switch
         {
@@ -88,7 +88,7 @@ public class DashboardService : IDashboardService
 
     public int GetApplicationsCount(string dateSelect)
     {
-        var today = DateTime.Today;
+        DateTime today = DateTime.Today;
 
         Expression<Func<JobApplication, bool>> countQuery = dateSelect switch
         {
@@ -107,7 +107,7 @@ public class DashboardService : IDashboardService
 
     public int GetCompaniesCount(string dateSelect)
     {
-        var today = DateTime.Today;
+        DateTime today = DateTime.Today;
 
         Expression<Func<CompanyProfile, bool>> countQuery = dateSelect switch
         {
@@ -126,7 +126,7 @@ public class DashboardService : IDashboardService
 
     public int GetUpcomingJobRoles()
     {
-        var today = DateOnly.FromDateTime(DateTime.Today); 
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today); 
 
         Expression<Func<CompanyJobListing, bool>> countQuery = jl => (jl.ApplicationEndDate >= today || jl.ApplicationStartDate >= today) && jl.IsDeleted == false;
 

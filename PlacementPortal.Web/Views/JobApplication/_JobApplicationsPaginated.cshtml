@@ -15,22 +15,24 @@
       </tr>
     </thead>
     <tbody>
-      <!-- Sample row -->
-      @foreach (var application in Model.Items)
+      @if (Model.Items != null)
       {
-        <tr>
-          <td>@application.StudentName</td>
-          <td>@application.CompanyName</td>
-          <td>@application.JobProfile</td>
-          <td><span class="badge bg-success">@application.ApplyStatus</span></td>
-          <td>@application.AppliedDate.ToString()</td>
-          <td>@application.MinPackageOffered - @application.MaxPackageOffered LPA</td>
-          <td>
-            <button class="btn btn-outline-primary btn-sm application-view"
-              data-applicationid="@application.ApplicationId" data-bs-toggle="modal"
-              data-bs-target="#viewJobApplicationModal">View</button>
-          </td>
-        </tr>
+        @foreach (var application in Model.Items)
+        {
+          <tr>
+            <td>@application.StudentName</td>
+            <td>@application.CompanyName</td>
+            <td>@application.JobProfile</td>
+            <td><span class="badge bg-success">@application.ApplyStatus</span></td>
+            <td>@application.AppliedDate.ToString()</td>
+            <td>@application.MinPackageOffered - @application.MaxPackageOffered LPA</td>
+            <td>
+              <button class="btn btn-outline-primary btn-sm application-view"
+                data-applicationid="@application.ApplicationId" data-bs-toggle="modal"
+                data-bs-target="#viewJobApplicationModal">View</button>
+            </td>
+          </tr>
+        }
       }
     </tbody>
   </table>

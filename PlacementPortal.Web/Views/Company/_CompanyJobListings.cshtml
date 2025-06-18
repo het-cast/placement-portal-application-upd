@@ -2,7 +2,7 @@
 @using PlacementPortal.DAL.ViewModels
 @model PlacementPortal.DAL.ViewModels.PaginationDTO<CompanyJobListingDTO>;
 @{
-    string UserRole = Context.Request.Cookies["Role"];
+    string UserRole = Context.Request.Cookies["Role"] ?? RoleEnum.Student.ToString();
 }
 @if (Model.Items != null)
 {
@@ -15,7 +15,7 @@
             </div>
             <div class="job-detail">
                 <i class="fas fa-rupee-sign"></i>
-                <strong>Salary:</strong> ₹@listing.MinimumSalary - ₹@listing.MaximumSalary} LPA
+                <strong>Salary:</strong> ₹@listing.MinimumSalary - ₹@listing.MaximumSalary LPA
             </div>
             <div class="job-detail">
                 <i class="fas fa-graduation-cap"></i>
@@ -29,7 +29,7 @@
             <div class="job-detail">
                 <i class="fas fa-calendar-alt"></i>
                 <strong>Apply Window:</strong> @listing.ApplicationStartDate.ToString() -
-                @* @listing.ApplicationEndDate.ToString("yyyy-mm-dd") *@
+                @listing.ApplicationEndDate.ToString()
             </div>
             @if (UserRole == RoleEnum.Student.ToString())
             {

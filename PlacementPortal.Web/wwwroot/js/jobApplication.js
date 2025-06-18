@@ -13,20 +13,17 @@ $(document).on("keyup", "#searchFilterJobApplication", function (e) {
   GetJobApplicationsByStudent();
 });
 
-// Item Size Dropdown
 $(document).on("change", "#pageSize", function () {
   pageNumberJobApplication = 1;
   pageSizeJobApplication = $(this).val();
   GetJobApplicationsByStudent();
 });
 
-// Next Page Button in Pagination
 $(document).on("click", "#next", function () {
   pageNumberJobApplication = pageNumberJobApplication + 1;
   GetJobApplicationsByStudent();
 });
 
-// Previous Page Button in Pagination
 $(document).on("click", "#previous", function () {
   pageNumberJobApplication = pageNumberJobApplication - 1;
   GetJobApplicationsByStudent();

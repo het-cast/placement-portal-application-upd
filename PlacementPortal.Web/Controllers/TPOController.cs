@@ -5,6 +5,7 @@ using PlacementPortal.DAL.ViewModels;
 
 namespace PlacementPortal.Web.Controllers;
 
+[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public class TPOController : Controller
 {
 
@@ -16,21 +17,25 @@ public class TPOController : Controller
     }
 
     [CustomAuthorize(new string[] { "TPO" }, "/Company/Company")]
+    [HttpGet]
     public IActionResult TPO()
     {
         return View();
     }
 
+    [HttpGet]
     public IActionResult RenderCompanyProfileForm()
     {
         return PartialView("_AddCompanyProfile");
     }
 
+    [HttpGet]
     public IActionResult RenderJobListingForm()
     {
         return PartialView("_JobListingForm");
     }
 
+    [HttpPost]
     public IActionResult AddComapanyProfile(CompanyProfileDTO companyProfile)
     {
         var result = _companyService.AddCompanyProfile(companyProfile);
@@ -38,6 +43,7 @@ public class TPOController : Controller
         return Json(new { success = result.Success, message = result.Message, companyId = result.Data });
     }
 
+    [HttpPost]
     public IActionResult UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId){
         var result = _companyService.UpdateCompanyProfile(companyProfile, companyId);
         
@@ -51,6 +57,7 @@ public class TPOController : Controller
         return Json(new { success = result.Success, message = result.Message });
     }
 
+    [HttpPost]
     public IActionResult UpdateJobListings(List<CompanyJobListingDTO> jobListings){
         var result = _companyService.UpdateJobListings(jobListings);
         return Json(new { success = result.Success, message = result.Message });
@@ -74,6 +81,4 @@ public class TPOController : Controller
         var data = _companyService.GetCompanyJobListings(companyId);
         return Json(new {data = data});
     }
-
-
 }

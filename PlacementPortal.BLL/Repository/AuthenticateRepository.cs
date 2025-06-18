@@ -13,8 +13,4 @@ public class AuthenticateRepository : GenericRepository<UserAccount>, IAuthentic
         _context = context;
     }
 
-    // public UserAccount GetUserByEmail(string email){
-    //     return _context.UserAccounts.Where(u => email.ToLower().Trim() == u.Email.ToLower().Trim()).FirstOrDefault();
-    // }
-
 }

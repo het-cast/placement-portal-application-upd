@@ -12,7 +12,6 @@ public class StudentAcademicDetailsDTO
 
     [Required]
     [RegularExpression("^[1-9][0-9]{11}$", ErrorMessage ="Invalid / Enrollment number should be of 12 digits.")]
-    public long Phone { get; set; } 
     public long EnrollementNumber { get ; set ; }
 
     public int DepartmentId { get ; set ; }
