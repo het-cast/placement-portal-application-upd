@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.DAL.Models;
@@ -19,10 +20,12 @@ public class ResumeService : IResumeService
     }
 
 
-    public ResumeUploadDTO GetResumeForStudent()
+    public async Task<ResumeUploadDTO> GetResumeForStudent()
     {
+
+
         TokenDataDTO tokenData = _globalService.GetTokenData();
-        Resume? resumeDetails = _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email);
+        Resume? resumeDetails = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email);
 
         if (resumeDetails == null)
         {
@@ -39,7 +42,7 @@ public class ResumeService : IResumeService
         return resumeUpload;
     }
 
-    public PaginationDTO<ResumeUploadDTO> GetResumesPaginated(PaginationRequestDTO paginationRequest)
+    public async Task<PaginationDTO<ResumeUploadDTO>> GetResumesPaginated(PaginationRequestDTO paginationRequest)
     {
         Expression<Func<Resume, bool>> expression;
 
@@ -59,10 +62,23 @@ public class ResumeService : IResumeService
                 r.ResumeName.ToLower().Trim().Contains(lowerSearch);
         }
 
-        Expression<Func<Resume, int>> orderBy = r => r.StudentId;
+        bool isAscending = paginationRequest.SortOrder.Equals(FilterConst.Ascending);
+
+        Expression<Func<Resume, object>> orderBy = r => r.Id;
+
+        if (!string.IsNullOrEmpty(paginationRequest.SortColumn))
+        {
+            orderBy = paginationRequest.SortColumn switch
+            {
+                FilterConst.StudentFirstNameSort => r => r.StudentId,
+                FilterConst.DeptIdSort => r => r.Student.StudentDetails.First().Branch,
+                FilterConst.CreatedAtSort => r => r.CreatedAt,
+                _ => j => j.Id
+            };
+        }
         Expression<Func<Resume, int>> orderThenBy = r => r.Id;
 
-        (int totalCount, List<ResumeUploadDTO> resumeDataListing) = _unitOfWork.ResumeRepository.GetListPaginated(
+        (int totalCount, List<ResumeUploadDTO> resumeDataListing) = await _unitOfWork.ResumeRepository.GetListPaginated(
             expression,
             x => new ResumeUploadDTO
             {
@@ -75,9 +91,9 @@ public class ResumeService : IResumeService
                 Branch = x.Student.StudentDetails.Select(ud => ud.BranchNavigation.Name).FirstOrDefault(),
                 UploadDate = x.CreatedAt
             },
-            r => r.StudentId,
+            orderBy,
             r => r.Id,
-            true,
+            isAscending,
             paginationRequest.CurrentPage,
             paginationRequest.PageSize
         );

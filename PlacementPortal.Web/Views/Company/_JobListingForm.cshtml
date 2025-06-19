@@ -1,3 +1,7 @@
+@{
+    Layout = "_MainLayout";
+}
+
 <div class="w-75 container" style="border: 1px solid black; margin-top: 30px;">
     @* Here the form will be rendered *@
     <div style="margin: 20px;">
@@ -7,9 +11,9 @@
                 <button id="addNewJobListing" class="btn" style="background-color: aqua;">
                     Add Listing
                 </button>
-                <button id="companyListingsNavigation" class="jobs-button d-flex justify-content-end" type="button">
+                <a asp-action="Company" asp-controller="Company" class="jobs-button d-flex justify-content-end" type="button">
                     Go to Home
-                </button>
+                </a>
             </div>
         </div>
         <form id="CompanyProfileForm">
@@ -51,8 +55,16 @@
             </div>
 
             <div class="d-grid mt-4">
-                <button type="submit" class="btn btn-success" id="saveJobProfiles" data-submittype="Add">Save Job Profiles</button>
+                <button type="submit" class="btn btn-success" id="saveJobProfiles" data-submittype="Add">Save Job
+                    Profiles</button>
             </div>
         </form>
     </div>
 </div>
+
+
+<Partial name="_validationScriptsPartial" />
+@section Scripts {
+
+    <script src="~/js/companyaddupdate.js"></script>
+}

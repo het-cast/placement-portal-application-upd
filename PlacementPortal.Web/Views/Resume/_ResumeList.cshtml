@@ -1,3 +1,4 @@
+@using PlacementPortal.BLL.Constants
 @using PlacementPortal.DAL.ViewModels
 @model PlacementPortal.DAL.ViewModels.PaginationDTO<ResumeUploadDTO>
 
@@ -5,11 +6,51 @@
   <table class="table table-striped table-hover align-middle mb-0">
     <thead class="table-primary">
       <tr>
-        <th>Id</th>
-        <th>Student Name</th>
+        @* <th>
+        <div class="d-flex gap-2 justify-content-center flex-wrap">
+        <span>Id</span>
+        <div class="sorting-filters">
+        <i class="fa-solid fa-arrow-down sort-order-jobappstudent" data-sortcolumn="@FilterConst.CompanyNameSort"
+        data-sortorder="@FilterConst.Descending"></i>
+        <i class="fa-solid fa-arrow-up sort-order-jobappstudent" data-sortcolumn="@FilterConst.CompanyNameSort"
+        data-sortorder="@FilterConst.Ascending"></i>
+        </div>
+        </div>
+        </th> *@
+        <th>
+          <div class="d-flex gap-2 justify-content-center flex-wrap">
+            <span>Student Name</span>
+            <div class="sorting-filters">
+              <i class="fa-solid fa-arrow-down sort-order-resume" data-sortcolumn="@FilterConst.StudentIdSort"
+                data-sortorder="@FilterConst.Descending"></i>
+              <i class="fa-solid fa-arrow-up sort-order-resume" data-sortcolumn="@FilterConst.StudentIdSort"
+                data-sortorder="@FilterConst.Ascending"></i>
+            </div>
+          </div>
+        </th>
         <th>Email</th>
-        <th>Branch</th>
-        <th>Year</th>
+        <th>
+          <div class="d-flex gap-2 justify-content-center flex-wrap">
+              <span>Department</span>
+              <div class="sorting-filters">
+                <i class="fa-solid fa-arrow-down sort-order-resume" data-sortcolumn="@FilterConst.DeptIdSort"
+                  data-sortorder="@FilterConst.Descending"></i>
+                <i class="fa-solid fa-arrow-up sort-order-resume" data-sortcolumn="@FilterConst.DeptIdSort"
+                  data-sortorder="@FilterConst.Ascending"></i>
+              </div>
+            </div>
+        </th>
+        <th>
+          <div class="d-flex gap-2 justify-content-center flex-wrap">
+              <span>Date</span>
+              <div class="sorting-filters">
+                <i class="fa-solid fa-arrow-down sort-order-resume" data-sortcolumn="@FilterConst.CreatedAtSort"
+                  data-sortorder="@FilterConst.Descending"></i>
+                <i class="fa-solid fa-arrow-up sort-order-resume" data-sortcolumn="@FilterConst.CreatedAtSort"
+                  data-sortorder="@FilterConst.Ascending"></i>
+              </div>
+            </div>
+        </th>
         <th class="text-center">Actions</th>
       </tr>
     </thead>
@@ -19,7 +60,6 @@
         @foreach (var resume in Model.Items)
         {
           <tr>
-            <td>@resume.ResumeId</td>
             <td>@resume.StudentName</td>
             <td>@resume.StudentEmail</td>
             <td>@resume.Branch</td>

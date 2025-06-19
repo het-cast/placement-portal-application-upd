@@ -37,16 +37,32 @@ public class GlobalService : IGlobalService
         return tokenData;
     }
 
-    public bool IsStudentRegistrationComplete()
+    public async Task<bool> IsStudentRegistrationComplete()
     {
         TokenDataDTO tokenData = GetTokenData();
 
-        StudentDetail? studentAcademic = _unitOfWork.StudentDetailRepository.GetFirstOrDefault(x => x.Student.Email == tokenData.Email);
+        StudentDetail? studentAcademic = await _unitOfWork.StudentDetailRepository.GetFirstOrDefault(x => x.Student.Email == tokenData.Email);
 
-        UserDetail? userDetails = _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.User.Email == tokenData.Email);
+        UserDetail? userDetails = await _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.User.Email == tokenData.Email);
 
         bool isStudentRegistrationComplete = userDetails != null && studentAcademic != null;
 
         return isStudentRegistrationComplete;
     }
+
+    public async Task<bool> IsEverythingSubmittedByStudent()
+    {
+        TokenDataDTO tokenData = GetTokenData();
+
+        StudentDetail? studentAcademic = await _unitOfWork.StudentDetailRepository.GetFirstOrDefault(x => x.Student.Email == tokenData.Email);
+
+        UserDetail? userDetails = await _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.User.Email == tokenData.Email);
+
+        Resume? resume = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email);
+
+        bool isEverythingReady = userDetails != null && studentAcademic != null && resume != null;
+
+        return isEverythingReady;
+    }
+
 }

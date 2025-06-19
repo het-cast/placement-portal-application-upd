@@ -1,3 +1,5 @@
+@using PlacementPortal.BLL.Constants
+@using PlacementPortal.BLL.Enums
 @{
   Layout = "_MainLayout";
 }
@@ -10,32 +12,32 @@
   @* Filters *@
   <div class="row g-2 mb-3">
     <div class="col-md-4">
-      <input type="text" id="searchFilterJobApp" class="form-control"
-        placeholder="Search by student, job, or company" />
+      <div class="form-floating mb-1">
+        <input type="text" id="searchFilterJobApp" class="form-control"
+          placeholder="Search by student, job, or company" />
+        <label for="searchFilterJobApp">Search...</label>
+      </div>
+
     </div>
     <div class="col-md-3">
-      <select class="form-select">
-        <option selected>Status: All</option>
-        <option value="1">No Response</option>
-        <option value="2">In Progress</option>
-        <option value="3">Hired</option>
-        <option value="4">Rejected</option>
-      </select>
-    </div>
-    <div class="col-md-3">
-      <select class="form-select">
-        <option selected>Company: All</option>
-        <option>Google</option>
-        <option>Infosys</option>
-        <option>TCS</option>
-      </select>
+      <div class="form-floating mb-1">
+        <select id="jobApplicationStatus" name="CountryId" class="form-select">
+          <option value="" selected>@FilterConst.All</option>
+          <option value="@((int)JobApplicationEnum.NoResponse)">@JobApplicationEnum.NoResponse</option>
+          <option value="@((int)JobApplicationEnum.InProgress)">@JobApplicationEnum.InProgress</option>
+          <option value="@((int)JobApplicationEnum.Hired)">@JobApplicationEnum.Hired</option>
+          <option value="@((int)JobApplicationEnum.Rejected)">@JobApplicationEnum.Rejected</option>
+
+        </select>
+        <label for="jobApplicationStatus">Status</label>
+      </div>
     </div>
     <div class="col-md-2">
-      <button class="btn btn-primary w-100" style="
+      <button id="clearFiltersJobApp" class="btn btn-primary w-100" style="
               background: linear-gradient(to right, #667eea, #764ba2);
               border: none;
             ">
-        Filter
+        Clear Filters
       </button>
     </div>
   </div>
@@ -45,14 +47,14 @@
 
   </div>
 
-  <nav class="mt-3">
-    <ul class="pagination justify-content-center">
-      <li class="page-item disabled"><a class="page-link">Previous</a></li>
-      <li class="page-item active"><a class="page-link">1</a></li>
-      <li class="page-item"><a class="page-link">2</a></li>
-      <li class="page-item"><a class="page-link">Next</a></li>
-    </ul>
-  </nav>
+  @* <nav class="mt-3">
+  <ul class="pagination justify-content-center">
+  <li class="page-item disabled"><a class="page-link">Previous</a></li>
+  <li class="page-item active"><a class="page-link">1</a></li>
+  <li class="page-item"><a class="page-link">2</a></li>
+  <li class="page-item"><a class="page-link">Next</a></li>
+  </ul>
+  </nav> *@
 </div>
 
 <!-- View Application Modal -->

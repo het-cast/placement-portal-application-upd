@@ -4,6 +4,9 @@ $(document).ready(function () {
 let searchFilterJobApplication = $("#searchFilterJobApplication").val();
 let pageSizeJobApplication = 5;
 let pageNumberJobApplication = 1;
+let sortOrderJobApplication;
+let sortColumnJobApplication;
+
 
 $(document).on("keyup", "#searchFilterJobApplication", function (e) {
   e.preventDefault();
@@ -13,21 +16,28 @@ $(document).on("keyup", "#searchFilterJobApplication", function (e) {
   GetJobApplicationsByStudent();
 });
 
-$(document).on("change", "#pageSize", function () {
+$(document).on("change", "#pageSizeJobApplication", function () {
   pageNumberJobApplication = 1;
   pageSizeJobApplication = $(this).val();
   GetJobApplicationsByStudent();
 });
 
-$(document).on("click", "#next", function () {
+$(document).on("click", "#nextJobApplication", function () {
   pageNumberJobApplication = pageNumberJobApplication + 1;
   GetJobApplicationsByStudent();
 });
 
-$(document).on("click", "#previous", function () {
+$(document).on("click", "#previousJobApplication", function () {
   pageNumberJobApplication = pageNumberJobApplication - 1;
   GetJobApplicationsByStudent();
 });
+
+$(document).on("click", ".sort-order-jobappstudent", function(){
+  sortOrderJobApplication = $(this).attr("data-sortorder");
+  sortColumnJobApplication = $(this).attr("data-sortcolumn");
+  console.log(`The Sort column is ${sortOrderJobApplication}`);
+  GetJobApplicationsByStudent();
+})
 
 function GetJobApplicationsByStudent() {
   $.ajax({
@@ -37,10 +47,11 @@ function GetJobApplicationsByStudent() {
       CurrentPage: pageNumberJobApplication,
       PageSize: pageSizeJobApplication,
       SearchFilter: searchFilterJobApplication,
+      SortColumn : sortColumnJobApplication,
+      SortOrder : sortOrderJobApplication
     },
     success: function (response) {
       $("#myApplicationsPaginatedData").html(response);
-      GetCompaniesList();
     },
     error: function (xhr, status, error) {
       console.warn(status);

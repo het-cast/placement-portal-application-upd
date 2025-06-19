@@ -3,8 +3,11 @@ $(document).ready(function () {
 });
 
 let searchFilterJobApp = $("#searchFilterJobApp").val();
-let pageSizeJobApp = 5;
+let pageSizeJobApp = 1;
 let pageNumberJobApp = 1;
+let sortColumnJobApp;
+let sortOrderJobApp;
+let statusFilterJobApp = -1;
 
 $(document).on("keyup", "#searchFilterJobApp", function (e) {
   e.preventDefault();
@@ -14,18 +17,23 @@ $(document).on("keyup", "#searchFilterJobApp", function (e) {
   GetJobApplications();
 });
 
-$(document).on("change", "#pageSize", function () {
+$(document).on("change", "#pageSizeJobApp", function () {
   pageNumberJobApp = 1;
   pageSizeJobApp = $(this).val();
   GetJobApplications();
 });
 
-$(document).on("click", "#next", function () {
+$(document).on("change", "#jobApplicationStatus", function () {
+  statusFilterJobApp = Number($(this).val());
+  GetJobApplications();
+});
+
+$(document).on("click", "#nextJobApp", function () {
   pageNumberJobApp = pageNumberJobApp + 1;
   GetJobApplications();
 });
 
-$(document).on("click", "#previous", function () {
+$(document).on("click", "#previousJobApp", function () {
   pageNumberJobApp = pageNumberJobApp - 1;
   GetJobApplications();
 });
@@ -33,6 +41,22 @@ $(document).on("click", "#previous", function () {
 $(document).on("click", ".application-view", function () {
   const jobApplicationId = $(this).attr("data-applicationid");
   GetApplicationDetails(jobApplicationId);
+});
+
+$(document).on("click", ".sort-order-jobappstudent", function () {
+  sortOrderJobApp = $(this).attr("data-sortorder");
+  sortColumnJobApp = $(this).attr("data-sortcolumn");
+  console.log(`The Sort column is ${sortOrderJobApp}`);
+  GetJobApplications();
+})
+
+$(document).on("click", "#clearFiltersJobApp", function () {
+  searchFilterJobApp = "";
+  statusFilterJobApp = "";
+  $("#searchFilterJobApp").val("");
+  $("#jobApplicationStatus").val("")
+  GetJobApplications();
+  // GetApplicationDetails(jobApplicationId);
 });
 
 function GetJobApplications() {
@@ -43,6 +67,9 @@ function GetJobApplications() {
       CurrentPage: pageNumberJobApp,
       PageSize: pageSizeJobApp,
       SearchFilter: searchFilterJobApp,
+      SortColumn : sortColumnJobApp,
+      SortOrder : sortOrderJobApp,
+      StatusFilter : statusFilterJobApp
     },
     success: function (response) {
       $("#allApplicationsContainer").html(response);

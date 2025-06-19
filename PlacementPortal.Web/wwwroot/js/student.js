@@ -77,6 +77,8 @@ function AddResume(resumeFormData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
+        console.log(response);
+        response.data == true ? window.location.reload() : "";
       } else {
         GetResumeInfo();
         toastr.error(response.message);
@@ -98,6 +100,7 @@ function AddStudentPersonalDetails(personalDetailsStudentFormData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
+        response.data == true ? window.location.reload() : "";
         loadTabContent(academic);
       } else {
         toastr.error(response.message);
@@ -119,6 +122,7 @@ function AddStudentAcademicDetails(academicDetailsFormData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
+        response.data == true ? window.location.reload() : "";
       } else {
         toastr.error(response.message);
       }
@@ -273,9 +277,10 @@ function GetDepartmentsList() {
       data.departments.forEach((dept) => {
         selectHtml.append(`<option value="${dept.id}">${dept.name}</option>`);
       });
-      if (!isInitialLoginStudent) {
+      console.log(`Initial login value is ${isInitialLoginStudent}`)
+      // if (!isInitialLoginStudent) {
         GetDepartmentIdForStudent();
-      }
+      // }
     },
     error: function () {
       console.error("Failed to fetch department list");
@@ -284,6 +289,7 @@ function GetDepartmentsList() {
 }
 
 function GetDepartmentIdForStudent() {
+  console.log('Function invoking Lieutenant')
   $.ajax({
     url: "/Student/GetDepartmentForStudent",
     type: "GET",

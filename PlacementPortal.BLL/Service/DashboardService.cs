@@ -16,12 +16,12 @@ public class DashboardService : IDashboardService
         _unitOfWork = unitOfWork;
     }
 
-    public TPODashboardDTO GetTPODashboardDetails(string dateSelect)
+    public async Task<TPODashboardDTO> GetTPODashboardDetails(string dateSelect)
     {
-        int activeJobListings = GetActiveJobListingCount(dateSelect);
-        int activeStudents = GetStudentCount(dateSelect);
-        int applicationsCount = GetApplicationsCount(dateSelect);
-        int companiesCount = GetCompaniesCount(dateSelect);
+        int activeJobListings = await GetActiveJobListingCount(dateSelect);
+        int activeStudents = await GetStudentCount(dateSelect);
+        int applicationsCount = await GetApplicationsCount(dateSelect);
+        int companiesCount = await GetCompaniesCount(dateSelect);
 
         TPODashboardDTO tPODashboard = new()
         {
@@ -34,9 +34,9 @@ public class DashboardService : IDashboardService
         return tPODashboard;
     }
 
-    public StudentDashboardDTO GetStudentDashboardDetails(string dateSelect)
+    public async Task<StudentDashboardDTO> GetStudentDashboardDetails(string dateSelect)
     {
-        int UpcomingJobRoles = GetUpcomingJobRoles();
+        int UpcomingJobRoles = await GetUpcomingJobRoles();
 
         StudentDashboardDTO studentDashboard = new()
         {
@@ -46,91 +46,91 @@ public class DashboardService : IDashboardService
         return studentDashboard;
     }
 
-    public int GetActiveJobListingCount(string dateSelect)
+    public async Task<int> GetActiveJobListingCount(string dateSelect)
     {
         DateTime today = DateTime.Today;
         
         Expression<Func<CompanyJobListing, bool>> countQuery = dateSelect switch
         {
-            DateFilterConst.Last7Days => jl => jl.IsDeleted == false && jl.CreatedAt >= today.AddDays(-7),
-            DateFilterConst.Last30Days => jl => jl.IsDeleted == false && jl.CreatedAt >= today.AddDays(-30),
-            DateFilterConst.CurrentMonth => jl => jl.IsDeleted == false && jl.CreatedAt.Year == today.Year && jl.CreatedAt.Month == today.Month,
-            DateFilterConst.PreviousMonth => jl => jl.IsDeleted == false &&
+            FilterConst.Last7Days => jl => jl.IsDeleted == false && jl.CreatedAt >= today.AddDays(-7),
+            FilterConst.Last30Days => jl => jl.IsDeleted == false && jl.CreatedAt >= today.AddDays(-30),
+            FilterConst.CurrentMonth => jl => jl.IsDeleted == false && jl.CreatedAt.Year == today.Year && jl.CreatedAt.Month == today.Month,
+            FilterConst.PreviousMonth => jl => jl.IsDeleted == false &&
                                            jl.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                                            jl.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
-            DateFilterConst.CurrentYear => jl => jl.IsDeleted == false && jl.CreatedAt.Year == today.Year,
-            DateFilterConst.All or null or "" => jl => jl.IsDeleted == false,
+            FilterConst.CurrentYear => jl => jl.IsDeleted == false && jl.CreatedAt.Year == today.Year,
+            FilterConst.All or null or "" => jl => jl.IsDeleted == false,
             _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
         };
 
         // Execute the query using the dynamically built expression
-        return _unitOfWork.CompanyJobListingRepository.Count(countQuery);
+        return await _unitOfWork.CompanyJobListingRepository.Count(countQuery);
     }
 
-    public int GetStudentCount(string dateSelect)
+    public async Task<int> GetStudentCount(string dateSelect)
     {
         DateTime today = DateTime.Today;
 
         Expression<Func<StudentDetail, bool>> countQuery = dateSelect switch
         {
-            DateFilterConst.Last7Days => sd => sd.CreatedAt >= today.AddDays(-7),
-            DateFilterConst.CurrentMonth => sd => sd.CreatedAt.Year >= today.Year && sd.CreatedAt.Month == today.Month,
-            DateFilterConst.PreviousMonth => sd =>
+            FilterConst.Last7Days => sd => sd.CreatedAt >= today.AddDays(-7),
+            FilterConst.CurrentMonth => sd => sd.CreatedAt.Year >= today.Year && sd.CreatedAt.Month == today.Month,
+            FilterConst.PreviousMonth => sd =>
                                            sd.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                                            sd.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
-            DateFilterConst.CurrentYear => sd => sd.CreatedAt.Year >= today.Year,
-            DateFilterConst.All or null or "" => sd => true,
+            FilterConst.CurrentYear => sd => sd.CreatedAt.Year >= today.Year,
+            FilterConst.All or null or "" => sd => true,
             _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
         };
 
-        return _unitOfWork.StudentDetailRepository.Count(countQuery);
+        return await _unitOfWork.StudentDetailRepository.Count(countQuery);
     }
 
-    public int GetApplicationsCount(string dateSelect)
+    public async Task<int> GetApplicationsCount(string dateSelect)
     {
         DateTime today = DateTime.Today;
 
         Expression<Func<JobApplication, bool>> countQuery = dateSelect switch
         {
-            DateFilterConst.Last7Days => ja => ja.CreatedAt >= today.AddDays(-7),
-            DateFilterConst.CurrentMonth => ja => ja.CreatedAt.Year >= today.Year && ja.CreatedAt.Month == today.Month,
-            DateFilterConst.PreviousMonth => ja =>
+            FilterConst.Last7Days => ja => ja.CreatedAt >= today.AddDays(-7),
+            FilterConst.CurrentMonth => ja => ja.CreatedAt.Year >= today.Year && ja.CreatedAt.Month == today.Month,
+            FilterConst.PreviousMonth => ja =>
                                            ja.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                                            ja.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
-            DateFilterConst.CurrentYear => ja => ja.CreatedAt.Year >= today.Year,
-            DateFilterConst.All or null or "" => ja => true,
+            FilterConst.CurrentYear => ja => ja.CreatedAt.Year >= today.Year,
+            FilterConst.All or null or "" => ja => true,
             _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
         };
 
-        return _unitOfWork.JobApplicationRepository.Count(countQuery);
+        return await _unitOfWork.JobApplicationRepository.Count(countQuery);
     }
 
-    public int GetCompaniesCount(string dateSelect)
+    public async Task<int> GetCompaniesCount(string dateSelect)
     {
         DateTime today = DateTime.Today;
 
         Expression<Func<CompanyProfile, bool>> countQuery = dateSelect switch
         {
-            DateFilterConst.Last7Days => cp => cp.IsDeleted == false && cp.CreatedAt >= today.AddDays(-7),
-            DateFilterConst.CurrentMonth => cp => cp.IsDeleted == false && cp.CreatedAt.Year >= today.Year && cp.CreatedAt.Month == today.Month,
-            DateFilterConst.PreviousMonth => cp =>
+            FilterConst.Last7Days => cp => cp.IsDeleted == false && cp.CreatedAt >= today.AddDays(-7),
+            FilterConst.CurrentMonth => cp => cp.IsDeleted == false && cp.CreatedAt.Year >= today.Year && cp.CreatedAt.Month == today.Month,
+            FilterConst.PreviousMonth => cp =>
                                            cp.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                                            cp.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
-            DateFilterConst.CurrentYear => cp => cp.IsDeleted == false && cp.CreatedAt.Year >= today.Year,
-            DateFilterConst.All or null or "" => cp => cp.IsDeleted == false && true,
+            FilterConst.CurrentYear => cp => cp.IsDeleted == false && cp.CreatedAt.Year >= today.Year,
+            FilterConst.All or null or "" => cp => cp.IsDeleted == false && true,
             _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
         };
 
-        return _unitOfWork.CompanyProfileRepository.Count(countQuery);
+        return await _unitOfWork.CompanyProfileRepository.Count(countQuery);
     }
 
-    public int GetUpcomingJobRoles()
+    public async Task<int> GetUpcomingJobRoles()
     {
         DateOnly today = DateOnly.FromDateTime(DateTime.Today); 
 
         Expression<Func<CompanyJobListing, bool>> countQuery = jl => (jl.ApplicationEndDate >= today || jl.ApplicationStartDate >= today) && jl.IsDeleted == false;
 
-        return _unitOfWork.CompanyJobListingRepository.Count(countQuery);
+        return await _unitOfWork.CompanyJobListingRepository.Count(countQuery);
     }
 
 }

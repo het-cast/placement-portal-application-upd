@@ -52,8 +52,8 @@
         href="@Url.Action("PreviewResume", "JobApplication", new { fileName = Uri.EscapeDataString(Model.ResumePath) })">
         Preview
       </a>
-      <embed src="@Url.Action("PreviewResume", "JobApplication", new { fileName = Model.ResumePath })"
-        type="application/pdf" width="100%" height="600px" />
+      @* <embed src="@Url.Action("PreviewResume", "JobApplication", new { fileName = Model.ResumePath })"
+        type="application/pdf" width="100%" height="600px" /> *@
     </div>
   </div>
 </div>

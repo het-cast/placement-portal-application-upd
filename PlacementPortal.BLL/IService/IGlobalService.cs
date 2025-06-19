@@ -6,5 +6,7 @@ public interface IGlobalService
 {
     TokenDataDTO GetTokenData();
 
-    bool IsStudentRegistrationComplete();
+    Task<bool> IsStudentRegistrationComplete();
+
+    Task<bool> IsEverythingSubmittedByStudent();
 }

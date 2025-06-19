@@ -63,16 +63,13 @@ const jobListingFormTemplate = `
                     </div>
 `;
 
-$(document).ready(function () {
-  const funcName = localStorage.getItem("PartialViewFunctionName");
-  const param = localStorage.getItem("PartialViewFunctionParams");
+// window.addEventListener("hashchange", function () {
+//   location.reload();
+// });
 
-  console.log(funcName);
-  console.log(param);
+// This function checks the has from the url and redirects to that page if present;
 
-  if (funcName && typeof window[funcName] === "function") {
-    window[funcName](param); // Call function dynamically
-  }
+$(document).ready(async function () {
   GetCompaniesListMain();
 });
 
@@ -107,7 +104,7 @@ $(document).on("click", "#saveJobProfiles", function (e) {
   const jobListings = [];
 
   // const companyId = 1;
-  const companyId = CompanyProfileAddedId;
+  const companyId = GetCompanyId;
   const applicationStartDate = $("#applicationStartDate").val();
   const applicationEndDate = $("#applicationEndDate").val();
   const minCgpaRequired = parseFloat($("#minimumCGPAReq").val());
@@ -206,6 +203,7 @@ $(document).on("click", "#updateCompanyProfile", function (e) {
   e.preventDefault();
   const companyId = $(this).attr("data-companyid");
   currentlyUpdatingCompanyId = companyId;
+  toastr.error("this wokr");
   localStorage.setItem(
     "PartialViewFunctionName",
     `RenderUpdateCompanyProfileForm`
@@ -227,13 +225,46 @@ $(document).on("click", "#updateCompanyProfileSubmit", function (e) {
   }
 });
 
-$(document).on("click", "#updateCompanyJobListings", async function () {
+$(document).on("click", "#updateCompanyJobListings", async function (e) {
+  e.preventDefault()
+  let companyEncryptedId = "";
   const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
-  RenderCompanyJobListingsForm();
-  const data = await GetJobListingByCompanyData(companyIdToBeUpdated);
   CompanyProfileAddedId = companyIdToBeUpdated;
-  await UpdateListingsFormWithData(data);
+  $.ajax({
+    url: "/Company/GetCompanyId",
+    type: "GET",
+    data: {companyId : companyIdToBeUpdated},
+    success: function (response) {
+      if (response.success) {
+        console.log(response.data)
+        debugger;
+        companyEncryptedId = response.data;
+        window.location.href = `/Company/JobListings?updateListings=${true}&companyId=${companyEncryptedId}`;
+      } else {
+        
+      }
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
+  // RenderJobListingFormWithData(companyIdToBeUpdated);
 });
+
+// $(document).on("click", "#updateCompanyJobListings", async function () {
+//   const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
+//   window.location.hash = `edit-jobs-${companyIdToBeUpdated}`;
+//   // history.pushState({ view: 'updateCompanyJobListings', companyId: companyIdToBeUpdated },
+//   //   '', `/company/${companyIdToBeUpdated}/edit-job-listings`);
+//   CompanyProfileAddedId = companyIdToBeUpdated;
+//   RenderJobListingFormWithData(companyIdToBeUpdated);
+// });
+
+async function RenderJobListingFormWithData(companyIdToBeUpdated) {
+  // RenderCompanyJobListingsForm();
+  const data = await GetJobListingByCompanyData(companyIdToBeUpdated);
+  await UpdateListingsFormWithData(data);
+}
 
 function AddJobProfiles(JobProfileData) {
   $.ajax({
@@ -255,13 +286,13 @@ function AddJobProfiles(JobProfileData) {
 
 function UpdateJobProfiles(JobProfileData) {
   $.ajax({
-    url: "/Company/UpdateJobListings",
+    url: "/Company/AddJobListingsEnhanced",
     method: "POST",
     data: JobProfileData,
     success: function (response) {
       if (response.success) {
         toastr.success("Job listings Updated successfully.");
-        ResetStorageandRenderInitialView();
+        // ResetStorageandRenderInitialView();
       } else {
         toastr.error(response.message || "Failed to save listings.");
       }
@@ -270,6 +301,11 @@ function UpdateJobProfiles(JobProfileData) {
       toastr.error("An error occurred while saving job listings.");
     },
   });
+}
+
+function getCompanyIdFromQuery() {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get("companyId");
 }
 
 function SaveCompanyProfileDetails(companyProfileFormData) {
@@ -302,10 +338,9 @@ function UpdateCompanyProfileDetails(companyProfileFormData) {
     processData: false,
     contentType: false,
     success: function (response) {
+      console.log(response)
       if (response.success) {
         toastr.success(response.message);
-        ResetStorageandRenderInitialView();
-        // GetCompaniesList();
       } else {
         toastr.error(response.message);
       }
@@ -345,7 +380,7 @@ function RenderCompanyProfileForm() {
     },
   });
 }
-
+  
 function RenderUpdateCompanyProfileForm(companyId) {
   $.ajax({
     url: "/Company/RenderUpdateCompanyProfile",
@@ -355,6 +390,8 @@ function RenderUpdateCompanyProfileForm(companyId) {
     type: "GET",
     success: function (data) {
       $("#TPOMainContainer").html(data);
+      toastr.error("asdlkf");
+      console.log("asdlfjk");
     },
     error: function (xhr, status, error) {
       alert("An error occurred: " + error);
@@ -363,6 +400,7 @@ function RenderUpdateCompanyProfileForm(companyId) {
 }
 
 function RenderCompanyJobListingsForm() {
+  toastr.success(`RenderCompanyJobListingsForm function called`);
   $.ajax({
     url: "/Company/RenderJobListingForm",
     type: "GET",
@@ -398,38 +436,46 @@ async function GetJobListingByCompanyData(companyId) {
 
 async function UpdateListingsFormWithData(data) {
   const jobListings = data;
-  let areJobListingsEmpty = $.isEmptyObject(jobListings)
+  let areJobListingsEmpty = $.isEmptyObject(jobListings);
   if (!areJobListingsEmpty) {
     $("#applicationEndDate").val(data[0].applicationEndDate);
     $("#applicationStartDate").val(data[0].applicationStartDate);
     $("#minimumCGPAReq").val(data[0].minCgpaRequired);
     $("#maximumBacksAllowed").val(data[0].maxBacklogsAllowed);
 
-
     jobListings.forEach((job, index) => {
       const rowHtml = `
-    <div class="row row-cols-5 mb-3 job-profile-row" data-uniquekey="${job.uniqueGeneratedKey
-        }"> 
+    <div class="row row-cols-5 mb-3 job-profile-row" data-uniquekey="${
+      job.uniqueGeneratedKey
+    }"> 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
           <select class="form-select" name="jobDomain">
             <option value="">Select Job Domain / Industry</option>
-            <option value="IT" ${job.jobDomain === "IT" ? "selected" : ""
-        }>Computer Science</option>
-            <option value="ECE" ${job.jobDomain === "ECE" ? "selected" : ""
-        }>Electronics and Comm.</option>
-            <option value="MECH" ${job.jobDomain === "MECH" ? "selected" : ""
-        }>Mechanical Engg.</option>
-            <option value="ELECTRICAL" ${job.jobDomain === "ELECTRICAL" ? "selected" : ""
-        }>Electrical Engg.</option>
-            <option value="AUTOMOBILE" ${job.jobDomain === "AUTOMOBILE" ? "selected" : ""
-        }>Automobile</option>
-            <option value="PRINTING" ${job.jobDomain === "PRINTING" ? "selected" : ""
-        }>Printing</option>
-            <option value="CIVIL" ${job.jobDomain === "CIVIL" ? "selected" : ""
-        }>Civil</option>
-            <option value="TEXTILE" ${job.jobDomain === "TEXTILE" ? "selected" : ""
-        }>Textile</option>
+            <option value="IT" ${
+              job.jobDomain === "IT" ? "selected" : ""
+            }>Computer Science</option>
+            <option value="ECE" ${
+              job.jobDomain === "ECE" ? "selected" : ""
+            }>Electronics and Comm.</option>
+            <option value="MECH" ${
+              job.jobDomain === "MECH" ? "selected" : ""
+            }>Mechanical Engg.</option>
+            <option value="ELECTRICAL" ${
+              job.jobDomain === "ELECTRICAL" ? "selected" : ""
+            }>Electrical Engg.</option>
+            <option value="AUTOMOBILE" ${
+              job.jobDomain === "AUTOMOBILE" ? "selected" : ""
+            }>Automobile</option>
+            <option value="PRINTING" ${
+              job.jobDomain === "PRINTING" ? "selected" : ""
+            }>Printing</option>
+            <option value="CIVIL" ${
+              job.jobDomain === "CIVIL" ? "selected" : ""
+            }>Civil</option>
+            <option value="TEXTILE" ${
+              job.jobDomain === "TEXTILE" ? "selected" : ""
+            }>Textile</option>
           </select>
           <label>Domain</label>
         </div>
@@ -437,32 +483,36 @@ async function UpdateListingsFormWithData(data) {
 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
-          <input type="text" class="form-control" name="jobProfile" value="${job.jobProfie
-        }" />
+          <input type="text" class="form-control" name="jobProfile" value="${
+            job.jobProfie
+          }" />
           <label>Job Profile</label>
         </div>
       </div>
 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
-          <input type="text" class="form-control" name="minSalary" value="${job.minimumSalary
-        }" />
+          <input type="text" class="form-control" name="minSalary" value="${
+            job.minimumSalary
+          }" />
           <label>Min. Salary</label>
         </div>
       </div>
 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
-          <input type="text" class="form-control" name="maxSalary" value="${job.maximumSalary
-        }" />
+          <input type="text" class="form-control" name="maxSalary" value="${
+            job.maximumSalary
+          }" />
           <label>Max. Salary</label>
         </div>
       </div>
 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
-          <input type="text" class="form-control" name="salaryUnit" value="${job.salaryUnit
-        }" />
+          <input type="text" class="form-control" name="salaryUnit" value="${
+            job.salaryUnit
+          }" />
           <label>Salary Unit</label>
         </div>
       </div>

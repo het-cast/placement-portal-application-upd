@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Services;
 using PlacementPortal.DAL.ViewModels;
@@ -36,32 +37,61 @@ public class TPOController : Controller
     }
 
     [HttpPost]
-    public IActionResult AddComapanyProfile(CompanyProfileDTO companyProfile)
+    public async Task<IActionResult> AddComapanyProfile(CompanyProfileDTO companyProfile)
     {
-        var result = _companyService.AddCompanyProfile(companyProfile);
+        try
+        {
+            GenericReturnDTO result = await _companyService.AddCompanyProfile(companyProfile);
 
-        return Json(new { success = result.Success, message = result.Message, companyId = result.Data });
+            return Json(new { success = result.Success, message = result.Message, companyId = result.Data });
+        }
+        catch (Exception)
+        {
+            return Json(new ApiResponseDTO<string>(false, CompanyProfileConst.FailedToAdd));
+        }
     }
 
     [HttpPost]
-    public IActionResult UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId){
-        var result = _companyService.UpdateCompanyProfile(companyProfile, companyId);
-        
-        return Json(new { success = result.Success , message = result.Message});
-    }
-
-    [HttpPost]
-    public IActionResult AddJobListings(List<CompanyJobListingDTO> jobListings)
+    public async Task<IActionResult> UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId)
     {
-        var result = _companyService.AddJobListings(jobListings);
-        return Json(new { success = result.Success, message = result.Message });
+        try
+        {
+            OperationStatusViewModel result = await _companyService.UpdateCompanyProfile(companyProfile, companyId);
+            return Json(new { success = result.Success, message = result.Message });
+        }
+        catch (Exception Ex)
+        {
+            return Json(new ApiResponseDTO<string>(false, CompanyProfileConst.FailedToUpdate));
+        }
     }
 
     [HttpPost]
-    public IActionResult UpdateJobListings(List<CompanyJobListingDTO> jobListings){
-        var result = _companyService.UpdateJobListings(jobListings);
-        return Json(new { success = result.Success, message = result.Message });
+    public async Task<IActionResult> AddJobListings(List<CompanyJobListingDTO> jobListings)
+    {
+        try
+        {
+            OperationStatusViewModel result = await _companyService.AddJobListings(jobListings);
+            return Json(new { success = result.Success, message = result.Message });
+        }
+        catch (Exception)
+        {
+            return Json(new ApiResponseDTO<string>(false, JobListingConst.FailedToAdd));
+        }
     }
+
+    // [HttpPost]
+    // public async Task<IActionResult> UpdateJobListings(List<CompanyJobListingDTO> jobListings)
+    // {
+    //     try
+    //     {
+    //         OperationStatusViewModel result = await _companyService.UpdateJobListings(jobListings);
+    //         return Json(new { success = result.Success, message = result.Message });
+    //     }
+    //     catch(Exception)
+    //     {
+    //         return Json(new ApiResponseDTO<string>(false, JobListingConst.FailedToUpdate));
+    //     }
+    // }
 
     [HttpGet]
     public IActionResult RenderCompaniesList()
@@ -70,15 +100,23 @@ public class TPOController : Controller
     }
 
     [HttpGet]
-    public IActionResult RenderUpdateCompanyProfile(int companyId)
+    public async Task<IActionResult> RenderUpdateCompanyProfile(int companyId)
     {
-        var companyData = _companyService.GetCompanyDetailById(companyId);
+        CompanyProfileDTO companyData = await _companyService.GetCompanyDetailById(companyId);
         return PartialView("_AddCompanyProfile", companyData);
     }
 
     [HttpPost]
-    public IActionResult GetJobListings(int companyId){
-        var data = _companyService.GetCompanyJobListings(companyId);
-        return Json(new {data = data});
+    public async Task<IActionResult> GetJobListings(int companyId)
+    {
+        try
+        {
+            List<CompanyJobListingDTO> jobListingData = await _companyService.GetCompanyJobListings(companyId);
+            return Json(new { data = jobListingData });
+        }
+        catch (Exception)
+        {
+            return Json(new ApiResponseDTO<string>(false, GeneralConst.ErrorFetchingDetails));
+        }
     }
 }

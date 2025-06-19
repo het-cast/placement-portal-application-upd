@@ -8,29 +8,11 @@
 <div class="row justify-content-center">
     <div class="col-lg-8 col-md-10">
         <div class="card shadow-sm border-0 rounded mt-4">
-            <div class="card-body">
-                <!-- Custom Tab-Like Buttons -->
-                @* <div class="mb-4">
-                <button class="btn btn-primary me-2 form-tab-student" id="btn-personal" data-tab="personal">Personal
-                Details</button>
-                <button class="btn btn-secondary form-tab-student" id="btn-academic" data-tab="academic">Academic
-                Details</button>
-                </div> *@
-
+            @* <div class="card-body">
                 <div class="tab-content" id="tabContent">
-                    @* @await Html.PartialAsync("_PersonalDetailsStudent") *@
 
                 </div>
-                <!-- Sections to Load Content -->
-                @* <div id="personal" class="tab-content">
-                <!-- Personal Details will be loaded here -->
-                </div>
-                using Microsoft.AspNetCore.Mvc.TagHelpers;
-
-                <div id="academic" class="mt-4" style="display: none;">
-                <!-- Academic Details will be loaded here -->
-                </div> *@
-            </div>
+            </div> *@
 
             <div class="card-body">
                 <div class="d-flex justify-content-between">
@@ -47,6 +29,12 @@
                     </ul>
                     <div class="d-flex gap-3">
                         <div>
+                            <a target="_blank"
+                                href="@Url.Action("PreviewResume", "JobApplication", new { fileName = Uri.EscapeDataString(Model.ResumeData.ResumePath) })"
+                                class="btn border-1 px-3 py-2" type="button" id=""
+                                style="background-color: rgb(131, 160, 255); color: white">
+                                View Resume
+                            </a>
                             <button class="btn border-1 px-3 py-2" type="button" id="navigateToUpdateStudent"
                                 style="background-color: rgb(131, 160, 255); color: white">
                                 Update Profile
@@ -55,56 +43,35 @@
                     </div>
                 </div>
 
-                <!-- Tab Content -->
-
                 <div class="tab-content" id="registrationTabsContent">
-                    <!-- Personal Details Tab -->
                     <div class="tab-pane fade show active" id="personal" role="tabpanel">
                         <div class="table-responsive ">
                             <table class="table ">
-                                @* <thead>
-                                <tr>
-                                <th scope="col">
-                                <div>
-                                <input class="form-check-input header-check-tables" type="checkbox"
-                                id="flexCheckIntermediate">
-                                <span>Name</span>
-                                </div>
-                                </th>
-                                <th scope="col">
-                                <div class="d-flex justify-content-center"> Capacity </div>
-                                </th>
-                                <th scope="col">
-                                <div class="d-flex justify-content-center">Status</div>
-                                </th>
-                                <th scope="col">Action</th>
-                                </tr>
-                                </thead> *@
                                 <tbody>
 
                                     <tr>
                                         <td>First Name </td>
-                                        <td>@Model.studentPersonalDetails.FirstName</td>
+                                        <td>@Model.StudentPersonalDetails!.FirstName</td>
                                     </tr>
                                     <tr>
                                         <td>Middle Name </td>
-                                        <td>@Model.studentPersonalDetails.MiddleName</td>
+                                        <td>@Model.StudentPersonalDetails.MiddleName</td>
                                     </tr>
                                     <tr>
                                         <td>Last Name </td>
-                                        <td>@Model.studentPersonalDetails.LastName</td>
+                                        <td>@Model.StudentPersonalDetails.LastName</td>
                                     </tr>
                                     <tr>
                                         <td>Email </td>
-                                        <td>@Model.studentPersonalDetails.Email</td>
+                                        <td>@Model.StudentPersonalDetails.Email</td>
                                     </tr>
                                     <tr>
                                         <td>Phone </td>
-                                        <td>@Model.studentPersonalDetails.Phone</td>
+                                        <td>@Model.StudentPersonalDetails.Phone</td>
                                     </tr>
                                     <tr>
                                         <td>Address</td>
-                                        <td>@Model.studentPersonalDetails.Address</td>
+                                        <td>@Model.StudentPersonalDetails.Address</td>
                                     </tr>
 
                                 </tbody>
@@ -112,36 +79,17 @@
                         </div>
                     </div>
 
-                    <!-- Academic Details Tab -->
                     <div class="tab-pane fade" id="academic" role="tabpanel">
                         <div class="table-responsive ">
                             <table class="table ">
-                                @* <thead>
-                                <tr>
-                                <th scope="col">
-                                <div>
-                                <input class="form-check-input header-check-tables" type="checkbox"
-                                id="flexCheckIntermediate">
-                                <span>Name</span>
-                                </div>
-                                </th>
-                                <th scope="col">
-                                <div class="d-flex justify-content-center"> Capacity </div>
-                                </th>
-                                <th scope="col">
-                                <div class="d-flex justify-content-center">Status</div>
-                                </th>
-                                <th scope="col">Action</th>
-                                </tr>
-                                </thead> *@
                                 <tbody>
                                     <tr>
                                         <td>Email </td>
-                                        <td>@Model.studentPersonalDetails.Email</td>
+                                        <td>@Model.StudentPersonalDetails.Email</td>
                                     </tr>
                                     <tr>
                                         <td>Enrollment Number </td>
-                                        <td>@Model.studentAcademicDetails.EnrollementNumber</td>
+                                        <td>@Model.StudentAcademicDetails!.EnrollementNumber</td>
                                     </tr>
                                     <tr>
                                         <td>Department </td>
@@ -149,54 +97,52 @@
                                     </tr>
                                     <tr>
                                         <td>Passout Year </td>
-                                        <td>@Model.studentAcademicDetails.EnrollmentYear</td>
+                                        <td>@Model.StudentAcademicDetails.EnrollmentYear</td>
                                     </tr>
                                     <tr>
                                         <td>SSC % </td>
-                                        <td>@Model.studentAcademicDetails.SscPercentage</td>
+                                        <td>@Model.StudentAcademicDetails.SscPercentage</td>
                                     </tr>
                                     <tr>
                                         <td>SSC Board </td>
-                                        <td>@Model.studentAcademicDetails.SscBoard</td>
+                                        <td>@Model.StudentAcademicDetails.SscBoard</td>
                                     </tr>
                                     <tr>
                                         <td>SSC Passing Year </td>
-                                        <td>@Model.studentAcademicDetails.SscPassingYear</td>
+                                        <td>@Model.StudentAcademicDetails.SscPassingYear</td>
                                     </tr>
                                     <tr>
                                         <td>HSC Passing % </td>
-                                        <td>@Model.studentAcademicDetails.HscPercentage</td>
+                                        <td>@Model.StudentAcademicDetails.HscPercentage</td>
                                     </tr>
                                     <tr>
                                         <td>HSC Board </td>
-                                        <td>@Model.studentAcademicDetails.HscBoard</td>
+                                        <td>@Model.StudentAcademicDetails.HscBoard</td>
                                     </tr>
                                     <tr>
                                         <td>HSC Passing Year </td>
-                                        <td>@Model.studentAcademicDetails.HscPassingYear</td>
+                                        <td>@Model.StudentAcademicDetails.HscPassingYear</td>
                                     </tr>
                                     <tr>
                                         <td>Diploma % / CPI ( If exists ) </td>
-                                        <td>@Model.studentAcademicDetails.CpiDiploma</td>
+                                        <td>@Model.StudentAcademicDetails.CpiDiploma</td>
                                     </tr>
                                     <tr>
                                         <td>C.P.I</td>
-                                        <td>@Model.studentAcademicDetails.Cpi</td>
+                                        <td>@Model.StudentAcademicDetails.Cpi</td>
                                     </tr>
                                     <tr>
                                         <td>C.G.P.A</td>
-                                        <td>@Model.studentAcademicDetails.Cgpa</td>
+                                        <td>@Model.StudentAcademicDetails.Cgpa</td>
                                     </tr>
                                     <tr>
                                         <td>Pending Backlogs (If Any)</td>
-                                        <td>@Model.studentAcademicDetails.PendingBacklog</td>
+                                        <td>@Model.StudentAcademicDetails.PendingBacklog</td>
                                     </tr>
-
                                 </tbody>
                             </table>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>

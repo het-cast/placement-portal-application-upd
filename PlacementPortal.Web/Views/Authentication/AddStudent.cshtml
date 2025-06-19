@@ -10,19 +10,23 @@
         <form id="addStudentForm">
             <div class="mb-3">
                 <label for="email" class="form-label">Email address</label>
-                <input asp-for="Email" type="email" class="form-control" id="addStudentEmail" name="Email" placeholder="Enter your email"/>
+                <input asp-for="Email" type="email" class="form-control" id="addStudentEmail" name="Email"
+                    placeholder="Enter your email" />
                 <span class="text-danger" asp-validation-for="Email"></span>
             </div>
-
             <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
                 <input asp-for="Password" type="password" class="form-control" id="addStudentPassword" name="Password"
                     placeholder="Enter your password" />
-                    <span class="text-danger" asp-validation-for="Password"></span>
+                <span class="bg-white input-group-text" id="basic-addon2">
+                    <i class="fa fa-eye trailing fa fw pe-auto" id="PasswordToggle"></i>
+                </span>
+                <span class="text-danger" asp-validation-for="Password"></span>
             </div>
 
             <div class="d-grid">
-                <button type="submit" id="addStudentSubmit" class="btn btn-custom"  style="border: 1px solid black;">Submit</button>
+                <button type="submit" id="addStudentSubmit" class="btn btn-custom"
+                    style="border: 1px solid black;">Submit</button>
             </div>
         </form>
     </div>
@@ -31,5 +35,5 @@
 
 <Partial name="_validationScriptsPartial" />
 @section Scripts {
-  <script src="~/js/Authentication.js"></script>
+    <script src="~/js/Authentication.js"></script>
 }

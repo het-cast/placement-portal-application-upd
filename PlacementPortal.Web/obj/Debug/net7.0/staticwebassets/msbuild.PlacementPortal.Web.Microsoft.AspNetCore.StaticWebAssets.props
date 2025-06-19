@@ -64,6 +64,22 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\js\company.js))</OriginalItemSpec>
     </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\js\companyaddupdate.js))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>js/companyaddupdate.js</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\js\companyaddupdate.js))</OriginalItemSpec>
+    </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\js\companyOperations.js))">
       <SourceType>Package</SourceType>
       <SourceId>PlacementPortal.Web</SourceId>
@@ -127,6 +143,22 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\js\jobApplicationTPO.js))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\js\jobListing.js))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>js/jobListing.js</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\js\jobListing.js))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\js\resume.js))">
       <SourceType>Package</SourceType>
@@ -1152,6 +1184,22 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\ATS classic HR resume_ee5f7154-203e-4e0d-ab0b-040532efcbd3.docx))</OriginalItemSpec>
     </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume 11AAAA_56066cad-950a-42fe-8330-6ae691c9000f.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume 11AAAA_56066cad-950a-42fe-8330-6ae691c9000f.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume 11AAAA_56066cad-950a-42fe-8330-6ae691c9000f.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume 11AAAA_a4599983-e757-4104-9069-6bb7c120a927.pdf))">
       <SourceType>Package</SourceType>
       <SourceId>PlacementPortal.Web</SourceId>
@@ -1167,6 +1215,70 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume 11AAAA_a4599983-e757-4104-9069-6bb7c120a927.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_0316ffbc-5e02-40b0-823d-876c5e69be0b.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume Sample pdf_0316ffbc-5e02-40b0-823d-876c5e69be0b.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_0316ffbc-5e02-40b0-823d-876c5e69be0b.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_28108b6e-e4d4-4a3b-86ec-a1daf087ae58.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume Sample pdf_28108b6e-e4d4-4a3b-86ec-a1daf087ae58.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_28108b6e-e4d4-4a3b-86ec-a1daf087ae58.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_3ca21a80-7682-4b65-9c32-d78851846153.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume Sample pdf_3ca21a80-7682-4b65-9c32-d78851846153.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_3ca21a80-7682-4b65-9c32-d78851846153.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_499634ca-6764-4ae8-9e3c-40c81f546d52.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume Sample pdf_499634ca-6764-4ae8-9e3c-40c81f546d52.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_499634ca-6764-4ae8-9e3c-40c81f546d52.pdf))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_5deba0cc-63a6-4f35-9a6a-22f6c67911b5.pdf))">
       <SourceType>Package</SourceType>
@@ -1184,6 +1296,54 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_5deba0cc-63a6-4f35-9a6a-22f6c67911b5.pdf))</OriginalItemSpec>
     </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_70c455d8-66d4-4aec-a797-f1f530519900.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume Sample pdf_70c455d8-66d4-4aec-a797-f1f530519900.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_70c455d8-66d4-4aec-a797-f1f530519900.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_83f266d7-c029-4bda-a6e5-091df8624525.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume Sample pdf_83f266d7-c029-4bda-a6e5-091df8624525.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_83f266d7-c029-4bda-a6e5-091df8624525.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_8c63fc97-bef0-4a99-a155-4a69fd16591d.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume Sample pdf_8c63fc97-bef0-4a99-a155-4a69fd16591d.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_8c63fc97-bef0-4a99-a155-4a69fd16591d.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_8e8dcf8c-8c84-4026-93c2-7e356419c5ec.pdf))">
       <SourceType>Package</SourceType>
       <SourceId>PlacementPortal.Web</SourceId>
@@ -1199,22 +1359,6 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_8e8dcf8c-8c84-4026-93c2-7e356419c5ec.pdf))</OriginalItemSpec>
-    </StaticWebAsset>
-    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_8e8dcf8c-8c84-4026-93c2-7e356419c5ec_9e6b59de-c30f-44e0-a71c-1c85db5e1828.pdf))">
-      <SourceType>Package</SourceType>
-      <SourceId>PlacementPortal.Web</SourceId>
-      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
-      <BasePath>_content/PlacementPortal.Web</BasePath>
-      <RelativePath>resumes/Resume Sample pdf_8e8dcf8c-8c84-4026-93c2-7e356419c5ec_9e6b59de-c30f-44e0-a71c-1c85db5e1828.pdf</RelativePath>
-      <AssetKind>All</AssetKind>
-      <AssetMode>All</AssetMode>
-      <AssetRole>Primary</AssetRole>
-      <RelatedAsset></RelatedAsset>
-      <AssetTraitName></AssetTraitName>
-      <AssetTraitValue></AssetTraitValue>
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_8e8dcf8c-8c84-4026-93c2-7e356419c5ec_9e6b59de-c30f-44e0-a71c-1c85db5e1828.pdf))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_90c5b035-99b1-4a8d-9c27-f3f7ea182c55.pdf))">
       <SourceType>Package</SourceType>
@@ -1232,6 +1376,38 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_90c5b035-99b1-4a8d-9c27-f3f7ea182c55.pdf))</OriginalItemSpec>
     </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_92ac9035-c6d2-41cb-b3e5-9bc852d831f8.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume Sample pdf_92ac9035-c6d2-41cb-b3e5-9bc852d831f8.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_92ac9035-c6d2-41cb-b3e5-9bc852d831f8.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_a21e26fe-3737-493c-a053-196c9e3d7f53.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume Sample pdf_a21e26fe-3737-493c-a053-196c9e3d7f53.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_a21e26fe-3737-493c-a053-196c9e3d7f53.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_ac6d16be-6a17-44cb-8901-1c1d7af4ebbc.pdf))">
       <SourceType>Package</SourceType>
       <SourceId>PlacementPortal.Web</SourceId>
@@ -1248,12 +1424,12 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_ac6d16be-6a17-44cb-8901-1c1d7af4ebbc.pdf))</OriginalItemSpec>
     </StaticWebAsset>
-    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_ac6d16be-6a17-44cb-8901-1c1d7af4ebbc_d710ebdd-4134-4883-8efd-4316db79394c.pdf))">
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_cd080a97-3128-4a93-80ea-7d610c92d3ab.pdf))">
       <SourceType>Package</SourceType>
       <SourceId>PlacementPortal.Web</SourceId>
       <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
       <BasePath>_content/PlacementPortal.Web</BasePath>
-      <RelativePath>resumes/Resume Sample pdf_ac6d16be-6a17-44cb-8901-1c1d7af4ebbc_d710ebdd-4134-4883-8efd-4316db79394c.pdf</RelativePath>
+      <RelativePath>resumes/Resume Sample pdf_cd080a97-3128-4a93-80ea-7d610c92d3ab.pdf</RelativePath>
       <AssetKind>All</AssetKind>
       <AssetMode>All</AssetMode>
       <AssetRole>Primary</AssetRole>
@@ -1262,14 +1438,14 @@
       <AssetTraitValue></AssetTraitValue>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_ac6d16be-6a17-44cb-8901-1c1d7af4ebbc_d710ebdd-4134-4883-8efd-4316db79394c.pdf))</OriginalItemSpec>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_cd080a97-3128-4a93-80ea-7d610c92d3ab.pdf))</OriginalItemSpec>
     </StaticWebAsset>
-    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\RUTURAJ RANA 2.0 TCS NINJA RESUME_e4b2f930-b906-470c-b0c1-3fd429564d90.pdf))">
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_cfc44779-876b-40e2-b662-f6dad9d9db87.pdf))">
       <SourceType>Package</SourceType>
       <SourceId>PlacementPortal.Web</SourceId>
       <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
       <BasePath>_content/PlacementPortal.Web</BasePath>
-      <RelativePath>resumes/RUTURAJ RANA 2.0 TCS NINJA RESUME_e4b2f930-b906-470c-b0c1-3fd429564d90.pdf</RelativePath>
+      <RelativePath>resumes/Resume Sample pdf_cfc44779-876b-40e2-b662-f6dad9d9db87.pdf</RelativePath>
       <AssetKind>All</AssetKind>
       <AssetMode>All</AssetMode>
       <AssetRole>Primary</AssetRole>
@@ -1278,7 +1454,23 @@
       <AssetTraitValue></AssetTraitValue>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\RUTURAJ RANA 2.0 TCS NINJA RESUME_e4b2f930-b906-470c-b0c1-3fd429564d90.pdf))</OriginalItemSpec>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_cfc44779-876b-40e2-b662-f6dad9d9db87.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_eb65986a-c350-4d65-bdba-c6b7b8f8e06c.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/Resume Sample pdf_eb65986a-c350-4d65-bdba-c6b7b8f8e06c.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume Sample pdf_eb65986a-c350-4d65-bdba-c6b7b8f8e06c.pdf))</OriginalItemSpec>
     </StaticWebAsset>
   </ItemGroup>
 </Project>

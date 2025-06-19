@@ -1,3 +1,5 @@
+using PlacementPortal.DAL.ViewModels;
+
 namespace PlacementPortal.BLL.IRepository;
 
 public interface IUnitOfWork
@@ -17,5 +19,7 @@ public interface IUnitOfWork
     IResumeRepository ResumeRepository { get ;}
 
     IJobApplicationRepository JobApplicationRepository { get ; }
+
+    Task<OperationStatusViewModel> SaveChangesAsync();
 
 }

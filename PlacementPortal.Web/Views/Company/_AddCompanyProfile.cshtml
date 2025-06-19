@@ -1,7 +1,5 @@
 @model PlacementPortal.DAL.ViewModels.CompanyProfileDTO;
 
-@* <div class="w-100">This will open up a form of add company profile</div> *@
-
 <div class="w-75 container" style="border: 1px solid black; margin-top: 30px;">
     @* Here the form will be there *@
     <div style="margin: 20px;">
@@ -9,8 +7,8 @@
             <h4>Company Profile</h4>
         </div>
         <form id="CompanyProfileForm">
-            <div class="row row-cols-3 mb-3">
-                <div class="col-12 col-md mb-2 mb-md-0">
+            <div class="row mb-3">
+                <div class="col-12 col-md mb-2 mb-md-3">
                     <div class="form-floating mb-1">
                         <input asp-for="Name" type="text" class="form-control" id="enrollmentNumber"
                             placeholder="Enrollment Number : ">
@@ -18,8 +16,8 @@
                         <span asp-validation-for="Name" class="text-danger"></span>
                     </div>
                 </div>
-                <div class="row row-cols-2 mb-3">
 
+                <div class="row row-cols-2 mb-3">
                     <div class="col-12 col-md mb-2 mb-md-0">
                         <div class="form-floating mb-1">
                             <input asp-for="CompanyWebsite" type="text" class="form-control" id="enrollmentNumber"
@@ -28,6 +26,7 @@
                             <span asp-validation-for="CompanyWebsite" class="text-danger"></span>
                         </div>
                     </div>
+
                     <div class="col-12 col-md mb-2 mb-md-0">
                         <div class="form-floating mb-1">
                             <input asp-for="Location" type="text" class="form-control" id="enrollmentNumber"

@@ -6,6 +6,8 @@ public class CompanyJobListingDTO
 
     public int CompanyId { get; set; }
 
+    public string CompanyIdString { get ; set; }
+
     public string UniqueGeneratedKey { get ; set ; }
 
     public string JobDomain { get ; set ; }
@@ -18,7 +20,7 @@ public class CompanyJobListingDTO
 
     public DateOnly ApplicationEndDate { get; set; }
 
-    public decimal? MinCgpaRequired { get; set; }
+    public decimal? MinCgpaRequired { get; set; }  
 
     public int? MaxBacklogsAllowed { get; set; }
 

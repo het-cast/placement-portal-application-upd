@@ -8,10 +8,18 @@
 @if (UserRole == RoleEnum.TPO.ToString())
 {
     <div class="w-100 d-flex justify-content-end">
-        <button class="btn border-1 px-2 py-1" type="button" id="companyProfileFormNavigation"
-            style="background-color: rgb(131, 160, 255); color: white">Add Company</button>
+        <a asp-action="CompanyProfile" asp-controller="Company" class="btn border-1 px-2 py-1" type="" id=""
+            style="background-color: rgb(131, 160, 255); color: white">Add Company</a>
     </div>
 }
+@if (UserRole == RoleEnum.Student.ToString())
+{
+    <div class="w-100 d-flex justify-content-end">
+        <button id="viewEligibleCompanies" class="btn border-1 px-2 py-1" type="button"
+            style="background-color: rgb(131, 160, 255); color: white">View Eligible Companies</button>
+    </div>
+}
+
 
 <div class="w-100 d-flex justify-content-center">
     <div class="container pb-5" id="companyListsContainer">
@@ -52,10 +60,10 @@
                             </a>
                             @if (UserRole == RoleEnum.TPO.ToString())
                             {
-                                <button id="updateCompanyProfile" data-companyid="@company.CompanyId" class="jobs-button"
-                                    type="button" title="Edit @company.Name Profile">
+                                <a id="" asp-action="CompanyProfile" asp-controller="Company" asp-route-id="@company.CompanyId"
+                                    data-companyid="@company.CompanyId" class="jobs-button" title="Edit @company.Name Profile">
                                     <i class="far fa-edit"></i>
-                                </button>
+                                </a>
 
                                 <button id="updateCompanyJobListings" data-companyid="@company.CompanyId" class="jobs-button"
                                     type="button" title="Edit @company.Name Profile">

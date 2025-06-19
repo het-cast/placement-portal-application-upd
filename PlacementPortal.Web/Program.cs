@@ -14,6 +14,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
 
+builder.Services.AddDataProtection();
+
+
 
 
 builder.Services.AddDbContext<PlacementPortalDbContext>(options =>

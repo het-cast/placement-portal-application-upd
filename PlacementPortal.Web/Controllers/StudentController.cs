@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Binders;
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Services;
@@ -29,57 +31,100 @@ public class StudentController : Controller
   }
 
   [HttpGet]
-  public IActionResult CheckStudentProgress()
+  public async Task<IActionResult> CheckStudentProgress()
   {
-    string authToken = Request.Cookies["AuthToken"];
-    bool result = _studentService.CheckIfUserPerformInititalLogin(authToken);
+    try
+    {
+      string authToken = Request.Cookies["AuthToken"];
+      bool result = await _studentService.CheckIfUserPerformInititalLogin(authToken);
 
-    return Json(new { initialLogin = result });
+      return Json(new { initialLogin = result });
+    }
+    catch (Exception)
+    {
+      return Json(new ApiResponseDTO<string>(false, "Error occurred in fetching data"));
+    }
   }
 
   [HttpGet]
-  public IActionResult GetPersonalDetails(bool initialLogin)
+  public async Task<IActionResult> GetPersonalDetails(bool initialLogin)
   {
     string email = Request.Cookies["Email"];
-    var userDetails = _studentService.GetUserDetails(email, initialLogin);
+    UserDetailsDTO? userDetails = await _studentService.GetUserDetails(email, initialLogin);
     return PartialView("_PersonalDetailsStudent", userDetails);
   }
 
   [HttpGet]
-  public IActionResult GetAcademicDetails()
+  public async Task<IActionResult> GetAcademicDetails()
   {
     string email = Request.Cookies["Email"];
-    var studentDetails = _studentService.GetStudentDetails(email);
+    StudentAcademicDetailsDTO? studentDetails = await _studentService.GetStudentDetails(email);
     return PartialView("_AcademicDetailsStudent", studentDetails);
   }
 
   [HttpGet]
-  public IActionResult ResumeUploadView()
+  public async Task<IActionResult> ResumeUploadView()
   {
     return PartialView("_ResumeUpload");
   }
 
   [HttpGet]
-  public IActionResult GetResumeInfo()
+  public async Task<IActionResult> GetResumeInfo()
   {
-    var resumeInfo = _resumeService.GetResumeForStudent();
-    return Json(new { data = resumeInfo });
+    try
+    {
+      ResumeUploadDTO resumeInfo = await _resumeService.GetResumeForStudent();
+      return Json(new { data = resumeInfo });
+    }
+    catch (Exception)
+    {
+      return Json(new ApiResponseDTO<string>(false, "Error occurred in fetching details"));
+    }
   }
 
   [HttpGet]
-  public IActionResult GetDepartmentForStudent()
+  public async Task<IActionResult> GetDepartmentForStudent()
   {
-    string email = Request.Cookies["Email"];
-    var studentDetails = _studentService.GetStudentDetails(email);
-    return Json(new { departmentId = studentDetails.DepartmentId });
+    try
+    {
+      string email = Request.Cookies["Email"];
+      StudentAcademicDetailsDTO studentDetails = await _studentService.GetStudentDetails(email);
+      return Json(new { departmentId = studentDetails.DepartmentId });
+    }
+    catch (Exception)
+    {
+      return Json(new ApiResponseDTO<string>(false, "Error occurred in fetching details"));
+    }
   }
 
   [HttpGet]
-  public IActionResult GetStudentData()
+  public async Task<IActionResult> GetCompleteStudentDetailsJson()
   {
-    string email = Request.Cookies["Email"];
-    var studentDetails = _studentService.GetCompleteStudentDetails(email);
-    return PartialView("StudentDetails", studentDetails);
+    try
+    {
+      string email = Request.Cookies["Email"];
+      StudentViewModel studentDetails = await _studentService.GetCompleteStudentDetails(email);
+      return Json(new ApiResponseDTO<object>(true, "Details Successfully fetched", studentDetails));
+    }
+    catch (Exception)
+    {
+      return Json(new ApiResponseDTO<string>(false, "Error occurred in fetching details"));
+    }
+  }
+
+  [HttpGet]
+  public async Task<IActionResult> GetStudentData()
+  {
+    try
+    {
+      string email = Request.Cookies["Email"];
+      StudentViewModel studentDetails = await _studentService.GetCompleteStudentDetails(email);
+      return PartialView("StudentDetails", studentDetails);
+    }
+    catch (Exception)
+    {
+      return Json(new ApiResponseDTO<string>(false, "Error occurred in fetching details"));
+    }
   }
 
   [HttpGet]
@@ -101,29 +146,50 @@ public class StudentController : Controller
   }
 
   [HttpPost]
-  public IActionResult AddPersonalDetails(UserDetailsDTO userDetails)
+  public async Task<IActionResult> AddPersonalDetails(UserDetailsDTO userDetails)
   {
-    var result = _studentService.AddPersonalDetails(userDetails);
+    try
+    {
+      GenericReturnDTO result = await _studentService.AddPersonalDetails(userDetails);
 
-    return Json(new { success = result.Success, message = result.Message });
+      return Json(new ApiResponseDTO<bool>(result.Success, result.Message, result.Data != null));
+    }
+    catch (Exception)
+    {
+      return Json(new ApiResponseDTO<string>(false, "Error occurred in adding personal details"));
+    }
   }
 
   [HttpGet]
-  public IActionResult GetDepartments()
+  public async Task<IActionResult> GetDepartments()
   {
-    var departments = _studentService.GetDepartments();
+    try
+    {
+      List<DepartmentDTO> departments = await _studentService.GetDepartments();
 
-    return Json(new { departments = departments });
+      return Json(new { departments = departments });
+    }
+    catch (Exception)
+    {
+      return Json(new ApiResponseDTO<string>(false, "Error occurred in fetching data"));
+    }
   }
 
   [HttpPost]
-  public IActionResult UpdateAcademicDetails(StudentAcademicDetailsDTO studentDetails)
+  public async Task<IActionResult> UpdateAcademicDetails(StudentAcademicDetailsDTO studentDetails)
   {
-    string email = Request.Cookies["Email"];
+    try
+    {
+      string email = Request.Cookies["Email"];
 
-    var result = _studentService.UpdateAcademicDetails(studentDetails, email);
+      GenericReturnDTO result = await _studentService.UpdateAcademicDetails(studentDetails, email);
 
-    return Json(new { success = result.Success, message = result.Message });
+      return Json(new ApiResponseDTO<bool>(result.Success, result.Message, result.Data != null));
+    }
+    catch (Exception)
+    {
+      return Json(new ApiResponseDTO<string>(false, StudentConst.UpdationFailed));
+    }
   }
 
   [HttpPost]
@@ -131,15 +197,12 @@ public class StudentController : Controller
   {
     try
     {
-      var result = await _studentService.AddResume(resumeUpload);
-
-      return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+      GenericReturnDTO result = await _studentService.AddResume(resumeUpload);
+      return Json(new ApiResponseDTO<bool>(result.Success, result.Message, result.Data != null));
     }
-    catch (Exception Ex)
+    catch (Exception)
     {
-      return Json(new ApiResponseDTO<string>(false, "Error In Updating Resume"));
+      return Json(new ApiResponseDTO<string>(false, ResumeConst.UpdationFailed));
     }
   }
-
-
 }

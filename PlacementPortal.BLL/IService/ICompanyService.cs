@@ -5,21 +5,21 @@ namespace PlacementPortal.BLL.IService;
 public interface ICompanyService
 {
 
-  PaginationDTO<CompanyProfileDTO> GetCompanyProfilesPaginated(int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder, JobFiltersDTO jobFilters);
+  Task<PaginationDTO<CompanyProfileDTO>> GetCompanyProfilesPaginated(PaginationRequestDTO paginationRequest, JobFiltersDTO jobFilters);
 
-  GenericReturnDTO AddCompanyProfile(CompanyProfileDTO companyProfile);
+  Task<GenericReturnDTO> AddCompanyProfile(CompanyProfileDTO companyProfile);
 
-  OperationStatusViewModel UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId);
+  Task<OperationStatusViewModel> UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId);
 
-  OperationStatusViewModel AddJobListings(List<CompanyJobListingDTO> jobListings);
+  Task<OperationStatusViewModel> AddJobListings(List<CompanyJobListingDTO> jobListings);
 
-  OperationStatusViewModel UpdateJobListings(List<CompanyJobListingDTO> jobListings);
+  Task<OperationStatusViewModel> UpdateJobListings(JobListingOperationDTO jobListingData);
 
-  CompanyProfileDTO GetCompanyDetailById(int companyId);
+  Task<CompanyProfileDTO> GetCompanyDetailById(int companyId);
 
-  PaginationDTO<CompanyJobListingDTO> GetCompanyJobListingsPaginated(int companyId, int currentPage, int pageSize, string searchFilter, string sortColumn, string sortOrder, JobFiltersDTO jobFilters);
+  Task<PaginationDTO<CompanyJobListingDTO>> GetCompanyJobListingsPaginated(int companyId, PaginationRequestDTO paginationRequest, JobFiltersDTO jobFilters);
 
-  List<CompanyJobListingDTO> GetCompanyJobListings(int companyId);
+  Task<List<CompanyJobListingDTO>> GetCompanyJobListings(int companyId);
 
   
 }

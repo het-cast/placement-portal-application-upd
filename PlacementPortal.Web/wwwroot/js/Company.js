@@ -8,15 +8,37 @@ let jobFiltersObj = {
     MaxPackage: -1,
     MinPackage: -1,
     MaxBacklogsAllowed: -1,
-    MinCgpaRequired: -1
+    MinCgpaRequired: -1,
+    StudentCGPA : -1,
+    StudentBacklog : -1
 };
+
+function GetStudentDetails() {
+    return new Promise((resolve, reject) => {
+        $.ajax({
+            url: "/Student/GetCompleteStudentDetailsJson",
+            type: "Get",
+            success: function (data) {
+                resolve(data);
+            },
+            error: function (xhr, status, error) {
+                reject(0);
+            },
+        });
+    });
+}
+
+async function RetrieveStudentDetails() {
+    const jsonData = await GetStudentDetails();
+    return jsonData.data;
+}
 
 function GetCompaniesListMain() {
     $.ajax({
         url: "/Company/RenderCompanyListMainPage",
         type: "GET",
         success: function (response) {
-            if(response.success == false){
+            if (response.success == false) {
                 toastr.error(response.message);
             }
             $("#TPOMainContainer").html(response);
@@ -30,6 +52,25 @@ function GetCompaniesListMain() {
         },
     });
 }
+
+$(document).on("click", "#viewEligibleCompanies", async function (e) {
+    e.preventDefault();
+    clearJobFilters();
+    ResetJobListingVariables();
+    searchFilter = "";
+    $("#searchFilterProfile").val("");
+    const studentData = await RetrieveStudentDetails();
+    console.log(studentData)
+    console.log(studentData.studentAcademicDetails.cgpa);
+    console.log(studentData.studentAcademicDetails.pendingBacklog);
+    jobFiltersObj = {
+        StudentBacklog: studentData.studentAcademicDetails.pendingBacklog,
+        StudentCGPA: studentData.studentAcademicDetails.cgpa,
+    };
+    GetCompaniesList();
+})
+
+
 
 $(document).on("keyup", "#searchFilterProfile", function (e) {
     e.preventDefault();
@@ -59,10 +100,10 @@ let searchFilterJobListing = $("#searchFunctionalityJobListing").val();
 let pageSizeJobListing = 5;
 let pageNumberJobListing = 1;
 
-function ResetJobListingVariables(){
+function ResetJobListingVariables() {
     pageNumberJobListing = 1;
     pageSizeJobListing = 5;
-    searchFilterJobListing ="";
+    searchFilterJobListing = "";
     searchFilter = "";
 }
 
@@ -88,18 +129,18 @@ $(document).on("click", "#previousJobListing", function () {
     RenderJobsByCompany();
 });
 
-$(document).on('click', '.job-listing-apply-btn', function(){
+$(document).on('click', '.job-listing-apply-btn', function () {
     const companyId = $(this).attr("data-companyid");
     const companyJobId = $(this).attr("data-joblistingid")
     ApplyForJob(companyJobId)
 })
 
-function ApplyForJob(jobListingId){
+function ApplyForJob(jobListingId) {
     $.ajax({
         url: "/JobApplication/ApplyForJob",
         type: "POST",
         data: {
-            jobListingId : jobListingId,
+            jobListingId: jobListingId,
         },
         success: function (response) {
             response.success ? toastr.success(response.message) : toastr.error(response.message);
@@ -122,7 +163,7 @@ function GetCompaniesList() {
             jobSearchFilters: jobFiltersObj
         },
         success: function (response) {
-            if(response.success == false){
+            if (response.success == false) {
                 toastr.error(response.message);
             }
             $("#companiesFilteredListContainer").html(response);
@@ -148,7 +189,7 @@ $(document).on('click', "#companyListingsNavigation", function () {
 })
 
 $(document).on('click', '#companyJobsListing', function () {
-    const companyId = $(this).attr("data-companyid"); 
+    const companyId = $(this).attr("data-companyid");
     companyIdForJobsFetching = companyId;
     console.log(`Company Id is ${companyId}`)
     ResetJobListingVariables();
@@ -161,7 +202,9 @@ $(document).on('click', '#clearJobFilters', function () {
         MaxPackage: -1,
         MinPackage: -1,
         MaxBacklogsAllowed: -1,
-        MinCgpaRequired: -1
+        MinCgpaRequired: -1,
+        StudentCGPA : -1,
+        StudentBacklog : -1
     };
     searchFilter = "";
     $("#searchFilterProfile").val("")
@@ -171,6 +214,7 @@ $(document).on('click', '#clearJobFilters', function () {
 
 $(document).on('click', '#submitJobFilters', function (e) {
     e.preventDefault();
+    
     const minPackageFilter = parseFloat($('input[name="MinPackage"]').val());
     const maxPackageFilter = parseFloat($('input[name="MaxPackage"]').val());
     const searchFilter = ($('input[name="SearchTermJob"]')).val();
@@ -183,7 +227,9 @@ $(document).on('click', '#submitJobFilters', function (e) {
         MaxBacklogsAllowed: maxBacklogsFilter,
         MaxPackage: maxPackageFilter,
         MinCgpaRequired: minCGPAFilter,
-        MinPackage: minPackageFilter
+        MinPackage: minPackageFilter,
+        StudentBacklog : -1,
+        StudentCGPA : -1
     };
 
     if (minPackageFilter && maxPackageFilter && minPackageFilter > maxPackageFilter) {
@@ -208,10 +254,10 @@ function RenderJobsByCompany() {
             pageSize: pageSizeJobListing,
             currentPage: pageNumberJobListing,
             searchKeyword: searchFilterJobListing,
-            jobSearchFilters : jobFiltersObj
+            jobSearchFilters: jobFiltersObj
         },
         success: function (response) {
-            if(response.success == false){
+            if (response.success == false) {
                 toastr.error(response.message);
             }
             $("#jobModalBody").html(response);

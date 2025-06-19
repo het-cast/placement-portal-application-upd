@@ -17,7 +17,7 @@ public class JobApplicationRepository : GenericRepository<JobApplication>, IJobA
         _context = context;
     }
 
-    public (int TotalCount, List<JobApplication> Items) GetStudentApplicationsPaginated(
+    public async Task<(int TotalCount, List<JobApplication> Items)> GetStudentApplicationsPaginated(
     int studentId,
     int currentPage,
     int pageSize,
@@ -64,17 +64,17 @@ public class JobApplicationRepository : GenericRepository<JobApplication>, IJobA
                 : query.OrderBy(x => x.Id)
         };
 
-        int totalCount = query.Count();
+        int totalCount = await query.CountAsync();
 
-        List<JobApplication> items = query
-                                        .Skip((currentPage - 1) * pageSize)
-                                        .Take(pageSize)
-                                        .ToList();
+        List<JobApplication> items = await query
+                                            .Skip((currentPage - 1) * pageSize)
+                                            .Take(pageSize)
+                                            .ToListAsync();
 
         return (totalCount, items);
     }
 
-    public (int TotalCount, List<JobApplication> Items) GetApplicationsForTpoPaginated(
+    public async Task<(int TotalCount, List<JobApplication> Items)> GetApplicationsForTpoPaginated(
     int currentPage,
     int pageSize,
     string searchFilter,
@@ -124,12 +124,12 @@ public class JobApplicationRepository : GenericRepository<JobApplication>, IJobA
                 : query.OrderBy(a => a.Id)
         };
 
-        int totalCount = query.Count();
+        int totalCount = await query.CountAsync();
 
-        List<JobApplication> result = query
-                                        .Skip((currentPage - 1) * pageSize)
-                                        .Take(pageSize)
-                                        .ToList();
+        List<JobApplication> result = await query
+                                            .Skip((currentPage - 1) * pageSize)
+                                            .Take(pageSize)
+                                            .ToListAsync();
 
         return (totalCount, result);
     }

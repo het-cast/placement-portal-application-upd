@@ -10,5 +10,5 @@ public class PaginationRequestDTO
 
     public string SortColumn { get ; set ; } = "Id";
 
-    public string SortOrder { get ; set ; } = "dsc";
+    public string SortOrder { get ; set ; } = "asc";
 }
