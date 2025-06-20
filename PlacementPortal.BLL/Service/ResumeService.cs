@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using Microsoft.EntityFrameworkCore.Query;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
@@ -109,5 +110,98 @@ public class ResumeService : IResumeService
         };
     }
 
+    public GenericReturnDTO GetPdfFileIfExists(string fileName)
+    {
+        GenericReturnDTO result = new();
 
+        if (string.IsNullOrWhiteSpace(fileName))
+        {
+            result.Message = Consts.ResumeConst.InValidFileName;
+            result.Data = Consts.GeneralConst.BadRequest;
+            return result;
+        }
+
+        fileName = Uri.UnescapeDataString(fileName);
+
+        string justFileName = Path.GetFileName(fileName);
+
+        string resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "resumes");
+        string fullPath = Path.Combine(resumeFolder, justFileName);
+
+        if (!File.Exists(fullPath))
+        {
+            result.Message = Consts.ResumeConst.ResumeNotFound;
+            result.Data = Consts.GeneralConst.NotFound;
+            return result;
+        }
+        string ext = Path.GetExtension(justFileName).ToLowerInvariant();
+        if (ext != ".pdf")
+        {
+            result.Message = Consts.ResumeConst.ExtPreviewNotSupported;
+            result.Data = Consts.GeneralConst.Content;
+            return result;
+        }
+
+        result.Message = Consts.ResumeConst.ResumePreviewed;
+        result.Data = fullPath;
+        return result;
+    }
+
+    public GenericReturnDTO DownloadResume(string fileName)
+    {
+        GenericReturnDTO result = new();
+        if (string.IsNullOrWhiteSpace(fileName))
+        {
+            result.Message = Consts.ResumeConst.InValidFileName;
+            result.Data = Consts.GeneralConst.BadRequest;
+            return result;
+        }
+
+        string sanitizedPath = fileName.Replace("/", Path.DirectorySeparatorChar.ToString());
+        string resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+        string fullPath = Path.Combine(resumeFolder, sanitizedPath);
+
+        if (!File.Exists(fullPath))
+        {
+            result.Message = Consts.ResumeConst.ResumeNotFound;
+            result.Data = Consts.GeneralConst.NotFound;
+            return result;
+        }
+
+        byte[] fileBytes = File.ReadAllBytes(fullPath);
+        string contentType = "application/octet-stream";
+        string downloadFileName = Path.GetFileName(fullPath);
+
+
+        result.Success = true;
+        result.Message = Consts.ResumeConst.ResumeDownloaded;
+        result.Data = new ResumeFileData{
+            FileBytes = fileBytes,
+            ContentType = contentType,
+            DownloadFileName = downloadFileName
+        };
+        return result;
+
+    }
+
+    // public (bool Success, string Message, byte[] FileBytes, string ContentType, string DownloadFileName) DownloadResume(string fileName)
+    // {
+    //     if (string.IsNullOrWhiteSpace(fileName))
+    //         return (false, "Invalid file name.", null!, null!, null!);
+
+    //     string sanitizedPath = fileName.Replace("/", Path.DirectorySeparatorChar.ToString());
+    //     string resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+    //     string fullPath = Path.Combine(resumeFolder, sanitizedPath);
+
+    //     if (!File.Exists(fullPath))
+    //         return (false, "Resume not found.", null!, null!, null!);
+
+    //     byte[] fileBytes = File.ReadAllBytes(fullPath);
+    //     string contentType = "application/octet-stream";
+    //     string downloadFileName = Path.GetFileName(fullPath);
+
+    //     return (true, "Success", fileBytes, contentType, downloadFileName);
+    // }
 }
+
+

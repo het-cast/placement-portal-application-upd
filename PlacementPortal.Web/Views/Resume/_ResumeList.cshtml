@@ -66,9 +66,9 @@
             <td>@resume.UploadDate?.ToString("dd/MM/yyyy")</td>
             <td class="text-center">
               <a target="_blank"
-                href="@Url.Action("PreviewResume", "JobApplication", new { fileName = Uri.EscapeDataString(resume.ResumePath) })"
+                href="@Url.Action("PreviewResume", "Resume", new { fileName = Uri.EscapeDataString(resume.ResumePath) })"
                 class="btn btn-outline-primary btn-sm">View</a>
-              <a href="@Url.Action("DownloadResume", "JobApplication", new { fileName = resume.ResumePath })"
+              <a href="@Url.Action("DownloadResume", "Resume", new { fileName = resume.ResumePath })"
                 class="btn btn-success btn-sm">Download</a>
             </td>
           </tr>

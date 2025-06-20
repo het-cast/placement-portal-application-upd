@@ -4,7 +4,7 @@ namespace PlacementPortal.BLL.IService;
 
 public interface ICompanyService
 {
-
+ 
   Task<PaginationDTO<CompanyProfileDTO>> GetCompanyProfilesPaginated(PaginationRequestDTO paginationRequest, JobFiltersDTO jobFilters);
 
   Task<GenericReturnDTO> AddCompanyProfile(CompanyProfileDTO companyProfile);
@@ -19,7 +19,11 @@ public interface ICompanyService
 
   Task<PaginationDTO<CompanyJobListingDTO>> GetCompanyJobListingsPaginated(int companyId, PaginationRequestDTO paginationRequest, JobFiltersDTO jobFilters);
 
-  Task<List<CompanyJobListingDTO>> GetCompanyJobListings(int companyId);
+  Task<List<CompanyJobListingDTO>> GetCompanyJobListings(string companyId);
+
+  string ProtectId(int id);
+
+  int UnProtectId(string id);
 
   
 }

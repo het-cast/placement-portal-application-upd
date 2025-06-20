@@ -13,3 +13,13 @@ public class ApiResponseDTO<T>
         Data = data;
     }
 }
+
+public static class ApiResponse
+{
+    public static ApiResponseDTO<T> Success<T>(string message, T? data = default) =>
+        new(true, message, data);
+
+    public static ApiResponseDTO<T> Fail<T>(string message, T? data = default) =>
+        new(false, message, data);
+}
+

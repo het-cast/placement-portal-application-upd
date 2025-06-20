@@ -248,20 +248,9 @@ $(document).on("click", "#updateCompanyJobListings", async function (e) {
       alert("An error occurred: " + error);
     },
   });
-  // RenderJobListingFormWithData(companyIdToBeUpdated);
 });
 
-// $(document).on("click", "#updateCompanyJobListings", async function () {
-//   const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
-//   window.location.hash = `edit-jobs-${companyIdToBeUpdated}`;
-//   // history.pushState({ view: 'updateCompanyJobListings', companyId: companyIdToBeUpdated },
-//   //   '', `/company/${companyIdToBeUpdated}/edit-job-listings`);
-//   CompanyProfileAddedId = companyIdToBeUpdated;
-//   RenderJobListingFormWithData(companyIdToBeUpdated);
-// });
-
 async function RenderJobListingFormWithData(companyIdToBeUpdated) {
-  // RenderCompanyJobListingsForm();
   const data = await GetJobListingByCompanyData(companyIdToBeUpdated);
   await UpdateListingsFormWithData(data);
 }

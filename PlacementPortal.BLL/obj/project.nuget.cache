@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Xm6b/N78n7klWocKCcVzjY9yNWB+S1BQsSAkMjlJweW8rYI/eB7ZLTXq9H1U3DKiF3Z2V8HlxFrHAIiojEvSLQ==",
+  "dgSpecHash": "TAlYTtIBrOC58NzsZo2HqeY1bszYO/fZM1BkO0gIg3DYu3y1nYAOOSrJZFCdxQX2NcAsYF9gnfkoq9yTzcuDjA==",
   "success": true,
-  "projectFilePath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 19.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
+  "projectFilePath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 20.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\pcq16\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\pcq16\\.nuget\\packages\\bouncycastle.cryptography\\2.5.0\\bouncycastle.cryptography.2.5.0.nupkg.sha512",

@@ -11,4 +11,6 @@ public interface IAuthenticateService
     Task<bool> CheckUserExistsByEmail(string email);
 
     Task<OperationStatusViewModel> AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent);
+
+    Task<OperationStatusViewModel> ForgotPasswordPost(string email, string resetUrl);
 }

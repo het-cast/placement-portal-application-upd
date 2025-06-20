@@ -1,0 +1,192 @@
+using System.Data.Entity.Validation;
+
+namespace PlacementPortal.BLL.Constants;
+
+public class Consts
+{
+    public class GeneralConst
+    {
+        public const bool StatusSuccess = true;
+
+        public const bool StatusFailed = false;
+
+        public const string Null = "";
+
+        public const string UnexpectedError = "An unexpected error occurred! Please try again later";
+
+        public const string ErrorFetchingData = "Error Occurred in fetching Data! Please try again later";
+
+        public const string MailSuccess = "Mail sent successfully";
+
+        public const string MailFailed = "Some error occurred in sending mail";
+
+        public const string NotFound = "NotFound";
+
+        public const string BadRequest = "BadRequest";
+
+        public const string Content = "Content";
+
+        public const string AlreadyExists = "Company Already exists";
+    }
+
+    public class EntityConst
+    {
+        public const string CompanyProfile = "Company";
+
+        public const string JobListing = "Job Listing(s)";
+
+        public const string User = "User";
+
+        public const string Student = "Student";
+
+    }
+
+    public class StudentConst
+    {
+        public const string EligibilityCriteriaNotMet = "Student does not meet the eligibility criteria.";
+    }
+
+    public class DashboardConst
+    {
+        public const string FetchingFailed = "Failed to Fetch Dashboard Details";
+    }
+
+    public class AuthenticationConst
+    {
+        public const string AuthenticationFailed = "Authentication Failed ! Try again later.";
+
+        public const string AuthenticationSuccessfull = "Authentication Successfull";
+
+        public const string PasswordChangeSuccessfully = "Password changed successfully";
+
+        public const string PasswordChangeFailed = "Failed to change the password";
+
+        public const string UserCredentialsNotAdded = "User Credentials not added successfully";
+
+        public const string InvalidCredentials = "Invalid Credentials";
+
+        public const string jwtTokenGenerationError = "Error in generating JWT Token";
+
+        public const string PasswordsNotMatching = "Passwords are not matching";
+    }
+
+    public class UserConst
+    {
+        public const string UserNotFound = "User not found.";
+
+        public const string UserAlreadyExists = "User Already Exists";
+
+        public const string UserAddSuccess = "User added successfully";
+
+        public const string StudentAddEmailSubject = "You were added as a Student in System.";
+    }
+
+    public class HashForm
+    {
+        public const string Converted = "Successfully converted to hash form";
+
+        public const string NotConverted = "Not Successfully converted to hash form";
+    }
+
+    public class JobApplicationConst
+    {
+        public const string AlreadyApplied = "Already Applied";
+
+        public const string FailedToApply = "Failed to apply";
+
+        public const string FailedToLoadApplications = "Failed to Load Applications";
+
+        public const string FailedToLoadApplicationDetails = "Failed to load Application Details";
+
+        public const string SubmitSuccess = "Job application submitted successfully.";
+
+        public const string SubmitFailed = "Failed to apply to the application ! Try again Later";
+    }
+
+    public class ResumeConst
+    {
+        public const string ResumePreviewed = "Resume Previewed successfully";
+
+        public const string ResumeDownloaded = "Resume Downloaded successfully";
+
+        public const string InValidFileName = "Invalid file name";
+
+        public const string ResumeNotFound = "Resume Not Found";
+
+        public const string ExtPreviewNotSupported = "Preview not supported in this, Please download the file";
+
+        public const string ErrorFetchingList = "Error fetching in Resume list";
+    }
+
+    public class CompanyConst
+    {
+        public const string CompanyNotFound = "No Company Exists with the following data";
+
+        public const string CompanyFetchingFailed = "Company Profiles not fetched successfully";
+
+        public const string ListingsFetchingFailed = "Company Profiles not fetched successfully";
+
+        public const string NoListingsFoundToUpdate = "No Job Listings found to be updated";
+
+        public const string CompanyProfileAddedSuccessfully = "Company Profile Added Successfully";
+
+        public const string CompanyProfileDeletedSuccessfully = "Company Profile Deleted Successfully";
+
+        public const string CompanyProfileFailedToDelete = "Failed to delete Company Profile";
+
+        public const string CompanyProfileFailedToUpdate = "Failed to Update Company Profile";
+
+        public const string CompanyProfileFailedToAdd = "Failed to add Company Profile";
+
+        public const string JobListingSavedSuccessfully = "Job Listing Saved Successfully";
+
+        public const string JobListingDeletedSuccessfully = "Job Listing Deleted Successfully";
+
+        public const string JobListingFailedToDelete = "Failed to delete Job Listing";
+
+        public const string JobListingFailedToSave = "Failed to Save Job Listing/s";
+
+        public const string JobListingFailedToAdd = "Failed to add Job Listing";
+    }
+
+    public static string ExistsMessage(string entityName)
+    {
+        return $"{entityName} already exists";
+    }
+
+    public static string AddedMessage(string entityName)
+    {
+        return $"{entityName} Added Successfully";
+    }
+
+    public static string UpdatedMessage(string entityName)
+    {
+        return $"{entityName} Updated Successfully";
+    }
+
+    public static string AddedFailedMessage(string entityName)
+    {
+        return $"{entityName} not Added Successfully";
+    }
+
+    public static string UpdatedFailedMessage(string entityName)
+    {
+        return $"{entityName} not Updated Successfully.";
+    }
+
+    public static string SavedMessage(string entityName)
+    {
+        return $"{entityName} Saved Successfully.";
+    }
+
+    public static string FailToSaveMessage(string entityName)
+    {
+        return $"{entityName} not Saved Successfully.";
+    }
+
+    public static string NotFound(string entityName)
+    {
+        return $"{entityName} not found.";
+    }
+
+}

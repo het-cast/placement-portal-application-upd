@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Service;
@@ -13,14 +14,11 @@ public class DashboardController : Controller
 {
     private readonly IDashboardService _dashboardService;
 
-    private readonly IResumeService _resumeService;
-
     private readonly IGlobalService _globalService;
 
-    public DashboardController(IDashboardService dashboardService, IResumeService resumeService, IGlobalService globalService)
+    public DashboardController(IDashboardService dashboardService, IGlobalService globalService)
     {
         _dashboardService = dashboardService;
-        _resumeService = resumeService;
         _globalService = globalService;
     }
 
@@ -63,7 +61,7 @@ public class DashboardController : Controller
         }
         catch (Exception)
         {
-            return Json(new { success = false, message = "Failed to Load Dashboard Details" });
+            return Json(ApiResponse.Fail<string>(Consts.DashboardConst.FetchingFailed));
         }
     }
 
@@ -77,8 +75,7 @@ public class DashboardController : Controller
         }
         catch (Exception)
         {
-            return Json(new { success = false, message = "Failed to Load Dashboard Details" });
+            return Json(ApiResponse.Fail<string>(Consts.DashboardConst.FetchingFailed));
         }
     }
-
 }

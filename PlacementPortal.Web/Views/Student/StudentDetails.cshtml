@@ -8,12 +8,6 @@
 <div class="row justify-content-center">
     <div class="col-lg-8 col-md-10">
         <div class="card shadow-sm border-0 rounded mt-4">
-            @* <div class="card-body">
-                <div class="tab-content" id="tabContent">
-
-                </div>
-            </div> *@
-
             <div class="card-body">
                 <div class="d-flex justify-content-between">
                     <!-- Tab Navigation -->
@@ -30,7 +24,7 @@
                     <div class="d-flex gap-3">
                         <div>
                             <a target="_blank"
-                                href="@Url.Action("PreviewResume", "JobApplication", new { fileName = Uri.EscapeDataString(Model.ResumeData.ResumePath) })"
+                                href="@Url.Action("PreviewResume", "Resume", new { fileName = Uri.EscapeDataString(Model.ResumeData.ResumePath) })"
                                 class="btn border-1 px-3 py-2" type="button" id=""
                                 style="background-color: rgb(131, 160, 255); color: white">
                                 View Resume

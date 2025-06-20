@@ -60,10 +60,9 @@ public class DashboardService : IDashboardService
                                            jl.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
             FilterConst.CurrentYear => jl => jl.IsDeleted == false && jl.CreatedAt.Year == today.Year,
             FilterConst.All or null or "" => jl => jl.IsDeleted == false,
-            _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
+            _ => throw new Exception(CustomExceptionConst.InvalidFilter)
         };
 
-        // Execute the query using the dynamically built expression
         return await _unitOfWork.CompanyJobListingRepository.Count(countQuery);
     }
 
@@ -80,7 +79,7 @@ public class DashboardService : IDashboardService
                                            sd.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
             FilterConst.CurrentYear => sd => sd.CreatedAt.Year >= today.Year,
             FilterConst.All or null or "" => sd => true,
-            _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
+            _ => throw new Exception(CustomExceptionConst.InvalidFilter)
         };
 
         return await _unitOfWork.StudentDetailRepository.Count(countQuery);
@@ -99,7 +98,7 @@ public class DashboardService : IDashboardService
                                            ja.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
             FilterConst.CurrentYear => ja => ja.CreatedAt.Year >= today.Year,
             FilterConst.All or null or "" => ja => true,
-            _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
+            _ => throw new Exception(CustomExceptionConst.InvalidFilter)
         };
 
         return await _unitOfWork.JobApplicationRepository.Count(countQuery);
@@ -118,7 +117,7 @@ public class DashboardService : IDashboardService
                                            cp.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
             FilterConst.CurrentYear => cp => cp.IsDeleted == false && cp.CreatedAt.Year >= today.Year,
             FilterConst.All or null or "" => cp => cp.IsDeleted == false && true,
-            _ => throw new ArgumentException($"Invalid date filter: {dateSelect}")
+            _ => throw new Exception(CustomExceptionConst.InvalidFilter)
         };
 
         return await _unitOfWork.CompanyProfileRepository.Count(countQuery);
@@ -132,5 +131,4 @@ public class DashboardService : IDashboardService
 
         return await _unitOfWork.CompanyJobListingRepository.Count(countQuery);
     }
-
 }

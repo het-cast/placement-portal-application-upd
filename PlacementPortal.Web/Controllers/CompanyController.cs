@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc;
 using PlacementPortal.BLL.Constants;
+using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Services;
 using PlacementPortal.DAL.ViewModels;
@@ -13,12 +14,9 @@ public class CompanyController : Controller
 {
   private readonly ICompanyService _companyService;
 
-  private readonly IDataProtector _protector;
-
-  public CompanyController(ICompanyService companyService, IDataProtectionProvider dataProtectionProvider)
+  public CompanyController(ICompanyService companyService)
   {
     _companyService = companyService;
-    _protector = dataProtectionProvider.CreateProtector("CompanyIdProtector");
   }
 
   [CustomAuthorize(new string[] { "Student", "TPO" }, "/Company/Company")]
@@ -49,9 +47,18 @@ public class CompanyController : Controller
   }
 
   [HttpGet]
-  public IActionResult GetCompanyId(int companyId){
-    string companyIdEncrypted = _protector.Protect(companyId.ToString());    
-    return Json(new ApiResponseDTO<string>(true, "Successfully converted to hash form", companyIdEncrypted));
+  public IActionResult GetCompanyId(int companyId)
+  {
+    try
+    {
+      string companyIdEncrypted = _companyService.ProtectId(companyId);
+      return Json(new ApiResponseDTO<string>(Consts.GeneralConst.StatusSuccess, Consts.HashForm.Converted, companyIdEncrypted));
+    }
+    catch (Exception)
+    {
+
+      return Json(new ApiResponseDTO<string>(Consts.GeneralConst.StatusFailed, Consts.HashForm.NotConverted));
+    }
   }
 
   [HttpGet]
@@ -85,13 +92,11 @@ public class CompanyController : Controller
     {
       GenericReturnDTO result = await _companyService.AddCompanyProfile(companyProfile);
 
-      var protectedId = _protector.Protect(result.Id.ToString());
-
-      return Json(new { success = result.Success, message = result.Message, companyId = protectedId });
+      return Json(new ApiResponseDTO<string>(result.Success, result.Message, data: result.Data! as string));
     }
     catch (Exception)
     {
-      return Json(new ApiResponseDTO<string>(false, CompanyProfileConst.FailedToAdd));
+      return Json(ApiResponse.Fail<string>(Consts.CompanyConst.CompanyProfileFailedToAdd));
     }
   }
 
@@ -102,11 +107,11 @@ public class CompanyController : Controller
     {
       OperationStatusViewModel result = await _companyService.UpdateCompanyProfile(companyProfile, companyId);
 
-      return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
+      return Json(new ApiResponseDTO<string>(result.Success, result.Message));
     }
-    catch (Exception Ex)
+    catch (Exception)
     {
-      return Json(new ApiResponseDTO<string>(false, CompanyProfileConst.FailedToUpdate));
+      return Json(ApiResponse.Fail<string>(Consts.CompanyConst.CompanyProfileFailedToUpdate));
     }
   }
 
@@ -116,11 +121,11 @@ public class CompanyController : Controller
     try
     {
       OperationStatusViewModel result = await _companyService.AddJobListings(jobListings);
-      return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
+      return Json(new ApiResponseDTO<string>(result.Success, result.Message));
     }
     catch (Exception)
     {
-      return Json(new ApiResponseDTO<string>(false, JobListingConst.FailedToAdd));
+      return Json(ApiResponse.Fail<string>(JobListingConst.FailedToAdd));
     }
   }
 
@@ -134,7 +139,7 @@ public class CompanyController : Controller
     }
     catch (Exception)
     {
-      return Json(new ApiResponseDTO<string>(false, JobListingConst.FailedToAdd));
+      return Json(ApiResponse.Fail<string>(Consts.CompanyConst.JobListingFailedToSave));
     }
   }
 
@@ -145,19 +150,10 @@ public class CompanyController : Controller
     return PartialView("_AddCompanyProfile", companyData);
   }
 
-  // [HttpPost]
-  // public async Task<IActionResult> GetJobListings(int companyId)
-  // {
-  //   List<CompanyJobListingDTO> data = await _companyService.GetCompanyJobListings(companyId);
-  //   return Json(new { data = data });
-  // }
-
   [HttpPost]
   public async Task<IActionResult> GetJobListings(string companyId)
   {
-    string decodedId = _protector.Unprotect(companyId);
-    int finalId = int.Parse(decodedId);
-    List<CompanyJobListingDTO> data = await _companyService.GetCompanyJobListings(finalId);
+    List<CompanyJobListingDTO> data = await _companyService.GetCompanyJobListings(companyId);
     return Json(new { data });
   }
 
@@ -172,7 +168,7 @@ public class CompanyController : Controller
     catch (Exception)
     {
       return Json(new ApiResponseDTO<string>(false, GeneralConst.ErrorFetchingDetails));
-      throw new Exception("Companies List not fetched successfully");
+      throw new Exception(Consts.CompanyConst.CompanyFetchingFailed);
     }
   }
 
@@ -186,7 +182,7 @@ public class CompanyController : Controller
     }
     catch (Exception)
     {
-      throw new Exception();
+      throw new Exception(Consts.CompanyConst.ListingsFetchingFailed);
     }
   }
 }

@@ -36,6 +36,7 @@ builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IResumeService, ResumeService>();
 builder.Services.AddScoped<IGlobalService, GlobalService>();
 builder.Services.AddScoped<EmailHelper>();
+builder.Services.AddScoped<ProtectorHelper>();
 
 
 var app = builder.Build();

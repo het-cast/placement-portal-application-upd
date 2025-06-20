@@ -1,3 +1,6 @@
+using System.Security.Policy;
+using System.Web;
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IRepository;
@@ -30,22 +33,14 @@ public class AuthenticateService : IAuthenticateService
         {
 
             UserAccount? user = await _unitOfWork.AuthenticationRepository
-                                                 .GetFirstOrDefault(u => u.Email.Equals(userCredentials.Email.ToLower().Trim()));
+                                                 .GetFirstOrDefault(u => u.Email.Equals(userCredentials.Email.ToLower().Trim()))!;
 
-            if (user == null)
+            if (user == null || !BcryptHash.Verify(userCredentials.Password, user.Password))
             {
                 result.Success = false;
-                result.Message = "Invalid Credentials";
+                result.Message = Consts.AuthenticationConst.InvalidCredentials;
                 return result;
             }
-
-            if (!BcryptHash.Verify(userCredentials.Password, user.Password))
-            {
-                result.Success = false;
-                result.Message = "Invalid Credentials";
-                return result;
-            }
-
 
             string role = user.RoleId switch
             {
@@ -60,12 +55,12 @@ public class AuthenticateService : IAuthenticateService
             if (string.IsNullOrEmpty(token))
             {
                 result.Success = false;
-                result.Message = "Error in JWT Token generation";
+                result.Message = Consts.AuthenticationConst.jwtTokenGenerationError;
                 return result;
             }
 
             result.Success = true;
-            result.Message = "User Authenticated";
+            result.Message = Consts.AuthenticationConst.AuthenticationSuccessfull;
             result.Token = token;
             result.Role = role;
             result.Email = user.Email;
@@ -74,7 +69,7 @@ public class AuthenticateService : IAuthenticateService
         catch (Exception)
         {
             result.Success = false;
-            result.Message = "Some error occurred in log in";
+            result.Message = Consts.AuthenticationConst.AuthenticationFailed;
         }
         return result;
     }
@@ -85,17 +80,17 @@ public class AuthenticateService : IAuthenticateService
         OperationStatusViewModel result = new() { Success = false };
 
         UserAccount? userAccount = await _unitOfWork.AuthenticationRepository
-                                     .GetFirstOrDefault(ua => ua.Email.ToLower().Trim() == passwordReset.Email.ToLower().Trim())!;
+                                                    .GetFirstOrDefault(ua => ua.Email.ToLower().Trim() == passwordReset.Email.ToLower().Trim())!;
 
         if (userAccount == null)
         {
-            result.Message = "User does not exist with this email";
+            result.Message = Consts.UserConst.UserNotFound;
             return result;
         }
 
         if (!passwordReset.PasswordReset.Equals(passwordReset.PasswordResetConfirm))
         {
-            result.Message = "Passwords do not match";
+            result.Message = Consts.AuthenticationConst.PasswordsNotMatching;
             return result;
         }
 
@@ -106,12 +101,12 @@ public class AuthenticateService : IAuthenticateService
 
         if (!status.Success)
         {
-            result.Message = "Password not changed successfully";
+            result.Message = Consts.AuthenticationConst.PasswordChangeFailed;
             return result;
         }
 
         result.Success = true;
-        result.Message = "Password changed successfully";
+        result.Message = Consts.AuthenticationConst.PasswordChangeSuccessfully;
 
         return result;
     }
@@ -130,6 +125,39 @@ public class AuthenticateService : IAuthenticateService
 
     }
 
+    public async Task<OperationStatusViewModel> ForgotPasswordPost(string email, string resetUrl)
+    {
+        OperationStatusViewModel result = new();
+        bool userExists = await CheckUserExistsByEmail(email);
+
+        if (!userExists)
+        {
+            result.Message = GeneralConst.UserNotFound;
+            return result;
+        }
+
+        string htmlMessage = $@" 
+                                    <div style='background-color: #0066a7; height: 100px; display: flex;justify-content:center; gap-2;          align-items:center ' class=''> 
+                                    <h2 style='color:white;'>Placement Portal Application</h2> 
+                                    </div> 
+                                    <div class='m-3'> 
+                                    <p>Please click <a href='{HttpUtility.HtmlEncode(resetUrl)}'>here</a> to reset your account Password</p>
+                                    <p>If you encounter any issues or have any questions, please do not hesitate to contact our support team.</p>
+                                    <p><span style='color: orange;'>Important Note:</span> For security reasons, the link will expire in 24 hours. If you did not request a password reset, please ignore this email or contact our support team immediately</p>
+                                    </div>";
+
+        bool emailSent = await emailHelper.SendEmailAsync(email, "Password Reset Request", htmlMessage);
+
+        if (emailSent)
+        {
+            result.Message = Consts.GeneralConst.MailSuccess;
+            return result;
+        }
+
+        result.Message = Consts.GeneralConst.MailFailed;
+        return result;
+    }
+
     public async Task<OperationStatusViewModel> AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent)
     {
         OperationStatusViewModel result = new();
@@ -138,11 +166,11 @@ public class AuthenticateService : IAuthenticateService
 
         if (existingStudent != null)
         {
-            result.Message = "Student already exists";
+            result.Message = Consts.UserConst.UserAlreadyExists;
             return result;
         }
 
-        UserAccount newStudent = new UserAccount
+        UserAccount newStudent = new()
         {
             Email = formattedEmail,
             Password = BcryptHash.HashPassword(addRegisterStudent.Password),
@@ -153,7 +181,7 @@ public class AuthenticateService : IAuthenticateService
         await _unitOfWork.SaveChangesAsync();
 
         result.Success = true;
-        result.Message = "Student added successfully";
+        result.Message = Consts.UserConst.UserAddSuccess;
 
         string htmlMessage = @$"
                             <div style='background-color: #0066a7; height: 100px; display: flex;justify-content:center; gap-2; align-items:center ' class=''>
@@ -173,8 +201,8 @@ public class AuthenticateService : IAuthenticateService
                                 <span> Password : {addRegisterStudent.Password}</span>
                             </div
                             </div>";
-        await emailHelper.SendEmailAsync(formattedEmail, "Student Added to system", htmlMessage);
-        
+        await emailHelper.SendEmailAsync(formattedEmail, Consts.UserConst.StudentAddEmailSubject, htmlMessage);
+
         return result;
     }
 }

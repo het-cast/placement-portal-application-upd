@@ -1,18 +1,12 @@
-using System.Data.SqlTypes;
 using System.Linq.Expressions;
 using Microsoft.AspNetCore.Http;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.DAL.Models;
 using PlacementPortal.DAL.ViewModels;
-using Microsoft.Extensions.Logging;
-using System;
 using PlacementPortal.BLL.Constants;
 using LinqKit;
-using Microsoft.AspNetCore.Mvc.Filters;
-using System.Runtime.CompilerServices;
 
 namespace PlacementPortal.BLL.Service;
 
@@ -37,28 +31,25 @@ public class JobApplicationService : IJobApplicationService
 
     public async Task<OperationStatusViewModel> SubmitJobApplicationAsync(int jobListingId)
     {
+        OperationStatusViewModel result = new();
 
         try
         {
             if (jobListingId <= 0)
             {
-                return new OperationStatusViewModel
-                {
-                    Success = false,
-                    Message = "Invalid job listing ID."
-                };
-            }
+                result.Success = false;
+                result.Message = "Invalid job listing ID.";
+                return result;
 
+            }
 
             TokenDataDTO tokenData = _globalService.GetTokenData();
 
             if (!tokenData.IsTokenPresent)
             {
-                return new OperationStatusViewModel
-                {
-                    Success = false,
-                    Message = "Session Expired! Log In Again."
-                };
+                result.Success = false;
+                result.Message = "Session Expired! Log In Again.";
+                return result;
             }
 
             bool IsStudentRegistrationComplete = await _globalService.IsStudentRegistrationComplete();
@@ -73,41 +64,33 @@ public class JobApplicationService : IJobApplicationService
             CompanyJobListing? jobListing = await _unitOfWork.CompanyJobListingRepository.GetFirstOrDefault(jl => jl.Id == jobListingId)!;
             if (jobListing == null)
             {
-                return new OperationStatusViewModel
-                {
-                    Success = false,
-                    Message = "Job listing not found."
-                };
+                result.Success = false;
+                result.Message = Consts.NotFound(Consts.EntityConst.JobListing);
+                return result;
             }
 
             StudentDetail? student = await _unitOfWork.StudentDetailRepository.GetFirstOrDefault(s => s.Student.Email == tokenData.Email)!;
             if (student == null)
             {
-                return new OperationStatusViewModel
-                {
-                    Success = false,
-                    Message = "Student not found."
-                };
+                result.Success = false;
+                result.Message = Consts.NotFound(Consts.EntityConst.Student);
+                return result;
             }
 
             if (student.Cgpa < jobListing.MinCgpaRequired || student.PendingBacklog > jobListing.MaxBacklogsAllowed)
             {
-                return new OperationStatusViewModel
-                {
-                    Success = false,
-                    Message = "Student does not meet the eligibility criteria."
-                };
+                result.Success = false;
+                result.Message = Consts.StudentConst.EligibilityCriteriaNotMet;
+                return result;
             }
 
             JobApplication? existingApplication = await _unitOfWork.JobApplicationRepository
                                                    .GetFirstOrDefault(a => a.StudentId == student.StudentId && a.CompanyListingId == jobListingId)!;
             if (existingApplication != null)
             {
-                return new OperationStatusViewModel
-                {
-                    Success = false,
-                    Message = "Already applied!"
-                };
+                result.Success = false;
+                result.Message = Consts.JobApplicationConst.AlreadyApplied;
+                return result;
             }
 
             JobApplication jobApplication = new()
@@ -124,17 +107,13 @@ public class JobApplicationService : IJobApplicationService
 
             if (addResult.Success)
             {
-                return new OperationStatusViewModel
-                {
-                    Success = true,
-                    Message = "Job application submitted successfully."
-                };
+                result.Success = Consts.GeneralConst.StatusSuccess;
+                result.Message = Consts.JobApplicationConst.SubmitSuccess;
+                return result;
             }
-            return new OperationStatusViewModel
-            {
-                Success = false,
-                Message = "Failed to submit application. Please try again."
-            };
+            result.Success = Consts.GeneralConst.StatusFailed;
+            result.Message = Consts.JobApplicationConst.SubmitFailed;
+            return result;
         }
         catch (Exception ex)
         {
@@ -150,7 +129,7 @@ public class JobApplicationService : IJobApplicationService
             return new OperationStatusViewModel
             {
                 Success = false,
-                Message = "An unexpected error occurred. Please try again later."
+                Message = Consts.GeneralConst.UnexpectedError
             };
         }
     }
@@ -431,70 +410,6 @@ public class JobApplicationService : IJobApplicationService
         }
     }
 
-    // public async Task<PaginationDTO<StudentJobApplicationDTO>> GetApplicationsForTpoPaginated(PaginationRequestDTO paginationRequest)
-    // {
-    //     try
-    //     {
-    //         if (paginationRequest == null)
-    //         {
-    //             return new PaginationDTO<StudentJobApplicationDTO>
-    //             {
-    //                 Items = new List<StudentJobApplicationDTO>(),
-    //                 TotalPages = 0,
-    //                 TotalRecords = 0,
-    //                 PageSize = 0,
-    //                 CurrentPage = 0
-    //             };
-    //         }
-
-    //         (int totalCount, List<JobApplication> jobApplications) = await _unitOfWork.JobApplicationRepository
-    //                                                                                     .GetApplicationsForTpoPaginated(
-    //                                                                                         currentPage: paginationRequest.CurrentPage,
-    //                                                                                         pageSize: paginationRequest.PageSize,
-    //                                                                                         searchFilter: paginationRequest.SearchFilter,
-    //                                                                                         sortColumn: paginationRequest.SortColumn,
-    //                                                                                         sortOrder: paginationRequest.SortOrder
-    //                                                                                     );
-
-    //         List<StudentJobApplicationDTO> dtoList = jobApplications.Select(app => new StudentJobApplicationDTO
-    //         {
-    //             ApplicationId = app.Id,
-    //             JobProfile = app.CompanyListing.JobProfile!,
-    //             CompanyName = app.CompanyListing.Company.Name,
-    //             StudentId = app.StudentId,
-    //             AppliedDate = app.AppliedDate,
-    //             ModifiedDate = app.ModifiedDate,
-    //             JobListingId = app.CompanyListingId,
-    //             ApplyStatus = app.ApplyStatus,
-    //             MinPackageOffered = app.CompanyListing?.MinimumSalary ?? 0,
-    //             MaxPackageOffered = app.CompanyListing?.MaximumSalary ?? 0,
-    //             StudentName = app.Student.UserDetails
-    //                 .Select(sd => $"{sd.FirstName} {sd.MiddleName} {sd.LastName}".Trim())
-    //                 .FirstOrDefault() ?? "N/A"
-    //         }).ToList();
-
-    //         return new PaginationDTO<StudentJobApplicationDTO>
-    //         {
-    //             Items = dtoList,
-    //             TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
-    //             TotalRecords = totalCount,
-    //             PageSize = paginationRequest.PageSize,
-    //             CurrentPage = paginationRequest.CurrentPage
-    //         };
-    //     }
-    //     catch (Exception ex)
-    //     {
-    //         return new PaginationDTO<StudentJobApplicationDTO>
-    //         {
-    //             Items = new List<StudentJobApplicationDTO>(),
-    //             TotalPages = 0,
-    //             TotalRecords = 0,
-    //             PageSize = paginationRequest?.PageSize ?? 10,
-    //             CurrentPage = paginationRequest?.CurrentPage ?? 1
-    //         };
-    //     }
-    // }
-
     public async Task<JobApplicationDataDTO> GetApplicationDetails(int applicationId)
     {
         try
@@ -548,7 +463,7 @@ public class JobApplicationService : IJobApplicationService
 
             return applicationData;
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             return null;
         }

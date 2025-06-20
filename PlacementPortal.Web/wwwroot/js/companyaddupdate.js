@@ -388,7 +388,7 @@ function SaveCompanyProfileDetails(companyProfileFormData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
-        CompanyProfileAddedId = response.companyId;
+        CompanyProfileAddedId = response.data;
         // RenderPage(CompanyProfileAddedId);
         window.location.href = `/Company/JobListings?companyId=${CompanyProfileAddedId}`;
       } else {

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Services;
 using PlacementPortal.DAL.ViewModels;
@@ -31,8 +32,38 @@ public class ResumeController : Controller
     }
     catch (Exception)
     {
-      return Json(new ApiResponseDTO<string>(false, "Error in fetching resume list."));
+      return Json(ApiResponse.Fail<string>(Consts.ResumeConst.ErrorFetchingList));
     }
+  }
+
+  [HttpGet]
+  public IActionResult PreviewResume(string fileName)
+  {
+    GenericReturnDTO result = _resumeService.GetPdfFileIfExists(fileName);
+
+    return (result.Data as string) switch
+    {
+      Consts.GeneralConst.BadRequest => BadRequest(result.Message),
+      Consts.GeneralConst.NotFound => NotFound(result.Message),
+      Consts.GeneralConst.Content => Content(result.Message),
+      _ => PhysicalFile(result.Data!.ToString()!, "application/pdf"),
+    };
+  }
+
+  [HttpGet]
+  public IActionResult DownloadResume(string fileName)
+  {
+
+    GenericReturnDTO result = _resumeService.DownloadResume(fileName);
+    var fileData = result.Data as ResumeFileData;
+    return (result.Data as string) switch
+    {
+      Consts.GeneralConst.BadRequest => BadRequest(result.Message),
+      Consts.GeneralConst.NotFound => NotFound(result.Message),
+      Consts.GeneralConst.Content => Content(result.Message),
+      _ => File(fileData.FileBytes, fileData.ContentType, fileData.DownloadFileName)
+    };
+
   }
 
 }

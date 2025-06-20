@@ -4,21 +4,21 @@ namespace PlacementPortal.BLL.IService;
 
 public interface IStudentService
 {
-    Task<bool> CheckIfUserPerformInititalLogin(string token);
+    Task<bool> CheckIfUserPerformInititalLogin();
 
-    Task<UserDetailsDTO> GetUserDetails(string email, bool IsInitialLogin);
+    Task<UserDetailsDTO> GetUserDetails(bool IsInitialLogin);
 
     Task<GenericReturnDTO> AddPersonalDetails(UserDetailsDTO userDetailsDTO);
 
     Task<List<DepartmentDTO>> GetDepartments();
 
-    Task<GenericReturnDTO> UpdateAcademicDetails(StudentAcademicDetailsDTO dto, string email);
+    Task<GenericReturnDTO> UpdateAcademicDetails(StudentAcademicDetailsDTO dto);
 
-    Task<StudentAcademicDetailsDTO> GetStudentDetails(string email);
+    Task<StudentAcademicDetailsDTO> GetStudentDetails();
 
-    Task<ResumeDataDTO> GetResumeDetails(string email);
+    Task<ResumeDataDTO> GetResumeDetails();
 
-    Task<StudentViewModel> GetCompleteStudentDetails(string email);
+    Task<StudentViewModel> GetCompleteStudentDetails();
 
     Task<GenericReturnDTO> AddResume(ResumeUploadDTO resumeUpload);
 }

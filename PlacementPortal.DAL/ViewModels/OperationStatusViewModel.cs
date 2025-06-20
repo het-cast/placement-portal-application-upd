@@ -4,5 +4,5 @@ public class OperationStatusViewModel
 {
     public bool Success { get ; set ;} = false;
 
-    public string? Message { get ; set ; }
+    public string Message { get ; set ; } = "";
 }

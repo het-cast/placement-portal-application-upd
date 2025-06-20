@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
+using PlacementPortal.BLL.Services;
 using PlacementPortal.DAL.Models;
 using PlacementPortal.DAL.ViewModels;
 

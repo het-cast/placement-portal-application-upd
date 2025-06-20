@@ -14,7 +14,6 @@ public class JobApplicationController : Controller
     public JobApplicationController(IJobApplicationService jobApplicationService)
     {
         _jobApplicationService = jobApplicationService;
-
     }
 
     [CustomAuthorize(new string[] { "TPO" })]
@@ -24,7 +23,7 @@ public class JobApplicationController : Controller
         return View("JobApplications");
     }
 
-    [CustomAuthorize(new string[] { "Student"})]
+    [CustomAuthorize(new string[] { "Student" })]
     [HttpGet]
     public IActionResult ViewApplicationsByStudent()
     {
@@ -46,11 +45,11 @@ public class JobApplicationController : Controller
                 return RedirectToAction("Student", "Student");
             }
 
-            return Json(new ApiResponseDTO<string>(false, JobApplicationConst.FailedToApply));
+            return Json(ApiResponse.Fail<string>(Consts.JobApplicationConst.FailedToApply));
         }
     }
 
-    [HttpGet]    
+    [HttpGet]
     public async Task<IActionResult> ViewApplicationByStudentPaginated(PaginationRequestDTO paginationRequest)
     {
         try
@@ -60,7 +59,7 @@ public class JobApplicationController : Controller
         }
         catch (Exception)
         {
-            return Json(new { success = false, message = "Failed to load Applications" });
+            return Json(ApiResponse.Fail<string>(Consts.JobApplicationConst.FailedToLoadApplications));
         }
     }
 
@@ -74,7 +73,7 @@ public class JobApplicationController : Controller
         }
         catch (Exception)
         {
-            return Json(new { success = false, message = "Failed to load Student Applications" });
+            return Json(ApiResponse.Fail<string>(Consts.JobApplicationConst.FailedToLoadApplications));
         }
     }
 
@@ -86,52 +85,10 @@ public class JobApplicationController : Controller
             JobApplicationDataDTO applicationData = await _jobApplicationService.GetApplicationDetails(applicationId);
             return PartialView("_ApplicationDetails", applicationData);
         }
-        catch (Exception Ex)
+        catch (Exception)
         {
-            return Json(new { success = false, message = "Failed to load Application Details" });
+            return Json(ApiResponse.Fail<string>(Consts.JobApplicationConst.FailedToLoadApplicationDetails));
         }
     }
-
-    [HttpGet]
-    public IActionResult PreviewResume(string fileName)
-    {
-        if (string.IsNullOrWhiteSpace(fileName))
-            return BadRequest("Invalid file name.");
-
-        fileName = Uri.UnescapeDataString(fileName);
-
-        string justFileName = Path.GetFileName(fileName); // Only get file name, not folders
-
-        string resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "resumes");
-        string fullPath = Path.Combine(resumeFolder, justFileName);
-
-        if (!System.IO.File.Exists(fullPath))
-            return NotFound("Resume not found.");
-        string ext = Path.GetExtension(justFileName).ToLowerInvariant();
-        if (ext != ".pdf")
-            return Content("Preview not supported. Please download the file.");
-
-        return PhysicalFile(fullPath, "application/pdf");
-    }
-
-    [HttpGet]
-    public IActionResult DownloadResume(string fileName)
-    {
-        if (string.IsNullOrWhiteSpace(fileName))
-            return BadRequest("Invalid file name.");
-
-        string sanitizedPath = fileName.Replace("/", Path.DirectorySeparatorChar.ToString());
-
-        string resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-        string fullPath = Path.Combine(resumeFolder, sanitizedPath);
-
-        if (!System.IO.File.Exists(fullPath))
-            return NotFound("Resume not found.");
-
-        string contentType = "application/octet-stream"; 
-        string downloadFileName = Path.GetFileName(fullPath); 
-        byte[] fileBytes = System.IO.File.ReadAllBytes(fullPath);
-
-        return File(fileBytes, contentType, downloadFileName);
-    }
 }
+
