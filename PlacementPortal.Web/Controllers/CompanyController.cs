@@ -115,19 +115,19 @@ public class CompanyController : Controller
     }
   }
 
-  [HttpPost]
-  public async Task<IActionResult> AddJobListings(List<CompanyJobListingDTO> jobListings)
-  {
-    try
-    {
-      OperationStatusViewModel result = await _companyService.AddJobListings(jobListings);
-      return Json(new ApiResponseDTO<string>(result.Success, result.Message));
-    }
-    catch (Exception)
-    {
-      return Json(ApiResponse.Fail<string>(JobListingConst.FailedToAdd));
-    }
-  }
+  // [HttpPost]
+  // public async Task<IActionResult> AddJobListings(List<CompanyJobListingDTO> jobListings)
+  // {
+  //   try
+  //   {
+  //     OperationStatusViewModel result = await _companyService.AddJobListings(jobListings);
+  //     return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+  //   }
+  //   catch (Exception)
+  //   {
+  //     return Json(ApiResponse.Fail<string>(JobListingConst.FailedToAdd));
+  //   }
+  // }
 
   [HttpPost]
   public async Task<IActionResult> AddJobListingsEnhanced(JobListingOperationDTO jobListing)

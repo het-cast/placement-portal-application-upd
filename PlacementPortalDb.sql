@@ -196,3 +196,46 @@ ORDER BY id ASC
 
 -- Now add generated keys for the already existing ones
 -- The generated keys will be like lowercase letters of both job-profiles and domain
+
+-- I have made db more normalized and because of that changed this
+CREATE TABLE company_visits (
+    id SERIAL PRIMARY KEY,
+    company_id INT NOT NULL,
+    application_start_date DATE NOT NULL,
+    application_end_date DATE NOT NULL,
+    min_cgpa_required NUMERIC(4,2),
+    max_backlogs_allowed INT,
+    created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL DEFAULT NOW(),
+    modified_at TIMESTAMP WITHOUT TIME ZONE,
+    FOREIGN KEY (company_id) REFERENCES company_profiles(id)
+);
+
+CREATE TABLE company_job_listings (
+    id SERIAL PRIMARY KEY,
+    company_visit_id INT NOT NULL,
+    position_id INT NOT NULL,
+    minimum_salary NUMERIC(10,2),
+    maximum_salary NUMERIC(10,2),
+    salary_unit VARCHAR(50),
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    modified_at TIMESTAMP,
+    created_by INT NOT NULL,
+    modified_by INT,
+
+    FOREIGN KEY (company_visit_id) REFERENCES company_visits(id),
+    FOREIGN KEY (position_id) REFERENCES job_titles(id),
+    FOREIGN KEY (created_by) REFERENCES user_accounts(id),
+    FOREIGN KEY (modified_by) REFERENCES user_accounts(id)
+);
+
+UPDATE company_job_listings
+SET company_visit_id = 1
+WHERE company_id = 1
+
+UPDATE company_job_listings
+SET company_visit_id = 3
+WHERE company_id = 2
+
+UPDATE company_job_listings
+SET company_visit_id = 3
+WHERE company_id = 2

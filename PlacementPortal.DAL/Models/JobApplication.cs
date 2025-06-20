@@ -23,17 +23,11 @@ public partial class JobApplication
 
     public DateTime? ModifiedAt { get; set; }
 
-    public int CreatedBy { get; set; }
+    public int? CreatedBy { get; set; }
 
     public int? ModifiedBy { get; set; }
 
-    public virtual ApplicationStatus ApplyStatusNavigation { get; set; } = null!;
-
     public virtual CompanyJobListing CompanyListing { get; set; } = null!;
-
-    public virtual UserAccount CreatedByNavigation { get; set; } = null!;
-
-    public virtual UserAccount? ModifiedByNavigation { get; set; }
 
     public virtual UserAccount Student { get; set; } = null!;
 }

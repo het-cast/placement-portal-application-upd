@@ -193,9 +193,7 @@ public class StudentService : IStudentService
                     HscPassingYear = dto.HscPassingYear,
                     CpiDiploma = dto.CpiDiploma,
                     EnrollmentYear = dto.EnrollmentYear,
-                    Birthdate = dto.Birthdate,
                     PlacedAlready = dto.PlacedAlready,
-                    BacklogAtkt = dto.BacklogAtkt,
                     PendingBacklog = dto.PendingBacklog,
                     Cgpa = dto.Cgpa,
                     Cpi = dto.Cpi
@@ -227,10 +225,8 @@ public class StudentService : IStudentService
                 existingAcademicDetails.HscPassingYear = dto.HscPassingYear;
                 existingAcademicDetails.CpiDiploma = dto.CpiDiploma;
                 existingAcademicDetails.EnrollmentYear = dto.EnrollmentYear;
-                existingAcademicDetails.Birthdate = dto.Birthdate;
                 existingAcademicDetails.Branch = dto.DepartmentId;
                 existingAcademicDetails.PlacedAlready = dto.PlacedAlready;
-                existingAcademicDetails.BacklogAtkt = dto.BacklogAtkt;
                 existingAcademicDetails.PendingBacklog = dto.PendingBacklog;
                 existingAcademicDetails.Cgpa = dto.Cgpa;
                 existingAcademicDetails.Cpi = dto.Cpi;
@@ -312,8 +308,6 @@ public class StudentService : IStudentService
         }
         else
         {
-            existingUser!.CityId = 4;
-            existingUser.StateId = 1;
             existingUser.Address = userDetailsDTO.Address;
             existingUser.Phone = userDetailsDTO.Phone;
             existingUser.FirstName = userDetailsDTO.FirstName;

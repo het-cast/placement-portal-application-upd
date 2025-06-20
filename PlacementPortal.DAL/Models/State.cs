@@ -5,11 +5,19 @@ namespace PlacementPortal.DAL.Models;
 
 public partial class State
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
+
+    public long Jobid { get; set; }
 
     public string Name { get; set; } = null!;
 
-    public virtual ICollection<City> Cities { get; } = new List<City>();
+    public string? Reason { get; set; }
 
-    public virtual ICollection<UserDetail> UserDetails { get; } = new List<UserDetail>();
+    public DateTime Createdat { get; set; }
+
+    public string? Data { get; set; }
+
+    public int Updatecount { get; set; }
+
+    public virtual Job Job { get; set; } = null!;
 }

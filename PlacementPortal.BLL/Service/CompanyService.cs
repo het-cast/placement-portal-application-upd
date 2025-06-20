@@ -6,6 +6,7 @@ using PlacementPortal.DAL.ViewModels;
 using LinqKit;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Helper;
+using Hangfire;
 
 namespace PlacementPortal.BLL.Service;
 
@@ -15,10 +16,16 @@ public class CompanyService : ICompanyService
 
     private readonly ProtectorHelper _protector;
 
-    public CompanyService(IUnitOfWork unitOfWork, ProtectorHelper protector)
+    private readonly IGlobalService _globalService;
+    private readonly EmailHelper _emailHelper;
+
+
+    public CompanyService(IUnitOfWork unitOfWork, ProtectorHelper protector, IGlobalService globalService, EmailHelper emailHelper)
     {
         _unitOfWork = unitOfWork;
         _protector = protector;
+        _globalService = globalService;
+        _emailHelper = emailHelper;
     }
 
     public async Task<PaginationDTO<CompanyJobListingDTO>> GetCompanyJobListingsPaginated(int companyId, PaginationRequestDTO paginationRequest, JobFiltersDTO jobFilters)
@@ -33,23 +40,24 @@ public class CompanyService : ICompanyService
                 j.Company.Location!.ToLower().Contains(keyword));
         }
 
+
         if (!string.IsNullOrEmpty(jobFilters.JobDomain))
             expression = expression.And(j => j.JobDomain == jobFilters.JobDomain);
         if (jobFilters.MinCgpaRequired > 0)
-            expression = expression.And(j => j.MinCgpaRequired >= jobFilters.MinCgpaRequired);
+            expression = expression.And(j => j.CompanyVisit.MinCgpaRequired >= jobFilters.MinCgpaRequired);
         if (jobFilters.MaxBacklogsAllowed >= 0)
-            expression = expression.And(j => j.MaxBacklogsAllowed <= jobFilters.MaxBacklogsAllowed);
+            expression = expression.And(j => j.CompanyVisit.MaxBacklogsAllowed <= jobFilters.MaxBacklogsAllowed);
         if (jobFilters.MinPackage > 0)
             expression = expression.And(j => j.MinimumSalary >= jobFilters.MinPackage);
         if (jobFilters.MaxPackage > 0)
             expression = expression.And(j => j.MaximumSalary <= jobFilters.MaxPackage);
         if (jobFilters.StudentBacklog >= 0)
         {
-            expression = expression.And(j => j.MaxBacklogsAllowed >= jobFilters.StudentBacklog);
+            expression = expression.And(j => j.CompanyVisit.MaxBacklogsAllowed >= jobFilters.StudentBacklog);
         }
         if (jobFilters.StudentCGPA >= 0)
         {
-            expression = expression.And(j => jobFilters.StudentCGPA >= j.MinCgpaRequired);
+            expression = expression.And(j => jobFilters.StudentCGPA >= j.CompanyVisit.MinCgpaRequired);
         }
 
         Expression<Func<CompanyJobListing, object>> orderBy = j => j.Id;
@@ -72,16 +80,16 @@ public class CompanyService : ICompanyService
                                                             expression,
                                                             j => new CompanyJobListingDTO
                                                             {
-                                                                ApplicationEndDate = j.ApplicationEndDate,
-                                                                ApplicationStartDate = j.ApplicationStartDate,
+                                                                ApplicationEndDate = j.CompanyVisit.ApplicationEndDate,
+                                                                ApplicationStartDate = j.CompanyVisit.ApplicationStartDate,
                                                                 CompanyId = j.CompanyId,
                                                                 UniqueGeneratedKey = j.GeneratedKey ?? "",
                                                                 JobListingId = j.Id,
                                                                 JobDomain = j.JobDomain ?? "",
                                                                 JobProfie = j.JobProfile ?? "",
                                                                 SalaryUnit = j.SalaryUnit,
-                                                                MaxBacklogsAllowed = j.MaxBacklogsAllowed,
-                                                                MinCgpaRequired = j.MinCgpaRequired,
+                                                                MaxBacklogsAllowed = j.CompanyVisit.MaxBacklogsAllowed,
+                                                                MinCgpaRequired = j.CompanyVisit.MinCgpaRequired,
                                                                 MaximumSalary = j.MaximumSalary,
                                                                 MinimumSalary = j.MaximumSalary,
                                                             },
@@ -119,20 +127,20 @@ public class CompanyService : ICompanyService
         if (!string.IsNullOrEmpty(jobFilters.JobDomain))
             expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => j.JobDomain == jobFilters.JobDomain));
         if (jobFilters.MinCgpaRequired > 0)
-            expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => j.MinCgpaRequired >= jobFilters.MinCgpaRequired));
+            expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => j.CompanyVisit.MinCgpaRequired >= jobFilters.MinCgpaRequired));
         if (jobFilters.MaxBacklogsAllowed >= 0)
-            expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => j.MaxBacklogsAllowed <= jobFilters.MaxBacklogsAllowed));
+            expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => j.CompanyVisit.MaxBacklogsAllowed <= jobFilters.MaxBacklogsAllowed));
         if (jobFilters.MinPackage > 0)
             expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => j.MinimumSalary >= jobFilters.MinPackage));
         if (jobFilters.MaxPackage > 0)
             expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => j.MaximumSalary <= jobFilters.MaxPackage));
         if (jobFilters.StudentBacklog >= 0)
         {
-            expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => j.MaxBacklogsAllowed >= jobFilters.StudentBacklog));
+            expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => j.CompanyVisit.MaxBacklogsAllowed >= jobFilters.StudentBacklog));
         }
         if (jobFilters.StudentCGPA >= 0)
         {
-            expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => jobFilters.StudentCGPA >= j.MinCgpaRequired));
+            expression = expression.And(c => c.CompanyJobListings != null && c.CompanyJobListings.Any(j => jobFilters.StudentCGPA >= j.CompanyVisit.MinCgpaRequired));
         }
 
         Expression<Func<CompanyProfile, object>> orderBy = c => c.Id;
@@ -203,12 +211,21 @@ public class CompanyService : ICompanyService
                 Name = companyProfile.Name,
                 CompanyWebsite = companyProfile.CompanyWebsite,
                 Description = companyProfile.Description,
-                Location = companyProfile.Location
+                Location = companyProfile.Location,
+                CreatedAt = DateTime.Now,
+                ModifiedAt = DateTime.Now,
+                CreatedBy = _globalService.RoleIdOfLoggedInUser(),
+                ModifiedBy = _globalService.RoleIdOfLoggedInUser()
             };
 
             await _unitOfWork.CompanyProfileRepository.Add(company);
             await _unitOfWork.SaveChangesAsync();
             string protectedId = _protector.ProtectId(company.Id);
+
+            var testEmail = "het.pandya2110@yopmail.com";
+            await _emailHelper.SendEmailAsync(testEmail, "subject", "body");
+            BackgroundJob.Enqueue(() => _emailHelper.SendEmailSync(testEmail, "subject", "body"));
+
 
             result.Success = true;
             result.Message = Consts.AddedMessage(Consts.EntityConst.CompanyProfile);
@@ -247,6 +264,8 @@ public class CompanyService : ICompanyService
             targetedCompany.Name = companyProfile.Name;
             targetedCompany.Location = companyProfile.Location;
             targetedCompany.Description = companyProfile.Description;
+            targetedCompany.ModifiedAt = DateTime.Now;
+            targetedCompany.ModifiedBy = _globalService.RoleIdOfLoggedInUser();
         }
 
         GenericReturnDTO operationResult = _unitOfWork.CompanyProfileRepository.Update(targetedCompany);
@@ -284,9 +303,9 @@ public class CompanyService : ICompanyService
             }
 
             List<CompanyJobListing> existingListings = await _unitOfWork.CompanyJobListingRepository
-                                              .GetList(x => x.CompanyId == companyId && x.IsDeleted == false);
+                                            .GetListInclude(x => x.CompanyId == companyId && x.IsDeleted == false, x => x.CompanyVisit);
+            CompanyVisit exisingCompanyVisit = await _unitOfWork.CompanyVisitRepository.GetFirstOrDefault(cv => cv.CompanyId == companyId)!;
 
-            // Prepare mappings of existing and incoming
             var existingMap = existingListings.ToDictionary(x => $"{x.JobProfile?.ToLower()}-{x.JobDomain?.ToLower()}");
             var incomingMap = jobListingData.JobListings.ToDictionary(x => $"{x.JobProfie!.ToLower()}-{x.JobDomain!.ToLower()}");
 
@@ -303,13 +322,17 @@ public class CompanyService : ICompanyService
                 {
                     // Update existing
                     CompanyJobListing entity = existingMap[key];
-                    entity.ApplicationStartDate = jobListingData.JobListingCommon.ApplicationStartDate;
-                    entity.ApplicationEndDate = jobListingData.JobListingCommon.ApplicationEndDate;
-                    entity.MinCgpaRequired = jobListingData.JobListingCommon.MinCgpaRequired;
-                    entity.MaxBacklogsAllowed = jobListingData.JobListingCommon.MaxBacklogsAllowed;
+                    entity.CompanyVisit.ApplicationStartDate = jobListingData.JobListingCommon.ApplicationStartDate;
+                    entity.CompanyVisit.ModifiedBy = _globalService.RoleIdOfLoggedInUser();
+                    entity.CompanyVisit.ModifiedAt = DateTime.Now;
+                    entity.CompanyVisit.ApplicationEndDate = jobListingData.JobListingCommon.ApplicationEndDate;
+                    entity.CompanyVisit.MinCgpaRequired = jobListingData.JobListingCommon.MinCgpaRequired;
+                    entity.CompanyVisit.MaxBacklogsAllowed = jobListingData.JobListingCommon.MaxBacklogsAllowed;
                     entity.MinimumSalary = dto.MinimumSalary;
                     entity.MaximumSalary = dto.MaximumSalary;
                     entity.SalaryUnit = jobListingData.JobListingCommon.SalaryUnit;
+                    entity.ModifiedAt = DateTime.Now;
+                    entity.ModifiedBy = _globalService.RoleIdOfLoggedInUser();
                     toUpdate.Add(entity);
                 }
                 else
@@ -318,16 +341,15 @@ public class CompanyService : ICompanyService
                     CompanyJobListing newEntity = new()
                     {
                         CompanyId = companyId,
-                        ApplicationStartDate = jobListingData.JobListingCommon.ApplicationStartDate,
-                        ApplicationEndDate = jobListingData.JobListingCommon.ApplicationEndDate,
-                        MinCgpaRequired = jobListingData.JobListingCommon.MinCgpaRequired,
-                        MaxBacklogsAllowed = jobListingData.JobListingCommon.MaxBacklogsAllowed,
                         JobDomain = dto.JobDomain,
                         JobProfile = dto.JobProfie,
                         MinimumSalary = dto.MinimumSalary,
                         MaximumSalary = dto.MaximumSalary,
                         SalaryUnit = jobListingData.JobListingCommon.SalaryUnit,
-                        IsDeleted = false
+                        IsDeleted = false,
+                        CreatedBy = _globalService.RoleIdOfLoggedInUser(),
+                        ModifiedBy = _globalService.RoleIdOfLoggedInUser(),
+                        CompanyVisitId = exisingCompanyVisit.Id
                     };
                     toAdd.Add(newEntity);
                 }
@@ -343,6 +365,29 @@ public class CompanyService : ICompanyService
                     toUpdate.Add(entity); //Soft deleting so update
                 }
             }
+
+            if (exisingCompanyVisit == null)
+            {
+                CompanyVisit companyVisit = new()
+                {
+                    ApplicationEndDate = jobListingData.JobListingCommon.ApplicationEndDate,
+                    ApplicationStartDate = jobListingData.JobListingCommon.ApplicationStartDate,
+                    CompanyId = companyId,
+                    MaxBacklogsAllowed = jobListingData.JobListingCommon.MaxBacklogsAllowed,
+                    MinCgpaRequired = jobListingData.JobListingCommon.MinCgpaRequired,
+                    ModifiedBy = _globalService.RoleIdOfLoggedInUser(),
+                    CreatedBy = _globalService.RoleIdOfLoggedInUser(),
+                    ModifiedAt = DateTime.Now,
+                    CreatedAt = DateTime.Now
+                };
+
+                GenericReturnDTO companyVisitResult = await _unitOfWork.CompanyVisitRepository.Add(companyVisit);
+                foreach (var jobListing in toAdd)
+                {
+                    jobListing.CompanyVisit = companyVisit;
+                }
+            }
+
 
             // Execute operations
             if (toAdd.Any())
@@ -367,42 +412,6 @@ public class CompanyService : ICompanyService
         return result;
     }
 
-    public async Task<OperationStatusViewModel> AddJobListings(List<CompanyJobListingDTO> jobListings)
-    {
-        OperationStatusViewModel result = new();
-        if (jobListings == null || jobListings.First().CompanyId <= 0)
-        {
-            result.Message = "No Job Profiles to be added";
-            return result;
-        }
-
-        List<CompanyJobListing> companyJobListings = jobListings.Select(jl => new CompanyJobListing
-        {
-            CompanyId = jl.CompanyId,
-            ApplicationStartDate = jl.ApplicationStartDate,
-            ApplicationEndDate = jl.ApplicationEndDate,
-            MaxBacklogsAllowed = jl.MaxBacklogsAllowed,
-            JobDomain = jl.JobDomain,
-            JobProfile = jl.JobProfie,
-            MinCgpaRequired = jl.MinCgpaRequired,
-            MinimumSalary = jl.MinimumSalary,
-            MaximumSalary = jl.MaximumSalary,
-            SalaryUnit = jl.SalaryUnit,
-        }).ToList();
-
-        GenericReturnDTO operationResult = await _unitOfWork.CompanyJobListingRepository.AddRange(companyJobListings);
-        await _unitOfWork.SaveChangesAsync();
-        if (operationResult.Success)
-        {
-            result.Success = true;
-            result.Message = Consts.SavedMessage(Consts.EntityConst.JobListing);;
-            return result;
-        }
-
-        result.Message = Consts.FailToSaveMessage(Consts.EntityConst.JobListing);
-        return result;
-    }
-
     public async Task<CompanyProfileDTO> GetCompanyDetailById(int companyId)
     {
 
@@ -410,7 +419,7 @@ public class CompanyService : ICompanyService
         {
             return new CompanyProfileDTO();
         }
-        CompanyProfile? existingCompanyProfile = await _unitOfWork.CompanyProfileRepository.GetFirstOrDefault(c => c.IsDeleted == false && c.Id == companyId);
+        CompanyProfile? existingCompanyProfile = await _unitOfWork.CompanyProfileRepository.GetFirstOrDefault(c => c.IsDeleted == false && c.Id == companyId)!;
 
         if (existingCompanyProfile == null)
         {
@@ -431,26 +440,33 @@ public class CompanyService : ICompanyService
 
     public async Task<List<CompanyJobListingDTO>> GetCompanyJobListings(string companyId)
     {
-        int companyIdInt = _protector.UnProtectId(companyId);
-
-        List<CompanyJobListing> jobListings = await _unitOfWork.CompanyJobListingRepository.GetList(jl => jl.CompanyId == companyIdInt && jl.IsDeleted == false);
-
-        List<CompanyJobListingDTO> jobListingsDTO = jobListings.Select(jl => new CompanyJobListingDTO
+        try
         {
-            ApplicationEndDate = jl.ApplicationEndDate,
-            ApplicationStartDate = jl.ApplicationStartDate,
-            CompanyId = jl.CompanyId,
-            JobDomain = jl.JobDomain!,
-            JobProfie = jl.JobProfile!,
-            MaxBacklogsAllowed = jl.MaxBacklogsAllowed,
-            MaximumSalary = jl.MaximumSalary,
-            MinCgpaRequired = jl.MinCgpaRequired,
-            MinimumSalary = jl.MinimumSalary,
-            SalaryUnit = jl.SalaryUnit,
-            UniqueGeneratedKey = jl.GeneratedKey!
-        }).ToList();
+            int companyIdInt = _protector.UnProtectId(companyId);
 
-        return jobListingsDTO;
+            List<CompanyJobListing> jobListings = await _unitOfWork.CompanyJobListingRepository.GetListInclude(jl => jl.CompanyId == companyIdInt && jl.IsDeleted == false, jl => jl.CompanyVisit);
+
+            List<CompanyJobListingDTO> jobListingsDTO = jobListings.Select(jl => new CompanyJobListingDTO
+            {
+                ApplicationEndDate = jl.CompanyVisit.ApplicationEndDate,
+                ApplicationStartDate = jl.CompanyVisit.ApplicationStartDate,
+                CompanyId = jl.CompanyId,
+                JobDomain = jl.JobDomain!,
+                JobProfie = jl.JobProfile!,
+                MaxBacklogsAllowed = jl.CompanyVisit.MaxBacklogsAllowed,
+                MaximumSalary = jl.MaximumSalary,
+                MinCgpaRequired = jl.CompanyVisit.MinCgpaRequired,
+                MinimumSalary = jl.MinimumSalary,
+                SalaryUnit = jl.SalaryUnit,
+                UniqueGeneratedKey = jl.GeneratedKey!
+            }).ToList();
+
+            return jobListingsDTO;
+        }
+        catch (Exception ex)
+        {
+            return new List<CompanyJobListingDTO>();
+        }
     }
 
     public string ProtectId(int id)

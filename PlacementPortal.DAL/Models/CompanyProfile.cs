@@ -23,5 +23,11 @@ public partial class CompanyProfile
 
     public DateTime? ModifiedAt { get; set; }
 
+    public int? CreatedBy { get; set; }
+
+    public int? ModifiedBy { get; set; }
+
     public virtual ICollection<CompanyJobListing> CompanyJobListings { get; } = new List<CompanyJobListing>();
+
+    public virtual ICollection<CompanyVisit> CompanyVisits { get; } = new List<CompanyVisit>();
 }

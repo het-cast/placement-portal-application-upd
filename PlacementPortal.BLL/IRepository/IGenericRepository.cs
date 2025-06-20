@@ -18,6 +18,8 @@ public interface IGenericRepository<T> where T : class
     // Retrieving List without pagination
     Task<List<T>> GetList(Expression<Func<T, bool>> expression);
 
+    Task<List<T>> GetListInclude(Expression<Func<T, bool>> expression, params Expression<Func<T, object>>[] includes);
+
     IQueryable<T> GetQueryable(Expression<Func<T, bool>> expression);
 
     Task<GenericReturnDTO> AddRange(List<T> entity);

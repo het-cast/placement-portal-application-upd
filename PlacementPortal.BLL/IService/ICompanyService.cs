@@ -11,8 +11,6 @@ public interface ICompanyService
 
   Task<OperationStatusViewModel> UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId);
 
-  Task<OperationStatusViewModel> AddJobListings(List<CompanyJobListingDTO> jobListings);
-
   Task<OperationStatusViewModel> UpdateJobListings(JobListingOperationDTO jobListingData);
 
   Task<CompanyProfileDTO> GetCompanyDetailById(int companyId);

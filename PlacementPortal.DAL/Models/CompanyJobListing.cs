@@ -9,14 +9,6 @@ public partial class CompanyJobListing
 
     public int CompanyId { get; set; }
 
-    public DateOnly ApplicationStartDate { get; set; }
-
-    public DateOnly ApplicationEndDate { get; set; }
-
-    public decimal? MinCgpaRequired { get; set; }
-
-    public int? MaxBacklogsAllowed { get; set; }
-
     public decimal? MinimumSalary { get; set; }
 
     public decimal? MaximumSalary { get; set; }
@@ -39,7 +31,11 @@ public partial class CompanyJobListing
 
     public string? GeneratedKey { get; set; }
 
+    public int? CompanyVisitId { get; set; }
+
     public virtual CompanyProfile Company { get; set; } = null!;
+
+    public virtual CompanyVisit? CompanyVisit { get; set; }
 
     public virtual ICollection<JobApplication> JobApplications { get; } = new List<JobApplication>();
 

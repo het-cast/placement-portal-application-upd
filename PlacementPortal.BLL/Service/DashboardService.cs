@@ -18,20 +18,26 @@ public class DashboardService : IDashboardService
 
     public async Task<TPODashboardDTO> GetTPODashboardDetails(string dateSelect)
     {
-        int activeJobListings = await GetActiveJobListingCount(dateSelect);
-        int activeStudents = await GetStudentCount(dateSelect);
-        int applicationsCount = await GetApplicationsCount(dateSelect);
-        int companiesCount = await GetCompaniesCount(dateSelect);
-
-        TPODashboardDTO tPODashboard = new()
+        try
         {
-            ActiveJobListings = activeJobListings,
-            CompaniesCount = companiesCount,
-            Students = activeStudents,
-            TotalApplications = applicationsCount
-        };
+            int activeJobListings = await GetActiveJobListingCount(dateSelect);
+            int activeStudents = await GetStudentCount(dateSelect);
+            int applicationsCount = await GetApplicationsCount(dateSelect);
+            int companiesCount = await GetCompaniesCount(dateSelect);
 
-        return tPODashboard;
+            TPODashboardDTO TPODashboard = new()
+            {
+                ActiveJobListings = activeJobListings,
+                CompaniesCount = companiesCount,
+                Students = activeStudents,
+                TotalApplications = applicationsCount
+            };
+
+            return TPODashboard;
+        }
+        catch(Exception){
+            return new TPODashboardDTO();
+        }
     }
 
     public async Task<StudentDashboardDTO> GetStudentDashboardDetails(string dateSelect)
@@ -49,7 +55,7 @@ public class DashboardService : IDashboardService
     public async Task<int> GetActiveJobListingCount(string dateSelect)
     {
         DateTime today = DateTime.Today;
-        
+
         Expression<Func<CompanyJobListing, bool>> countQuery = dateSelect switch
         {
             FilterConst.Last7Days => jl => jl.IsDeleted == false && jl.CreatedAt >= today.AddDays(-7),
@@ -125,9 +131,9 @@ public class DashboardService : IDashboardService
 
     public async Task<int> GetUpcomingJobRoles()
     {
-        DateOnly today = DateOnly.FromDateTime(DateTime.Today); 
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
 
-        Expression<Func<CompanyJobListing, bool>> countQuery = jl => (jl.ApplicationEndDate >= today || jl.ApplicationStartDate >= today) && jl.IsDeleted == false;
+        Expression<Func<CompanyJobListing, bool>> countQuery = jl => (jl.CompanyVisit.ApplicationEndDate >= today || jl.CompanyVisit.ApplicationStartDate >= today) && jl.IsDeleted == false;
 
         return await _unitOfWork.CompanyJobListingRepository.Count(countQuery);
     }

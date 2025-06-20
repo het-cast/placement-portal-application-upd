@@ -12,27 +12,43 @@ public partial class PlacementPortalDbContext : DbContext
     {
     }
 
-    public virtual DbSet<ApplicationStatus> ApplicationStatuses { get; set; }
-
-    public virtual DbSet<Board> Boards { get; set; }
-
-    public virtual DbSet<City> Cities { get; set; }
+    public virtual DbSet<Aggregatedcounter> Aggregatedcounters { get; set; }
 
     public virtual DbSet<CompanyJobListing> CompanyJobListings { get; set; }
 
     public virtual DbSet<CompanyProfile> CompanyProfiles { get; set; }
 
+    public virtual DbSet<CompanyVisit> CompanyVisits { get; set; }
+
+    public virtual DbSet<Counter> Counters { get; set; }
+
     public virtual DbSet<Department> Departments { get; set; }
+
+    public virtual DbSet<Hash> Hashes { get; set; }
+
+    public virtual DbSet<Job> Jobs { get; set; }
 
     public virtual DbSet<JobApplication> JobApplications { get; set; }
 
-    public virtual DbSet<JobTitle> JobTitles { get; set; }
+    public virtual DbSet<Jobparameter> Jobparameters { get; set; }
+
+    public virtual DbSet<Jobqueue> Jobqueues { get; set; }
+
+    public virtual DbSet<List> Lists { get; set; }
+
+    public virtual DbSet<Lock> Locks { get; set; }
 
     public virtual DbSet<PlacedStudent> PlacedStudents { get; set; }
 
     public virtual DbSet<Resume> Resumes { get; set; }
 
     public virtual DbSet<Role> Roles { get; set; }
+
+    public virtual DbSet<Schema> Schemas { get; set; }
+
+    public virtual DbSet<Server> Servers { get; set; }
+
+    public virtual DbSet<Set> Sets { get; set; }
 
     public virtual DbSet<State> States { get; set; }
 
@@ -44,52 +60,18 @@ public partial class PlacementPortalDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<ApplicationStatus>(entity =>
+        modelBuilder.Entity<Aggregatedcounter>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("application_statuses_pkey");
+            entity.HasKey(e => e.Id).HasName("aggregatedcounter_pkey");
 
-            entity.ToTable("application_statuses");
+            entity.ToTable("aggregatedcounter", "hangfire");
+
+            entity.HasIndex(e => e.Key, "aggregatedcounter_key_key").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.StatusTitle)
-                .HasMaxLength(100)
-                .HasColumnName("status_title");
-        });
-
-        modelBuilder.Entity<Board>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("boards_pkey");
-
-            entity.ToTable("boards");
-
-            entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.IsDeleted)
-                .IsRequired()
-                .HasDefaultValueSql("true")
-                .HasColumnName("is_deleted");
-            entity.Property(e => e.Title)
-                .HasMaxLength(100)
-                .HasColumnName("title");
-        });
-
-        modelBuilder.Entity<City>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("cities_pkey");
-
-            entity.ToTable("cities");
-
-            entity.HasIndex(e => e.Name, "cities_name_key").IsUnique();
-
-            entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.Name)
-                .HasMaxLength(100)
-                .HasColumnName("name");
-            entity.Property(e => e.StateId).HasColumnName("state_id");
-
-            entity.HasOne(d => d.State).WithMany(p => p.Cities)
-                .HasForeignKey(d => d.StateId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("cities_state_id_fkey");
+            entity.Property(e => e.Expireat).HasColumnName("expireat");
+            entity.Property(e => e.Key).HasColumnName("key");
+            entity.Property(e => e.Value).HasColumnName("value");
         });
 
         modelBuilder.Entity<CompanyJobListing>(entity =>
@@ -99,9 +81,8 @@ public partial class PlacementPortalDbContext : DbContext
             entity.ToTable("company_job_listings");
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.ApplicationEndDate).HasColumnName("application_end_date");
-            entity.Property(e => e.ApplicationStartDate).HasColumnName("application_start_date");
             entity.Property(e => e.CompanyId).HasColumnName("company_id");
+            entity.Property(e => e.CompanyVisitId).HasColumnName("company_visit_id");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnType("timestamp without time zone")
@@ -119,13 +100,9 @@ public partial class PlacementPortalDbContext : DbContext
             entity.Property(e => e.JobProfile)
                 .HasMaxLength(100)
                 .HasColumnName("job_profile");
-            entity.Property(e => e.MaxBacklogsAllowed).HasColumnName("max_backlogs_allowed");
             entity.Property(e => e.MaximumSalary)
                 .HasPrecision(10, 2)
                 .HasColumnName("maximum_salary");
-            entity.Property(e => e.MinCgpaRequired)
-                .HasPrecision(4, 2)
-                .HasColumnName("min_cgpa_required");
             entity.Property(e => e.MinimumSalary)
                 .HasPrecision(10, 2)
                 .HasColumnName("minimum_salary");
@@ -141,6 +118,10 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("company_job_listings_company_id_fkey");
+
+            entity.HasOne(d => d.CompanyVisit).WithMany(p => p.CompanyJobListings)
+                .HasForeignKey(d => d.CompanyVisitId)
+                .HasConstraintName("company_visit_job_listing_fkey");
         });
 
         modelBuilder.Entity<CompanyProfile>(entity =>
@@ -160,17 +141,65 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasDefaultValueSql("now()")
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("created_at");
+            entity.Property(e => e.CreatedBy).HasColumnName("created_by");
             entity.Property(e => e.Description).HasColumnName("description");
             entity.Property(e => e.IsDeleted)
-                .HasDefaultValueSql("true")
+                .HasDefaultValueSql("false")
                 .HasColumnName("is_deleted");
             entity.Property(e => e.Location).HasColumnName("location");
             entity.Property(e => e.ModifiedAt)
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("modified_at");
+            entity.Property(e => e.ModifiedBy).HasColumnName("modified_by");
             entity.Property(e => e.Name)
                 .HasMaxLength(100)
                 .HasColumnName("name");
+        });
+
+        modelBuilder.Entity<CompanyVisit>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("company_visits_pkey");
+
+            entity.ToTable("company_visits");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.ApplicationEndDate).HasColumnName("application_end_date");
+            entity.Property(e => e.ApplicationStartDate).HasColumnName("application_start_date");
+            entity.Property(e => e.CompanyId).HasColumnName("company_id");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("now()")
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("created_at");
+            entity.Property(e => e.CreatedBy).HasColumnName("created_by");
+            entity.Property(e => e.MaxBacklogsAllowed).HasColumnName("max_backlogs_allowed");
+            entity.Property(e => e.MinCgpaRequired)
+                .HasPrecision(4, 2)
+                .HasColumnName("min_cgpa_required");
+            entity.Property(e => e.ModifiedAt)
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("modified_at");
+            entity.Property(e => e.ModifiedBy).HasColumnName("modified_by");
+
+            entity.HasOne(d => d.Company).WithMany(p => p.CompanyVisits)
+                .HasForeignKey(d => d.CompanyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("company_visits_company_id_fkey");
+        });
+
+        modelBuilder.Entity<Counter>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("counter_pkey");
+
+            entity.ToTable("counter", "hangfire");
+
+            entity.HasIndex(e => e.Expireat, "ix_hangfire_counter_expireat");
+
+            entity.HasIndex(e => e.Key, "ix_hangfire_counter_key");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Expireat).HasColumnName("expireat");
+            entity.Property(e => e.Key).HasColumnName("key");
+            entity.Property(e => e.Value).HasColumnName("value");
         });
 
         modelBuilder.Entity<Department>(entity =>
@@ -188,6 +217,48 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasColumnName("name");
         });
 
+        modelBuilder.Entity<Hash>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("hash_pkey");
+
+            entity.ToTable("hash", "hangfire");
+
+            entity.HasIndex(e => new { e.Key, e.Field }, "hash_key_field_key").IsUnique();
+
+            entity.HasIndex(e => e.Expireat, "ix_hangfire_hash_expireat");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Expireat).HasColumnName("expireat");
+            entity.Property(e => e.Field).HasColumnName("field");
+            entity.Property(e => e.Key).HasColumnName("key");
+            entity.Property(e => e.Updatecount).HasColumnName("updatecount");
+            entity.Property(e => e.Value).HasColumnName("value");
+        });
+
+        modelBuilder.Entity<Job>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("job_pkey");
+
+            entity.ToTable("job", "hangfire");
+
+            entity.HasIndex(e => e.Expireat, "ix_hangfire_job_expireat");
+
+            entity.HasIndex(e => e.Statename, "ix_hangfire_job_statename");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Arguments)
+                .HasColumnType("jsonb")
+                .HasColumnName("arguments");
+            entity.Property(e => e.Createdat).HasColumnName("createdat");
+            entity.Property(e => e.Expireat).HasColumnName("expireat");
+            entity.Property(e => e.Invocationdata)
+                .HasColumnType("jsonb")
+                .HasColumnName("invocationdata");
+            entity.Property(e => e.Stateid).HasColumnName("stateid");
+            entity.Property(e => e.Statename).HasColumnName("statename");
+            entity.Property(e => e.Updatecount).HasColumnName("updatecount");
+        });
+
         modelBuilder.Entity<JobApplication>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("job_applications_pkey");
@@ -196,6 +267,7 @@ public partial class PlacementPortalDbContext : DbContext
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.AppliedDate)
+                .HasDefaultValueSql("now()")
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("applied_date");
             entity.Property(e => e.ApplyStatus).HasColumnName("apply_status");
@@ -211,55 +283,86 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasColumnName("modified_at");
             entity.Property(e => e.ModifiedBy).HasColumnName("modified_by");
             entity.Property(e => e.ModifiedDate)
+                .HasDefaultValueSql("now()")
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("modified_date");
             entity.Property(e => e.StudentId).HasColumnName("student_id");
-
-            entity.HasOne(d => d.ApplyStatusNavigation).WithMany(p => p.JobApplications)
-                .HasForeignKey(d => d.ApplyStatus)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("job_applications_apply_status_fkey");
 
             entity.HasOne(d => d.CompanyListing).WithMany(p => p.JobApplications)
                 .HasForeignKey(d => d.CompanyListingId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("job_applications_company_listing_id_fkey");
 
-            entity.HasOne(d => d.CreatedByNavigation).WithMany(p => p.JobApplicationCreatedByNavigations)
-                .HasForeignKey(d => d.CreatedBy)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("job_applications_created_by_fkey");
-
-            entity.HasOne(d => d.ModifiedByNavigation).WithMany(p => p.JobApplicationModifiedByNavigations)
-                .HasForeignKey(d => d.ModifiedBy)
-                .HasConstraintName("job_applications_modified_by_fkey");
-
-            entity.HasOne(d => d.Student).WithMany(p => p.JobApplicationStudents)
+            entity.HasOne(d => d.Student).WithMany(p => p.JobApplications)
                 .HasForeignKey(d => d.StudentId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("job_applications_student_id_fkey");
         });
 
-        modelBuilder.Entity<JobTitle>(entity =>
+        modelBuilder.Entity<Jobparameter>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("job_titles_pkey");
+            entity.HasKey(e => e.Id).HasName("jobparameter_pkey");
 
-            entity.ToTable("job_titles");
+            entity.ToTable("jobparameter", "hangfire");
+
+            entity.HasIndex(e => new { e.Jobid, e.Name }, "ix_hangfire_jobparameter_jobidandname");
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.CreatedAt)
-                .HasDefaultValueSql("now()")
-                .HasColumnType("timestamp without time zone")
-                .HasColumnName("created_at");
-            entity.Property(e => e.IsDeleted)
-                .HasDefaultValueSql("true")
-                .HasColumnName("is_deleted");
-            entity.Property(e => e.ModifiedAt)
-                .HasColumnType("timestamp without time zone")
-                .HasColumnName("modified_at");
-            entity.Property(e => e.Title)
-                .HasMaxLength(100)
-                .HasColumnName("title");
+            entity.Property(e => e.Jobid).HasColumnName("jobid");
+            entity.Property(e => e.Name).HasColumnName("name");
+            entity.Property(e => e.Updatecount).HasColumnName("updatecount");
+            entity.Property(e => e.Value).HasColumnName("value");
+
+            entity.HasOne(d => d.Job).WithMany(p => p.Jobparameters)
+                .HasForeignKey(d => d.Jobid)
+                .HasConstraintName("jobparameter_jobid_fkey");
+        });
+
+        modelBuilder.Entity<Jobqueue>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("jobqueue_pkey");
+
+            entity.ToTable("jobqueue", "hangfire");
+
+            entity.HasIndex(e => new { e.Jobid, e.Queue }, "ix_hangfire_jobqueue_jobidandqueue");
+
+            entity.HasIndex(e => new { e.Queue, e.Fetchedat }, "ix_hangfire_jobqueue_queueandfetchedat");
+
+            entity.HasIndex(e => new { e.Queue, e.Fetchedat, e.Jobid }, "jobqueue_queue_fetchat_jobid");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Fetchedat).HasColumnName("fetchedat");
+            entity.Property(e => e.Jobid).HasColumnName("jobid");
+            entity.Property(e => e.Queue).HasColumnName("queue");
+            entity.Property(e => e.Updatecount).HasColumnName("updatecount");
+        });
+
+        modelBuilder.Entity<List>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("list_pkey");
+
+            entity.ToTable("list", "hangfire");
+
+            entity.HasIndex(e => e.Expireat, "ix_hangfire_list_expireat");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Expireat).HasColumnName("expireat");
+            entity.Property(e => e.Key).HasColumnName("key");
+            entity.Property(e => e.Updatecount).HasColumnName("updatecount");
+            entity.Property(e => e.Value).HasColumnName("value");
+        });
+
+        modelBuilder.Entity<Lock>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("lock", "hangfire");
+
+            entity.HasIndex(e => e.Resource, "lock_resource_key").IsUnique();
+
+            entity.Property(e => e.Acquired).HasColumnName("acquired");
+            entity.Property(e => e.Resource).HasColumnName("resource");
+            entity.Property(e => e.Updatecount).HasColumnName("updatecount");
         });
 
         modelBuilder.Entity<PlacedStudent>(entity =>
@@ -332,16 +435,72 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasColumnName("name");
         });
 
-        modelBuilder.Entity<State>(entity =>
+        modelBuilder.Entity<Schema>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("states_pkey");
+            entity.HasKey(e => e.Version).HasName("schema_pkey");
 
-            entity.ToTable("states");
+            entity.ToTable("schema", "hangfire");
+
+            entity.Property(e => e.Version)
+                .ValueGeneratedNever()
+                .HasColumnName("version");
+        });
+
+        modelBuilder.Entity<Server>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("server_pkey");
+
+            entity.ToTable("server", "hangfire");
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.Name)
-                .HasMaxLength(100)
-                .HasColumnName("name");
+            entity.Property(e => e.Data)
+                .HasColumnType("jsonb")
+                .HasColumnName("data");
+            entity.Property(e => e.Lastheartbeat).HasColumnName("lastheartbeat");
+            entity.Property(e => e.Updatecount).HasColumnName("updatecount");
+        });
+
+        modelBuilder.Entity<Set>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("set_pkey");
+
+            entity.ToTable("set", "hangfire");
+
+            entity.HasIndex(e => e.Expireat, "ix_hangfire_set_expireat");
+
+            entity.HasIndex(e => new { e.Key, e.Score }, "ix_hangfire_set_key_score");
+
+            entity.HasIndex(e => new { e.Key, e.Value }, "set_key_value_key").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Expireat).HasColumnName("expireat");
+            entity.Property(e => e.Key).HasColumnName("key");
+            entity.Property(e => e.Score).HasColumnName("score");
+            entity.Property(e => e.Updatecount).HasColumnName("updatecount");
+            entity.Property(e => e.Value).HasColumnName("value");
+        });
+
+        modelBuilder.Entity<State>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("state_pkey");
+
+            entity.ToTable("state", "hangfire");
+
+            entity.HasIndex(e => e.Jobid, "ix_hangfire_state_jobid");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Createdat).HasColumnName("createdat");
+            entity.Property(e => e.Data)
+                .HasColumnType("jsonb")
+                .HasColumnName("data");
+            entity.Property(e => e.Jobid).HasColumnName("jobid");
+            entity.Property(e => e.Name).HasColumnName("name");
+            entity.Property(e => e.Reason).HasColumnName("reason");
+            entity.Property(e => e.Updatecount).HasColumnName("updatecount");
+
+            entity.HasOne(d => d.Job).WithMany(p => p.States)
+                .HasForeignKey(d => d.Jobid)
+                .HasConstraintName("state_jobid_fkey");
         });
 
         modelBuilder.Entity<StudentDetail>(entity =>
@@ -351,8 +510,6 @@ public partial class PlacementPortalDbContext : DbContext
             entity.ToTable("student_details");
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.BacklogAtkt).HasColumnName("backlog_atkt");
-            entity.Property(e => e.Birthdate).HasColumnName("birthdate");
             entity.Property(e => e.Branch).HasColumnName("branch");
             entity.Property(e => e.Cgpa)
                 .HasPrecision(4, 2)
@@ -385,9 +542,6 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasColumnName("modified_at");
             entity.Property(e => e.PendingBacklog).HasColumnName("pending_backlog");
             entity.Property(e => e.PlacedAlready).HasColumnName("placed_already");
-            entity.Property(e => e.SemSpi)
-                .HasPrecision(4, 2)
-                .HasColumnName("sem_spi");
             entity.Property(e => e.SscBoard)
                 .HasMaxLength(100)
                 .HasColumnName("ssc_board");
@@ -447,19 +601,13 @@ public partial class PlacementPortalDbContext : DbContext
             entity.Property(e => e.Address)
                 .HasMaxLength(255)
                 .HasColumnName("address");
-            entity.Property(e => e.CityId).HasColumnName("city_id");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("created_at");
-            entity.Property(e => e.DepartmentId).HasColumnName("department_id");
-            entity.Property(e => e.Designation).HasColumnName("designation");
             entity.Property(e => e.FirstName)
                 .HasMaxLength(50)
                 .HasColumnName("first_name");
-            entity.Property(e => e.Gender)
-                .HasMaxLength(30)
-                .HasColumnName("gender");
             entity.Property(e => e.IsActive)
                 .IsRequired()
                 .HasDefaultValueSql("true")
@@ -474,23 +622,7 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("modified_at");
             entity.Property(e => e.Phone).HasColumnName("phone");
-            entity.Property(e => e.Photo)
-                .HasMaxLength(255)
-                .HasColumnName("photo");
-            entity.Property(e => e.StateId).HasColumnName("state_id");
             entity.Property(e => e.UserId).HasColumnName("user_id");
-
-            entity.HasOne(d => d.City).WithMany(p => p.UserDetails)
-                .HasForeignKey(d => d.CityId)
-                .HasConstraintName("user_details_city_id_fkey");
-
-            entity.HasOne(d => d.Department).WithMany(p => p.UserDetails)
-                .HasForeignKey(d => d.DepartmentId)
-                .HasConstraintName("user_details_department_id_fkey");
-
-            entity.HasOne(d => d.State).WithMany(p => p.UserDetails)
-                .HasForeignKey(d => d.StateId)
-                .HasConstraintName("user_details_state_id_fkey");
 
             entity.HasOne(d => d.User).WithMany(p => p.UserDetails)
                 .HasForeignKey(d => d.UserId)

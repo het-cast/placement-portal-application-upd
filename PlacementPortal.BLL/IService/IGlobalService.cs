@@ -4,9 +4,13 @@ namespace PlacementPortal.BLL.IService;
 
 public interface IGlobalService
 {
-    TokenDataDTO GetTokenData();
+    public TokenDataDTO GetTokenData();
 
-    Task<bool> IsStudentRegistrationComplete();
+    public Task<bool> IsStudentRegistrationComplete();
 
-    Task<bool> IsEverythingSubmittedByStudent();
+    public Task<bool> IsEverythingSubmittedByStudent();
+
+    public void SendEmailToAllStudents();
+
+    int RoleIdOfLoggedInUser();
 }

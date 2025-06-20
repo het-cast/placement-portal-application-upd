@@ -2,9 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.IService;
-using PlacementPortal.BLL.Service;
 using PlacementPortal.BLL.Services;
-using PlacementPortal.DAL.Models;
 using PlacementPortal.DAL.ViewModels;
 
 namespace PlacementPortal.Web.Controllers;

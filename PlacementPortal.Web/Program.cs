@@ -1,3 +1,5 @@
+using Hangfire;
+using Hangfire.PostgreSql;
 using Microsoft.AspNetCore.RequestDecompression;
 using Microsoft.EntityFrameworkCore;
 using PlacementPortal.BLL;
@@ -22,12 +24,13 @@ builder.Services.AddDataProtection();
 builder.Services.AddDbContext<PlacementPortalDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
+builder.Services.AddHangfire(config => config
+    .UsePostgreSqlStorage(builder.Configuration.GetConnectionString("Default")));
+
 
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-// builder.Services.AddScoped<ICompanyProfileRepository, CompanyProfileRespoitory>();
 builder.Services.AddScoped<IAuthenticateService, AuthenticateService>();
-// builder.Services.AddScoped<IAuthenticationRepository, AuthenticateRepository>();
 builder.Services.AddScoped<IJWTService, JWTService>();
 builder.Services.AddScoped<IStudentService, StudentService>();
 builder.Services.AddScoped<ICompanyService, CompanyService>();
@@ -53,6 +56,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+app.UseHangfireDashboard("/hangfire");
 
 app.UseAuthorization();
 

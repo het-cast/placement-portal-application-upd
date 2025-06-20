@@ -17,5 +17,6 @@
   </ImportGroup>
   <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
     <PkgEntityFramework Condition=" '$(PkgEntityFramework)' == '' ">C:\Users\pcq16\.nuget\packages\entityframework\6.5.0</PkgEntityFramework>
+    <PkgHangfire_SqlServer Condition=" '$(PkgHangfire_SqlServer)' == '' ">C:\Users\pcq16\.nuget\packages\hangfire.sqlserver\1.8.20</PkgHangfire_SqlServer>
   </PropertyGroup>
 </Project>

@@ -61,7 +61,8 @@ public class JobApplicationService : IJobApplicationService
                 throw new Exception(CustomExceptionConst.StudentRegistrationInComplete);
             }
 
-            CompanyJobListing? jobListing = await _unitOfWork.CompanyJobListingRepository.GetFirstOrDefault(jl => jl.Id == jobListingId)!;
+            CompanyJobListing? jobListing = await _unitOfWork.CompanyJobListingRepository
+                                                             .GetFirstOrDefaultInclude(jl => jl.Id == jobListingId, jl => jl.CompanyVisit)!;
             if (jobListing == null)
             {
                 result.Success = false;
@@ -77,7 +78,7 @@ public class JobApplicationService : IJobApplicationService
                 return result;
             }
 
-            if (student.Cgpa < jobListing.MinCgpaRequired || student.PendingBacklog > jobListing.MaxBacklogsAllowed)
+            if (student.Cgpa < jobListing.CompanyVisit.MinCgpaRequired || student.PendingBacklog > jobListing.CompanyVisit.MaxBacklogsAllowed)
             {
                 result.Success = false;
                 result.Message = Consts.StudentConst.EligibilityCriteriaNotMet;
@@ -99,7 +100,10 @@ public class JobApplicationService : IJobApplicationService
                 CompanyListingId = jobListingId,
                 AppliedDate = DateTime.Now,
                 ApplyStatus = (int)JobApplicationEnum.NoResponse,
-                ModifiedDate = DateTime.Now
+                ModifiedDate = DateTime.Now,
+                CreatedAt = DateTime.Now,
+                ModifiedBy = _globalService.RoleIdOfLoggedInUser(),
+                CreatedBy = _globalService.RoleIdOfLoggedInUser()
             };
 
             GenericReturnDTO addResult = await _unitOfWork.JobApplicationRepository.Add(jobApplication);

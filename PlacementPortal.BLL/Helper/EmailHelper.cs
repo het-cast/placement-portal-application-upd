@@ -41,4 +41,9 @@ public class EmailHelper
             return false;
         }
     }
+
+    public void SendEmailSync(string email, string subject, string htmlMessage)
+    {
+        SendEmailAsync(email, subject, htmlMessage).GetAwaiter().GetResult(); ;
+    }
 }

@@ -20,6 +20,8 @@ public interface IUnitOfWork
 
     IJobApplicationRepository JobApplicationRepository { get ; }
 
+    ICompanyVisitRepository CompanyVisitRepository { get ; }
+
     Task<OperationStatusViewModel> SaveChangesAsync();
 
 }

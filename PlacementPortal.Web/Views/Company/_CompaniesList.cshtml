@@ -22,7 +22,7 @@
 
 
 <div class="w-100 d-flex justify-content-center">
-    <div class="container pb-5" id="companyListsContainer">
+    <div class="container-fluid pb-5" id="companyListsContainer">
         @if (Model.Items == null)
         {
             <div id="companyEmptyContainer" class="row gap-4">
@@ -31,10 +31,10 @@
         }
         @if (Model.Items != null)
         {
-            <div id="companyContainer" class="row gap-4">
+            <div id="companyContainer" class="row gap-4 justify-content-center">
                 @foreach (var company in Model.Items)
                 {
-                    <div class="company-card col-sm-12 col-md-6 col-xl-4" style="height: inherit;">
+                    <div class="company-card col-sm-12 col-lg-5 col-xl-4" style="height: inherit;">
                         <div class="company-header">
                             <div class="d-flex align-items-center justify-content-between gap-5 flex-wrap">
                                 <div class="company-name">

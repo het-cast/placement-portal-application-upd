@@ -150,6 +150,19 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         return await _dbSet.Where(expression).ToListAsync();
     }
 
+    public async Task<List<T>> GetListInclude(Expression<Func<T, bool>> expression, params Expression<Func<T, object>>[] includes)
+    {
+        IQueryable<T> query = _dbSet;
+
+        foreach (var include in includes)
+        {
+            query = query.Include(include);
+        }
+
+        return await query.Where(expression).ToListAsync();
+    }
+
+
     public async Task<List<TResult>> GetListDesired<TResult>(Expression<Func<T, bool>> expression, Expression<Func<T, TResult>> selectExpression)
     {
         return await _dbSet.Where(expression).Select(selectExpression).ToListAsync();

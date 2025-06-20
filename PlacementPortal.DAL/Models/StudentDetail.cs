@@ -21,15 +21,11 @@ public partial class StudentDetail
 
     public int? EnrollmentYear { get; set; }
 
-    public DateOnly Birthdate { get; set; }
-
     public int Branch { get; set; }
 
     public bool? InterestedForPlacements { get; set; }
 
     public bool PlacedAlready { get; set; }
-
-    public bool? BacklogAtkt { get; set; }
 
     public int? PendingBacklog { get; set; }
 
@@ -40,8 +36,6 @@ public partial class StudentDetail
     public DateTime CreatedAt { get; set; }
 
     public DateTime? ModifiedAt { get; set; }
-
-    public decimal? SemSpi { get; set; }
 
     public long? EnrollmentNumber { get; set; }
 

@@ -30,6 +30,8 @@ public class UnitOfWork : IUnitOfWork
 
     public IJobApplicationRepository JobApplicationRepository => new JobApplicationRepository(_context);
 
+    public ICompanyVisitRepository CompanyVisitRepository => new CompanyVisitRepository(_context);
+
     public async Task<OperationStatusViewModel> SaveChangesAsync()
     {
         OperationStatusViewModel result = new();

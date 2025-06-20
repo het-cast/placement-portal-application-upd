@@ -1,4 +1,7 @@
+using Hangfire;
 using Microsoft.AspNetCore.Http;
+using PlacementPortal.BLL.Enums;
+using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Services;
@@ -16,11 +19,14 @@ public class GlobalService : IGlobalService
 
     private readonly IUnitOfWork _unitOfWork;
 
-    public GlobalService(IHttpContextAccessor httpContextAccessor, IJWTService jWTService, IUnitOfWork unitOfWork)
+    private readonly EmailHelper _emailHelper;
+
+    public GlobalService(IHttpContextAccessor httpContextAccessor, IJWTService jWTService, IUnitOfWork unitOfWork, EmailHelper emailHelper)
     {
         _httpContextAccessor = httpContextAccessor;
         _jWTService = jWTService;
         _unitOfWork = unitOfWork;
+        _emailHelper = emailHelper;
     }
 
     public TokenDataDTO GetTokenData()
@@ -66,4 +72,23 @@ public class GlobalService : IGlobalService
         return isEverythingReady;
     }
 
+    public int RoleIdOfLoggedInUser()
+    {
+        TokenDataDTO tokenData = GetTokenData();
+        RoleEnum roleEnumValue = Enum.Parse<RoleEnum>(tokenData.Role);
+        int roleId = (int)roleEnumValue;
+
+        return roleId;
+    }
+
+    public async void SendEmailToAllStudents()
+    {
+
+        var users = await _unitOfWork.AuthenticationRepository.GetList(ua => ua.RoleId == (int)RoleEnum.Student);
+
+        foreach (var user in users)
+        {
+            BackgroundJob.Enqueue(() => _emailHelper.SendEmailAsync(user.Email!, "subject", "body"));
+        }
+    }
 }
