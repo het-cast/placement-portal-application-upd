@@ -11,23 +11,23 @@ public class FileHelper
         if (!Directory.Exists(resumeFolder))
             Directory.CreateDirectory(resumeFolder);
 
-        var allowedExtensions = new[] { ".pdf" };
+        string[] allowedExtensions = new[] { ".pdf" };
 
-        var extension = Path.GetExtension(file.FileName).ToLower();
+        string extension = Path.GetExtension(file.FileName).ToLower();
 
         if (!allowedExtensions.Contains(extension))
             throw new Exception("Only PDF files are allowed.");
 
-        var originalFileName = Path.GetFileNameWithoutExtension(file.FileName);
-        var fileExtension = Path.GetExtension(file.FileName);
+        string originalFileName = Path.GetFileNameWithoutExtension(file.FileName);
+        string fileExtension = Path.GetExtension(file.FileName);
 
-        var safeName = string.Concat(originalFileName
+        string safeName = string.Concat(originalFileName
                             .Where(c => !Path.GetInvalidFileNameChars().Contains(c)));
 
-        var uniqueFileName = $"{safeName}_{Guid.NewGuid()}{fileExtension}";
-        var filePath = Path.Combine(resumeFolder, uniqueFileName);
+        string uniqueFileName = $"{safeName}_{Guid.NewGuid()}{fileExtension}";
+        string filePath = Path.Combine(resumeFolder, uniqueFileName);
 
-        using (var stream = new FileStream(filePath, FileMode.Create))
+        using (FileStream stream = new(filePath, FileMode.Create))
         {
             await file.CopyToAsync(stream);
         }

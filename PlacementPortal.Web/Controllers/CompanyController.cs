@@ -113,8 +113,8 @@ public class CompanyController : Controller
   {
     try
     {
-      OperationStatusViewModel result = await _companyService.UpdateJobListings(jobListing);
-      return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+      GenericReturnDTO result = await _companyService.UpdateJobListings(jobListing);
+      return Json(new ApiResponseDTO<string>(result.Success, result.Message, result.Data?.ToString()));
     }
     catch (Exception)
     {

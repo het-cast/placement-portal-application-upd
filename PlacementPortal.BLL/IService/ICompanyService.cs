@@ -12,7 +12,7 @@ public interface ICompanyService
 
   Task<OperationStatusViewModel> UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId);
 
-  Task<OperationStatusViewModel> UpdateJobListings(JobListingOperationDTO jobListingData);
+  Task<GenericReturnDTO> UpdateJobListings(JobListingOperationDTO jobListingData);
 
   Task<CompanyProfileDTO> GetCompanyDetailById(int companyId);
 

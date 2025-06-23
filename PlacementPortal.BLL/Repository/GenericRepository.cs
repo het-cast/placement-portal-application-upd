@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.DAL.Data;
 using PlacementPortal.DAL.ViewModels;
 
@@ -137,7 +138,16 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
 
     public async Task<T> GetFirstOrDefault(Expression<Func<T, bool>> expression)
     {
-        return await _dbSet.Where(expression).FirstOrDefaultAsync();
+        try
+        {
+            return await _dbSet.Where(expression).FirstOrDefaultAsync();
+        }
+        catch(Exception)
+        {
+            throw new Exception(CustomExceptionConst.DataNotFound);
+        }
+
+
     }
 
     public async Task<bool> Exists(Expression<Func<T, bool>> expression)

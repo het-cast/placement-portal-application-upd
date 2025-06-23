@@ -46,7 +46,7 @@
     </div>
     <div class="col-md-6"><strong>Resume Preview : </strong>
       <a style="color: #764ba2;" class="text-decoration-none" target="_blank"
-        href="@Url.Action("PreviewResume", "Resume", new { fileName = Uri.EscapeDataString(Model.ResumePath) })">
+        href="@Url.Action("PreviewResume", "Resume", new { fileName = Uri.EscapeDataString(Model.ResumePath!) })">
         See Preview
       </a>
       @* <embed src="@Url.Action("PreviewResume", "JobApplication", new { fileName = Model.ResumePath })"

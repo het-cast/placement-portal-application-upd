@@ -64,11 +64,11 @@ else
               <td>@resume.Branch</td>
               <td>@resume.UploadDate?.ToString("dd/MM/yyyy")</td>
               <td class="text-center">
-                <a target="_blank"
-                  href="@Url.Action("PreviewResume", "Resume", new { fileName = Uri.EscapeDataString(resume.ResumePath) })"
+                <a target="_blank" style="color: #764ba2; border: 1px solid #764ba2;"
+                  href="@Url.Action("PreviewResume", "Resume", new { fileName = Uri.EscapeDataString(resume.ResumePath!) })"
                   class="btn btn-outline-primary btn-sm">View</a>
                 <a href="@Url.Action("DownloadResume", "Resume", new { fileName = resume.ResumePath })"
-                  class="btn btn-success btn-sm">Download</a>
+                  style="color: #764ba2; border: 1px solid #764ba2;" class="btn btn-sm">Download</a>
               </td>
             </tr>
           }

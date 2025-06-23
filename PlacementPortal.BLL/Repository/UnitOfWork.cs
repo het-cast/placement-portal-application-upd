@@ -32,6 +32,8 @@ public class UnitOfWork : IUnitOfWork
 
     public ICompanyVisitRepository CompanyVisitRepository => new CompanyVisitRepository(_context);
 
+    public IAuditLogRepository AuditLogRepository => new AuditLogRepository(_context);
+
     public async Task<OperationStatusViewModel> SaveChangesAsync()
     {
         OperationStatusViewModel result = new();

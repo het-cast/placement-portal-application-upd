@@ -35,7 +35,6 @@ $(document).on("click", "#previousJobApplication", function () {
 $(document).on("click", ".sort-order-jobappstudent", function(){
   sortOrderJobApplication = $(this).attr("data-sortorder");
   sortColumnJobApplication = $(this).attr("data-sortcolumn");
-  console.log(`The Sort column is ${sortOrderJobApplication}`);
   GetJobApplicationsByStudent();
 })
 

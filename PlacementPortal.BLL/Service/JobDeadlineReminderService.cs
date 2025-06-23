@@ -1,6 +1,8 @@
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IService;
+using PlacementPortal.DAL.Models;
+using PlacementPortal.DAL.ViewModels;
 
 namespace PlacementPortal.BLL.Service;
 
@@ -24,11 +26,11 @@ public class JobDeadlineReminderService : IJobDeadlineReminderService
 
     public async Task SendDeadlineReminderEmailsAsync()
     {
-        var closingJobs = await _companyService.GetJobsClosingWithin24HoursAsync();
+        List<CompanyProfile> closingJobs = await _companyService.GetJobsClosingWithin24HoursAsync();
 
-        foreach (var job in closingJobs)
+        foreach (CompanyProfile job in closingJobs)
         {
-            var eligibleStudents = await _studentService.GetStudentsList();
+            List<UserCredentialsDTO> eligibleStudents = await _studentService.GetStudentsList();
 
             foreach (var student in eligibleStudents)
             {

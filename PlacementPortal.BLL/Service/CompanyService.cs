@@ -18,15 +18,19 @@ public class CompanyService : ICompanyService
     private readonly ProtectorHelper _protector;
 
     private readonly IGlobalService _globalService;
+
     private readonly EmailHelper _emailHelper;
 
+    private readonly IAuditLogger _auditLogger;
 
-    public CompanyService(IUnitOfWork unitOfWork, ProtectorHelper protector, IGlobalService globalService, EmailHelper emailHelper)
+
+    public CompanyService(IUnitOfWork unitOfWork, ProtectorHelper protector, IGlobalService globalService, EmailHelper emailHelper, IAuditLogger auditLogger)
     {
         _unitOfWork = unitOfWork;
         _protector = protector;
         _globalService = globalService;
         _emailHelper = emailHelper;
+        _auditLogger = auditLogger;
     }
 
     public async Task<PaginationDTO<CompanyJobListingDTO>> GetCompanyJobListingsPaginated(int companyId, PaginationRequestDTO paginationRequest, JobFiltersDTO jobFilters)
@@ -236,6 +240,7 @@ public class CompanyService : ICompanyService
             result.Message = Consts.AddedMessage(Consts.EntityConst.CompanyProfile);
             result.Data = protectedId;
             result.Id = company.Id;
+            await _auditLogger.LogAsync(Consts.OperationsForLog.Added, Consts.EntityConst.CompanyProfile, company.Id.ToString());
 
             return result;
         }
@@ -263,6 +268,12 @@ public class CompanyService : ICompanyService
         CompanyProfile? targetedCompany = await _unitOfWork.CompanyProfileRepository
                                                            .GetFirstOrDefault(c => c.Id == companyId)!;
 
+        if (targetedCompany == null)
+        {
+            result.Message = Consts.ExistsMessage(Consts.EntityConst.CompanyProfile);
+            return result;
+        }
+
         GenericReturnDTO operationResult = new();
         if (targetedCompany != null)
         {
@@ -284,7 +295,8 @@ public class CompanyService : ICompanyService
             {
                 BackgroundJob.Enqueue(() => _emailHelper.SendEmailSync(student.Email, "subject", "body"));
             }
-            result.Message = Consts.ExistsMessage(Consts.EntityConst.CompanyProfile);
+            result.Message = Consts.SavedMessage(Consts.EntityConst.CompanyProfile);
+            await _auditLogger.LogAsync(Consts.OperationsForLog.Added, Consts.EntityConst.CompanyProfile, targetedCompany!.Id.ToString());
             return result;
         }
         result.Message = Consts.UpdatedFailedMessage(Consts.EntityConst.CompanyProfile);
@@ -303,6 +315,16 @@ public class CompanyService : ICompanyService
             return result;
         }
 
+        //It will check if the company has its association with the students with In Progress thing as 
+        // NoResponse, Hired and Rejected are complete in itself0
+        JobApplication isCompanyRelatedToInProgressStatus = await _unitOfWork.JobApplicationRepository.GetFirstOrDefault(j => j.CompanyListing.CompanyId == companyId && j.ApplyStatus == (int)JobApplicationEnum.InProgress && j.IsDeleted == false);
+
+        if (isCompanyRelatedToInProgressStatus != null)
+        {
+            result.Message = Consts.CompanyConst.CompanyAssociatedTrue;
+            return result;
+        }
+
         companyProfile.IsDeleted = true;
 
         GenericReturnDTO genericResult = _unitOfWork.CompanyProfileRepository.Update(companyProfile);
@@ -316,13 +338,13 @@ public class CompanyService : ICompanyService
         }
         result.Success = Consts.GeneralConst.StatusSuccess;
         result.Message = Consts.CompanyConst.CompanyDeleted;
-
+        await _auditLogger.LogAsync(Consts.OperationsForLog.Added, Consts.EntityConst.CompanyProfile, companyId.ToString());
         return result;
     }
 
-    public async Task<OperationStatusViewModel> UpdateJobListings(JobListingOperationDTO jobListingData)
+    public async Task<GenericReturnDTO> UpdateJobListings(JobListingOperationDTO jobListingData)
     {
-        OperationStatusViewModel result = new();
+        GenericReturnDTO result = new();
         try
         {
             if (jobListingData.JobListingCommon == null || jobListingData.JobListingCommon.CompanyId == null)
@@ -357,8 +379,8 @@ public class CompanyService : ICompanyService
                 Id = -1
             };
 
-            var existingMap = existingListings.ToDictionary(x => $"{x.JobProfile?.ToLower()}-{x.JobDomain?.ToLower()}");
-            var incomingMap = jobListingData.JobListings.ToDictionary(x => $"{x.JobProfie!.ToLower()}-{x.JobDomain!.ToLower()}");
+            Dictionary<string, CompanyJobListing> existingMap = existingListings.ToDictionary(x => $"{x.JobProfile?.ToLower()}-{x.JobDomain?.ToLower()}");
+            Dictionary<string, JobListingsDTO> incomingMap = jobListingData.JobListings.ToDictionary(x => $"{x.JobProfie!.ToLower()}-{x.JobDomain!.ToLower()}");
 
             List<CompanyJobListing> toAdd = new();
             List<CompanyJobListing> toUpdate = new();
@@ -404,13 +426,24 @@ public class CompanyService : ICompanyService
                 }
             }
 
-            foreach (var key in existingMap.Keys)
+            bool isAnyListingsAssociatedWithInProgressStatus = false;
+            string listingAssociatedWithInProgress = string.Empty;
+            foreach (string key in existingMap.Keys)
             {
                 if (!incomingMap.ContainsKey(key))
                 {
                     CompanyJobListing entity = existingMap[key];
-                    entity.IsDeleted = true;
-                    toUpdate.Add(entity);
+                    var jobListingsAssociatedWithInProgressStatus = await _unitOfWork.JobApplicationRepository.GetFirstOrDefaultInclude(j => j.CompanyListingId == entity.Id, j => j.CompanyListing, j => j.CompanyListing.Company);
+                    if (jobListingsAssociatedWithInProgressStatus == null)
+                    {
+                        entity.IsDeleted = true;
+                        toUpdate.Add(entity);
+                    }
+                    else
+                    {
+                        listingAssociatedWithInProgress += jobListingsAssociatedWithInProgressStatus.CompanyListing.JobDomain + " - " + jobListingsAssociatedWithInProgressStatus.CompanyListing.JobProfile + ", ";
+                    }
+
                 }
             }
 
@@ -449,13 +482,19 @@ public class CompanyService : ICompanyService
 
 
             List<UserAccount> students = await _unitOfWork.AuthenticationRepository.GetList(ua => ua.RoleId == (int)RoleEnum.Student);
+
             foreach (var student in students)
             {
                 string emailBody = EmailConsts.GenerateCompanyUpateBody(companyProfile.Name);
                 BackgroundJob.Enqueue(() => _emailHelper.SendEmailSync(student.Email, EmailConsts.CompanyUpdate, emailBody));
             }
+            if (!String.IsNullOrEmpty(listingAssociatedWithInProgress))
+            {
+                result.Data = listingAssociatedWithInProgress;
+            }
             result.Success = true;
             result.Message = Consts.CompanyConst.JobListingSavedSuccessfully;
+            
 
         }
         catch (Exception)

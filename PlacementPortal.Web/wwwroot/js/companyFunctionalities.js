@@ -95,7 +95,6 @@ $(document).on("click", "#saveJobProfiles", function (e) {
   const jobListings = [];
 
   const companyId = getCompanyIdFromQuery();
-  console.log(`Company Id is ${companyId}`);
 
   const applicationStartDate = new Date($("#applicationStartDate").val());
   const applicationEndDate = new Date($("#applicationEndDate").val());
@@ -163,7 +162,6 @@ $(document).on("click", "#saveJobProfiles", function (e) {
       break;
     }
 
-    // Validate salary range
     if (minSalary < 0 || maxSalary < 0) {
       toastr.error("Salaries must be non-negative numbers.");
       $row
@@ -182,7 +180,6 @@ $(document).on("click", "#saveJobProfiles", function (e) {
       break;
     }
 
-    // Validate duplicate job entries
     const uniqueKey = `${jobProfile.toLowerCase()}-${jobDomain.toLowerCase()}`;
     if (uniqueKeys.includes(uniqueKey)) {
       toastr.error(`Duplicate job profile found: ${jobProfile} (${jobDomain})`);
@@ -338,8 +335,6 @@ function RenderUpdateCompanyProfileForm(companyId) {
     type: "GET",
     success: function (data) {
       $("#TPOMainContainer").html(data);
-      toastr.error("asdlkf");
-      console.log("asdlfjk");
     },
     error: function (xhr, status, error) {
       alert("An error occurred: " + error);
@@ -360,7 +355,13 @@ function AddJobProfiles(JobProfileData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
-        window.location.href = "/Company/Company";
+        if(response.data != null){
+          setTimeout(() => {
+            toastr.error(response.data + "Listings are associated with applications that are currently in In Progress state can't be deleted");
+          }, 500);
+        }
+        console.log(response)
+        // window.location.href = "/Company/Company";
         // GetCompaniesList();
       } else {
         toastr.error(response.message || "Failed to save listings.");

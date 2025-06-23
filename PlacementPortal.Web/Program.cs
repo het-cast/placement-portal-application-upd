@@ -43,6 +43,8 @@ builder.Services.AddScoped<IDashboardStrategy, StudentDashboardStrategy>();
 builder.Services.AddScoped<IDashboardStrategy, AdminDashboardStrategy>();
 builder.Services.AddScoped<DashboardStrategyFactory>();
 builder.Services.AddScoped<IJobDeadlineReminderService, JobDeadlineReminderService>();
+builder.Services.AddScoped<IAuditLogger, AuditLogger>();
+
 
 var app = builder.Build();
 

@@ -12,6 +12,8 @@ public class CustomExceptionConst
 
     public const string TokenValidationError = "An error occurred while validating the token";
 
+    public const string DataNotFound = "Data not found";
+
     public static string GetMessageOfMissingStrategy(string role){
        return $"Dashboard strategy service not registered for role: {role}";
     }

@@ -22,7 +22,7 @@
 
         <div class="mb-3 col-12 col-md-7">
             <label class="form-label">Email Address</label>
-            <input asp-for="Email" type="email" class="form-control" placeholder="Enter your email" />
+            <input asp-for="Email" type="email" class="form-control pe-none" readonly placeholder="Enter your email" />
             <span asp-validation-for="Email" class="ms-2 text-danger"></span>
         </div>
         <div class="mb-3 col-12 col-md-5">
@@ -42,6 +42,6 @@
     </div>
 
     <div class="d-grid mt-4">
-        <button type="submit" class="btn btn-success" id="personalDetailsSubmit">Save Personal Details</button>
+        <button type="submit" class="btn " style="background-color : #eae0f9; color: #6f42c1" id="personalDetailsSubmit">Save Personal Details</button>
     </div>
 </form>

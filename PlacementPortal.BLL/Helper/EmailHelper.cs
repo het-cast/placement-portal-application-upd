@@ -17,9 +17,9 @@ public class EmailHelper
     {
         try
         {
-            var emailSettings = _configuration.GetSection("EmailSettings");
+            IConfigurationSection emailSettings = _configuration.GetSection("EmailSettings");
 
-            var emailToSend = new MimeMessage();
+            MimeMessage emailToSend = new();
             emailToSend.From.Add(MailboxAddress.Parse(emailSettings["SenderEmail"]));
             emailToSend.To.Add(MailboxAddress.Parse(email));
             emailToSend.Subject = subject;
@@ -36,7 +36,7 @@ public class EmailHelper
 
             return true;
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             return false;
         }

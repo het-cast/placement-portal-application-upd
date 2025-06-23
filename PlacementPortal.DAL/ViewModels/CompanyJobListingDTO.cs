@@ -6,13 +6,13 @@ public class CompanyJobListingDTO
 
     public int CompanyId { get; set; }
 
-    public string CompanyIdString { get ; set; }
+    public string? CompanyIdString { get ; set; }
 
-    public string UniqueGeneratedKey { get ; set ; }
+    public string? UniqueGeneratedKey { get ; set ; }
 
-    public string JobDomain { get ; set ; }
+    public string? JobDomain { get ; set ; }
 
-    public string JobProfie { get ; set ; }
+    public string? JobProfie { get ; set ; }
 
     public int PositionId { get; set; }
 

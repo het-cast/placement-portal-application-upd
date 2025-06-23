@@ -21,6 +21,7 @@ $(document).on("click", "#personalDetailsSubmit", function (e) {
   );
 
   if (personalDetailsStudentForm.valid()) {
+    showSpinner();
     AddStudentPersonalDetails(personalDetailsStudentFormData);
   }
 });
@@ -33,11 +34,8 @@ $(document).on("click", "#StudentAcadmicDetailsFormSubmit", function (e) {
     studentAcademicDetailsStudentForm[0]
   );
 
-  for (let pair of studentAcademicDetailsStudentFormData) {
-    console.log(pair);
-  }
-
   if (studentAcademicDetailsStudentForm.valid()) {
+    showSpinner();
     AddStudentAcademicDetails(studentAcademicDetailsStudentFormData);
   }
 });
@@ -52,17 +50,14 @@ $(document).on("click", "#navigateToStudentDetails", function (e) {
   RenderStudentDetailsPartialView();
 });
 
-$(document).on("click", "#addResumeUpload", function(e){
+$(document).on("click", "#addResumeUpload", function (e) {
   e.preventDefault();
   let resumeForm = $("#addResumeForm");
   $.validator.unobtrusive.parse(resumeForm);
   let resumeFormData = new FormData(resumeForm[0]);
 
-  for (let pair of resumeFormData) {
-    console.log(pair);
-  }
-
   if (resumeForm.valid()) {
+    showSpinner()
     AddResume(resumeFormData);
   }
 })
@@ -77,11 +72,21 @@ function AddResume(resumeFormData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
-        console.log(response);
-        response.data == true ? window.location.reload() : "";
+        if (response.data == true) {
+          setTimeout(() => {
+            hideSpinner();
+            window.location.reload();
+          }, 1500);
+        }
+        else{
+          hideSpinner();
+        }
+
+        // response.data == true ? window.location.reload() : "";
       } else {
         GetResumeInfo();
         toastr.error(response.message);
+        hideSpinner();
       }
     },
     error: function (xhr, status, error) {
@@ -100,10 +105,23 @@ function AddStudentPersonalDetails(personalDetailsStudentFormData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
-        response.data == true ? window.location.reload() : "";
-        loadTabContent(academic);
+        if (response.data == true) {
+          setTimeout(() => {
+            hideSpinner();
+            window.location.reload();
+          }, 1500);
+        }
+        else {
+          setTimeout(() => {
+            hideSpinner();
+            loadTabContent(academic);
+          }, 1500);
+        }
+
+
       } else {
         toastr.error(response.message);
+        hideSpinner();
       }
     },
     error: function (xhr, status, error) {
@@ -122,13 +140,22 @@ function AddStudentAcademicDetails(academicDetailsFormData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
-        response.data == true ? window.location.reload() : "";
+        if (response.data == true) {
+          setTimeout(() => {
+            hideSpinner()
+            window.location.reload();
+          }, 1500);
+        }
+        else{
+          hideSpinner();
+        }
       } else {
         toastr.error(response.message);
+        hideSpinner();
       }
     },
     error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
+      toastr.error("Some Error Occurred");
     },
   });
 }
@@ -150,11 +177,6 @@ function loadTabContent(tabName) {
   } else if (tabName === "resumeupload") {
     url = "/Student/ResumeUploadView"
   }
-
-
-  console.log(`Value of initalLogin is ${isInitialLoginStudent}`)
-
-  console.log(`Tab name is ${tabName}`)
 
   $("#tabContent").html('<div class="text-center my-3">Loading...</div>');
 
@@ -183,7 +205,6 @@ function loadTabContent(tabName) {
 }
 
 function GetResumeInfo() {
-  console.log("GETRESUMEINFO WAS CALLED")
   $.ajax({
     url: "/Student/GetResumeInfo",
     type: "GET",
@@ -191,14 +212,13 @@ function GetResumeInfo() {
     },
     success: function (data) {
       const resumeDetails = data.data;
-      console.log(data);
-      if(resumeDetails && resumeDetails.originalFileName){
+      if (resumeDetails && resumeDetails.originalFileName) {
         $('#file-name-display').text(resumeDetails.originalFileName);
       }
       else {
         $('#file-name-display').addClass("text-danger").text('No file uploaded yet');
       }
-      
+
     },
     error: function (xhr, status, error) {
       console.error("Error checking student progress", error);
@@ -277,9 +297,8 @@ function GetDepartmentsList() {
       data.departments.forEach((dept) => {
         selectHtml.append(`<option value="${dept.id}">${dept.name}</option>`);
       });
-      console.log(`Initial login value is ${isInitialLoginStudent}`)
       // if (!isInitialLoginStudent) {
-        GetDepartmentIdForStudent();
+      GetDepartmentIdForStudent();
       // }
     },
     error: function () {
@@ -289,7 +308,6 @@ function GetDepartmentsList() {
 }
 
 function GetDepartmentIdForStudent() {
-  console.log('Function invoking Lieutenant')
   $.ajax({
     url: "/Student/GetDepartmentForStudent",
     type: "GET",
@@ -319,4 +337,12 @@ function LoadUpdateStudentsPartialView() {
     },
     error: function (xhr, status, error) { },
   });
+}
+
+function showSpinner() {
+  $("#loader").show();
+}
+
+function hideSpinner() {
+  $("#loader").hide();
 }

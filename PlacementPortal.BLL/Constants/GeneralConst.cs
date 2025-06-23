@@ -14,4 +14,6 @@ public class GeneralConst
     public const string NoJobListingsFound = "No Job Listings Found";
 
     public const string UserNotFound = "User does not exist";
+
+    public const string NoAuditLogsFound = "No Audit Logs Found to display!";
 }

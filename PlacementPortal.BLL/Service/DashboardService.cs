@@ -19,19 +19,24 @@ public class DashboardService : IDashboardService
 
     public async Task<AdminDashboardDTO> GetAdminDashboardDetails(string dateSelect)
     {
-        try{
+        try
+        {
+            List<AuditLogDTO> logs = await GetAuditLogs();
+
             int totalStudents = await TotalStudentsRegistered(dateSelect);
 
             int totalTPOs = await TotalTPORegistered(dateSelect);
 
-            return new AdminDashboardDTO{
+            return new AdminDashboardDTO
+            {
                 TotalActiveStudents = totalStudents,
-                TotalActiveTPOs = totalTPOs
+                TotalActiveTPOs = totalTPOs,
+                AuditLogs = logs
             };
         }
-        catch(Exception Ex)
+        catch (Exception)
         {
-            return new AdminDashboardDTO();        
+            return new AdminDashboardDTO();
         }
     }
 
@@ -54,7 +59,8 @@ public class DashboardService : IDashboardService
 
             return TPODashboard;
         }
-        catch(Exception){
+        catch (Exception)
+        {
             return new TPODashboardDTO();
         }
     }
@@ -118,7 +124,7 @@ public class DashboardService : IDashboardService
         {
             FilterConst.Last7Days => ja => ja.CreatedAt >= today.AddDays(-7),
             FilterConst.CurrentMonth => ja => ja.CreatedAt.Year >= today.Year && ja.CreatedAt.Month == today.Month,
-            FilterConst.PreviousMonth => ja =>  ja.IsDeleted == false &&
+            FilterConst.PreviousMonth => ja => ja.IsDeleted == false &&
                                            ja.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                                            ja.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
             FilterConst.CurrentYear => ja => ja.CreatedAt.Year >= today.Year,
@@ -137,7 +143,7 @@ public class DashboardService : IDashboardService
         {
             FilterConst.Last7Days => cp => cp.IsDeleted == false && cp.CreatedAt >= today.AddDays(-7),
             FilterConst.CurrentMonth => cp => cp.IsDeleted == false && cp.CreatedAt.Year >= today.Year && cp.CreatedAt.Month == today.Month,
-            FilterConst.PreviousMonth => cp =>cp.IsDeleted == false &&
+            FilterConst.PreviousMonth => cp => cp.IsDeleted == false &&
                                            cp.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                                            cp.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
             FilterConst.CurrentYear => cp => cp.IsDeleted == false && cp.CreatedAt.Year >= today.Year,
@@ -164,7 +170,7 @@ public class DashboardService : IDashboardService
         Expression<Func<UserAccount, bool>> countQuery = dateSelect switch
         {
             FilterConst.Last7Days => ua => ua.RoleId == (int)RoleEnum.Student && ua.CreatedAt >= today.AddDays(-7),
-            FilterConst.CurrentMonth => ua => ua.RoleId == (int)RoleEnum.Student &&  ua.CreatedAt.Year == today.Year && ua.CreatedAt.Month == today.Month,
+            FilterConst.CurrentMonth => ua => ua.RoleId == (int)RoleEnum.Student && ua.CreatedAt.Year == today.Year && ua.CreatedAt.Month == today.Month,
             FilterConst.PreviousMonth => ua => ua.RoleId == (int)RoleEnum.Student &&
                 ua.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                 ua.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
@@ -183,7 +189,7 @@ public class DashboardService : IDashboardService
         Expression<Func<UserAccount, bool>> countQuery = dateSelect switch
         {
             FilterConst.Last7Days => ua => ua.RoleId == (int)RoleEnum.TPO && ua.CreatedAt >= today.AddDays(-7),
-            FilterConst.CurrentMonth => ua => ua.RoleId == (int)RoleEnum.TPO &&  ua.CreatedAt.Year == today.Year && ua.CreatedAt.Month == today.Month,
+            FilterConst.CurrentMonth => ua => ua.RoleId == (int)RoleEnum.TPO && ua.CreatedAt.Year == today.Year && ua.CreatedAt.Month == today.Month,
             FilterConst.PreviousMonth => ua => ua.RoleId == (int)RoleEnum.TPO &&
                 ua.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                 ua.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
@@ -202,7 +208,7 @@ public class DashboardService : IDashboardService
         Expression<Func<UserAccount, bool>> countQuery = dateSelect switch
         {
             FilterConst.Last7Days => ua => ua.RoleId == (int)RoleEnum.Admin && ua.CreatedAt >= today.AddDays(-7),
-            FilterConst.CurrentMonth => ua => ua.RoleId == (int)RoleEnum.Admin &&  ua.CreatedAt.Year == today.Year && ua.CreatedAt.Month == today.Month,
+            FilterConst.CurrentMonth => ua => ua.RoleId == (int)RoleEnum.Admin && ua.CreatedAt.Year == today.Year && ua.CreatedAt.Month == today.Month,
             FilterConst.PreviousMonth => ua => ua.RoleId == (int)RoleEnum.Admin &&
                 ua.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                 ua.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
@@ -212,6 +218,33 @@ public class DashboardService : IDashboardService
         };
 
         return await _unitOfWork.AuthenticationRepository.Count(countQuery);
+    }
+
+    public async Task<List<AuditLogDTO>> GetAuditLogs()
+    {
+        (int totalCount, List<AuditLogDTO> audits) = await _unitOfWork.AuditLogRepository.GetListPaginated(
+            al => true,
+            al => new AuditLogDTO
+            {
+                Action = al.Action,
+                ActionByEmail = al.ActionByEmail,
+                Details = al.Details,
+                EntityId = al.EntityId,
+                EntityName = al.EntityName,
+                Id = al.Id,
+                Name = al.Name,
+                Role = al.Role,
+                Timestamp = al.Timestamp
+            },
+            al => al.Timestamp!,
+            al => al.Timestamp!,
+            false,
+            1,
+            100
+        );
+
+        return audits;
+
     }
 
 

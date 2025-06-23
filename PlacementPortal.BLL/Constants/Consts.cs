@@ -45,6 +45,8 @@ public class Consts
 
         public const string Student = "Student";
 
+        public const string Profile = "Profile";
+
     }
 
     public class StudentConst
@@ -96,6 +98,22 @@ public class Consts
 
         public const string UserDetailsSaved = "User Details Saved Successfully";
 
+    }
+
+    public class AuditLog
+    {
+        public const string LogAdded = "Entry done in Audit Log Table";
+
+        public const string LogNotAdded = "Entry Unsuccessfull in Audit Log Table";
+    }
+
+    public class OperationsForLog
+    {
+        public const string Added = "Added";
+
+        public const string Modified = "Modified";
+
+        public const string Deleted = "Deleted";
     }
 
     public class HashForm
@@ -182,6 +200,8 @@ public class Consts
         public const string JobListingFailedToSave = "Failed to Save Job Listing/s";
 
         public const string JobListingFailedToAdd = "Failed to add Job Listing";
+
+        public const string CompanyAssociatedTrue = "Company still associated with some applications In Progress";
     }
 
     public static string ExistsMessage(string entityName)

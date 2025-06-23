@@ -61,7 +61,7 @@ public class ResumeController : Controller
       Consts.GeneralConst.BadRequest => BadRequest(result.Message),
       Consts.GeneralConst.NotFound => NotFound(result.Message),
       Consts.GeneralConst.Content => Content(result.Message),
-      _ => File(fileData.FileBytes, fileData.ContentType, fileData.DownloadFileName)
+      _ => File(fileData!.FileBytes!, fileData.ContentType!, fileData.DownloadFileName)
     };
 
   }

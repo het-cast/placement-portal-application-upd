@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Http;
-using Org.BouncyCastle.Crypto.Engines;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.Helper;
@@ -14,14 +12,14 @@ public class StudentService : IStudentService
 {
     private readonly IUnitOfWork _unitOfWork;
 
-    private readonly IJWTService _jWTService;
+    private readonly IAuditLogger _auditLogger;
 
     private readonly IGlobalService _globalService;
-    public StudentService(IUnitOfWork unitOfWork, IJWTService jWTService, IGlobalService globalService)
+    public StudentService(IUnitOfWork unitOfWork, IGlobalService globalService, IAuditLogger auditLogger)
     {
         _unitOfWork = unitOfWork;
-        _jWTService = jWTService;
         _globalService = globalService;
+        _auditLogger = auditLogger;
     }
 
     public async Task<bool> CheckIfUserPerformInititalLogin()
@@ -101,47 +99,49 @@ public class StudentService : IStudentService
 
     public async Task<StudentAcademicDetailsDTO> GetStudentDetails()
     {
-        try{
-        TokenDataDTO tokenData = _globalService.GetTokenData();
-        UserAccount? existingStudent = await _unitOfWork.AuthenticationRepository
-            .GetFirstOrDefault(sd => sd.Email.ToLower().Trim() == tokenData.Email.ToLower().Trim())!;
-
-
-
-        if (existingStudent == null)
+        try
         {
-            return new StudentAcademicDetailsDTO();
+            TokenDataDTO tokenData = _globalService.GetTokenData();
+            UserAccount? existingStudent = await _unitOfWork.AuthenticationRepository
+                .GetFirstOrDefault(sd => sd.Email.ToLower().Trim() == tokenData.Email.ToLower().Trim())!;
+
+
+
+            if (existingStudent == null)
+            {
+                return new StudentAcademicDetailsDTO();
+            }
+
+            StudentDetail? existingAcademicDetails = await _unitOfWork.StudentDetailRepository
+                                                                .GetFirstOrDefaultInclude(a => existingStudent.Id == a.StudentId, a => a.BranchNavigation)!;
+
+            if (existingAcademicDetails == null)
+            {
+                return new StudentAcademicDetailsDTO();
+            }
+
+            StudentAcademicDetailsDTO studentDetails = new()
+            {
+                EnrollementNumber = existingAcademicDetails.EnrollmentNumber ?? 0,
+                EnrollmentYear = existingAcademicDetails.EnrollmentYear,
+                SscBoard = existingAcademicDetails.SscBoard,
+                HscBoard = existingAcademicDetails.HscBoard,
+                Cpi = existingAcademicDetails.Cpi ?? 0,
+                Cgpa = existingAcademicDetails.Cgpa ?? 0,
+                SscPassingYear = existingAcademicDetails.SscPassingYear,
+                SscPercentage = existingAcademicDetails.SscPercentage,
+                HscPassingYear = existingAcademicDetails.HscPassingYear,
+                HscPercentage = existingAcademicDetails.HscPercentage,
+                DepartmentId = existingAcademicDetails.Branch,
+                PendingBacklog = existingAcademicDetails.PendingBacklog ?? 0,
+                CpiDiploma = existingAcademicDetails.CpiDiploma,
+                BranchName = existingAcademicDetails.BranchNavigation.Name
+            };
+
+            return studentDetails;
         }
-
-        StudentDetail? existingAcademicDetails = await _unitOfWork.StudentDetailRepository
-                                                            .GetFirstOrDefaultInclude(a => existingStudent.Id == a.StudentId, a => a.BranchNavigation)!;
-
-        if (existingAcademicDetails == null)
+        catch (Exception)
         {
-            return new StudentAcademicDetailsDTO();
-        }
-
-        StudentAcademicDetailsDTO studentDetails = new()
-        {
-            EnrollementNumber = existingAcademicDetails.EnrollmentNumber ?? 0,
-            EnrollmentYear = existingAcademicDetails.EnrollmentYear,
-            SscBoard = existingAcademicDetails.SscBoard,
-            HscBoard = existingAcademicDetails.HscBoard,
-            Cpi = existingAcademicDetails.Cpi ?? 0,
-            Cgpa = existingAcademicDetails.Cgpa ?? 0,
-            SscPassingYear = existingAcademicDetails.SscPassingYear,
-            SscPercentage = existingAcademicDetails.SscPercentage,
-            HscPassingYear = existingAcademicDetails.HscPassingYear,
-            HscPercentage = existingAcademicDetails.HscPercentage,
-            DepartmentId = existingAcademicDetails.Branch,
-            PendingBacklog = existingAcademicDetails.PendingBacklog ?? 0,
-            CpiDiploma = existingAcademicDetails.CpiDiploma,
-            BranchName = existingAcademicDetails.BranchNavigation.Name
-        };
-
-        return studentDetails;
-        }
-        catch(Exception){
             throw;
         }
     }
@@ -179,14 +179,26 @@ public class StudentService : IStudentService
             return result;
         }
 
+
+
         try
         {
+
+            StudentDetail duplicateDetail = await _unitOfWork.StudentDetailRepository
+                                                                .GetFirstOrDefault(a => a.EnrollmentNumber == dto.EnrollementNumber
+                                                                                    && existingStudent.Id != a.StudentId)!;
+            if (duplicateDetail != null)
+            {
+                result.Message = Consts.ExistsMessage(Consts.EntityConst.Student);
+                return result;
+            }
+
             StudentDetail? existingAcademicDetails = await _unitOfWork.StudentDetailRepository
                                                                 .GetFirstOrDefault(a => existingStudent.Id == a.StudentId)!;
 
+
             if (existingAcademicDetails == null)
             {
-                // Insert new academic details
                 StudentDetail newAcademicDetails = new()
                 {
                     StudentId = existingStudent.Id,
@@ -243,6 +255,7 @@ public class StudentService : IStudentService
                 {
                     result.Success = true;
                     result.Message = Consts.StudentConst.AcademicDetailsSaved;
+                    await _auditLogger.LogAsync(Consts.OperationsForLog.Modified, Consts.EntityConst.Profile, existingStudent.Id.ToString());
                 }
                 else
                 {
@@ -250,6 +263,7 @@ public class StudentService : IStudentService
                     return result;
                 }
             }
+
             bool isEverythingReady = await _globalService.IsEverythingSubmittedByStudent();
 
             if (isEverythingReady)
@@ -291,6 +305,16 @@ public class StudentService : IStudentService
         UserAccount? userAccount = await _unitOfWork.AuthenticationRepository.GetFirstOrDefault(ua => ua.Email == tokenData.Email)!;
 
         UserDetail? existingUser = await _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.User.Email.ToLower().Trim() == userDetailsDTO.Email!.ToLower().Trim())!;
+
+        UserDetail duplicateDetail = await _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud =>
+                                                            (ud.FirstName == userDetailsDTO.FirstName &&
+                                                             ud.MiddleName == userDetailsDTO.MiddleName &&
+                                                             ud.LastName == userDetailsDTO.LastName) || ud.User.Email == userDetailsDTO.Email)!;
+        if (duplicateDetail != null)
+        {
+            result.Success = Consts.GeneralConst.StatusFailed;
+            result.Message = Consts.ExistsMessage(Consts.EntityConst.Student);
+        }
 
         GenericReturnDTO status = new();
 
@@ -445,7 +469,8 @@ public class StudentService : IStudentService
     {
         List<UserAccount> users = await _unitOfWork.AuthenticationRepository.GetList(ua => ua.RoleId == (int)RoleEnum.Student);
 
-        List<UserCredentialsDTO> userCredentials = users.Select(u => new UserCredentialsDTO{
+        List<UserCredentialsDTO> userCredentials = users.Select(u => new UserCredentialsDTO
+        {
             Email = u.Email
         }).ToList();
 

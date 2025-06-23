@@ -18,12 +18,12 @@ public class StudentJobApplicationDTO
 
   public decimal MaxPackageOffered { get ; set ; }
 
-  public string JobProfile { get ; set ; }
+  public string? JobProfile { get ; set ; }
 
-  public string JobDomain { get ; set ; }
+  public string? JobDomain { get ; set ; }
 
-  public string CompanyName { get ; set ;}
+  public string? CompanyName { get ; set ;}
 
-  public string StudentName { get ; set ; }
+  public string? StudentName { get ; set ; }
 }
   

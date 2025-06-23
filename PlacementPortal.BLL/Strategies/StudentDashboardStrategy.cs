@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.IService;
+using PlacementPortal.DAL.ViewModels;
 
 namespace PlacementPortal.BLL.Strategies;
 
@@ -22,7 +23,7 @@ public class StudentDashboardStrategy : IDashboardStrategy
     {
       try
         {
-            var dashboardDetails = await _dashboardService.GetStudentDashboardDetails(dateSelect);
+            StudentDashboardDTO dashboardDetails = await _dashboardService.GetStudentDashboardDetails(dateSelect);
             return new PartialViewResult
             {
                 ViewName = "_StudentDashboard",

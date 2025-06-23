@@ -6,11 +6,9 @@ namespace PlacementPortal.BLL.Repository;
 
 public class AuthenticateRepository : GenericRepository<UserAccount>, IAuthenticationRepository
 {
-    private readonly PlacementPortalDbContext _context;
 
     public AuthenticateRepository(PlacementPortalDbContext context) : base(context)
     {
-        _context = context;
     }
 
 }

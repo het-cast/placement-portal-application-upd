@@ -9,161 +9,161 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = PlacementPortal.Web
 build_property.RootNamespace = PlacementPortal.Web
-build_property.ProjectDir = D:\Tatvasoft\Placement Portal\PlacementPortal 21.06\PlacementPortalApplication\PlacementPortal.Web\
+build_property.ProjectDir = d:\Tatvasoft\Placement Portal\PlacementPortal 21.06\PlacementPortalApplication\PlacementPortal.Web\
 build_property.RazorLangVersion = 7.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = D:\Tatvasoft\Placement Portal\PlacementPortal 21.06\PlacementPortalApplication\PlacementPortal.Web
+build_property.MSBuildProjectDirectory = d:\Tatvasoft\Placement Portal\PlacementPortal 21.06\PlacementPortalApplication\PlacementPortal.Web
 build_property._RazorSourceGeneratorDebug = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Authentication/AddStudent.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Authentication/AddStudent.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aGVudGljYXRpb25cQWRkU3R1ZGVudC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Authentication/ForgotPassword.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Authentication/ForgotPassword.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aGVudGljYXRpb25cRm9yZ290UGFzc3dvcmQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Authentication/Login.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Authentication/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aGVudGljYXRpb25cTG9naW4uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Authentication/ResetPassword.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Authentication/ResetPassword.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aGVudGljYXRpb25cUmVzZXRQYXNzd29yZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/AddCompanyProfile.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/AddCompanyProfile.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueVxBZGRDb21wYW55UHJvZmlsZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/Company.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/Company.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueVxDb21wYW55LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/JobListingForm.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/JobListingForm.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueVxKb2JMaXN0aW5nRm9ybS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/_AddCompanyProfile.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/_AddCompanyProfile.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueVxfQWRkQ29tcGFueVByb2ZpbGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/_CompaniesList.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/_CompaniesList.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueVxfQ29tcGFuaWVzTGlzdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/_CompanyJobListings.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/_CompanyJobListings.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueVxfQ29tcGFueUpvYkxpc3RpbmdzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/_CompanyProfileEdit.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Company/_CompanyProfileEdit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueVxfQ29tcGFueVByb2ZpbGVFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Dashboard/Dashboard.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Dashboard/Dashboard.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXERhc2hib2FyZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Dashboard/_AdminDashboard.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Dashboard/_AdminDashboard.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9BZG1pbkRhc2hib2FyZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Dashboard/_StudentDashboard.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Dashboard/_StudentDashboard.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9TdHVkZW50RGFzaGJvYXJkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Dashboard/_TPODashboard.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Dashboard/_TPODashboard.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9UUE9EYXNoYm9hcmQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Home/Index.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Home/Privacy.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/JobApplication/JobApplications.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/JobApplication/JobApplications.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iQXBwbGljYXRpb25cSm9iQXBwbGljYXRpb25zLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/JobApplication/StudentApplication.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/JobApplication/StudentApplication.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iQXBwbGljYXRpb25cU3R1ZGVudEFwcGxpY2F0aW9uLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/JobApplication/_ApplicationDetails.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/JobApplication/_ApplicationDetails.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iQXBwbGljYXRpb25cX0FwcGxpY2F0aW9uRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/JobApplication/_JobApplicationByStudent.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/JobApplication/_JobApplicationByStudent.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iQXBwbGljYXRpb25cX0pvYkFwcGxpY2F0aW9uQnlTdHVkZW50LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/JobApplication/_JobApplicationsPaginated.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/JobApplication/_JobApplicationsPaginated.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iQXBwbGljYXRpb25cX0pvYkFwcGxpY2F0aW9uc1BhZ2luYXRlZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Resume/Resume.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Resume/Resume.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzdW1lXFJlc3VtZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Resume/_ResumeList.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Resume/_ResumeList.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzdW1lXF9SZXN1bWVMaXN0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Shared/Error.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Shared/_AuthenticationLayout.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Shared/_AuthenticationLayout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BdXRoZW50aWNhdGlvbkxheW91dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Shared/_MainLayout.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Shared/_MainLayout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9NYWluTGF5b3V0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Shared/_ValidationScriptsPartial.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/Student.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/Student.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxTdHVkZW50LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/StudentDetails.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/StudentDetails.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxTdHVkZW50RGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/UpdateStudentDetails.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/UpdateStudentDetails.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxVcGRhdGVTdHVkZW50RGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/_AcademicDetailsStudent.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/_AcademicDetailsStudent.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxfQWNhZGVtaWNEZXRhaWxzU3R1ZGVudC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/_PersonalDetailsStudent.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/_PersonalDetailsStudent.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxfUGVyc29uYWxEZXRhaWxzU3R1ZGVudC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/_RegisterStudent.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/_RegisterStudent.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxfUmVnaXN0ZXJTdHVkZW50LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/_ResumeUpload.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Student/_ResumeUpload.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxfUmVzdW1lVXBsb2FkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/_ViewImports.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/_ViewStart.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Shared/_Layout.cshtml]
+[d:/Tatvasoft/Placement Portal/PlacementPortal 21.06/PlacementPortalApplication/PlacementPortal.Web/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-z1ioqwmxj3

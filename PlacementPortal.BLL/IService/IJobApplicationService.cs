@@ -6,8 +6,6 @@ public interface IJobApplicationService
 {
     Task<OperationStatusViewModel> SubmitJobApplicationAsync(int jobListingId);
 
-    Task<PaginationDTO<StudentJobApplicationDTO>> GetPersonalApplicationsPaginated(PaginationRequestDTO paginationRequest);
-
     Task<PaginationDTO<StudentJobApplicationDTO>> GetApplicationsForTpoPaginated(PaginationRequestDTO paginationRequest, int statusFilter);
 
     Task<JobApplicationDataDTO> GetApplicationDetails(int applicationId);

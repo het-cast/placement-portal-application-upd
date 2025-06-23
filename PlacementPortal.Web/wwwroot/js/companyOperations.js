@@ -218,7 +218,6 @@ $(document).on("click", "#updateCompanyProfileSubmit", function (e) {
 
 $(document).on("click", ".delete-job-profile", function(){
   const companyId = $(this).attr("data-companyid");
-  console.log(companyId)
   DeleteComapnyProfile(companyId)
 })
 
@@ -233,8 +232,6 @@ $(document).on("click", "#updateCompanyJobListings", async function (e) {
     data: { companyId: companyIdToBeUpdated },
     success: function (response) {
       if (response.success) {
-        console.log(response.data);
-        debugger;
         companyEncryptedId = response.data;
         window.location.href = `/Company/JobListings?updateListings=${true}&companyId=${companyEncryptedId}`;
       } else {
@@ -257,7 +254,6 @@ function DeleteComapnyProfile(companyId) {
     method: "POST",
     data: {companyId : companyId},
     success: function (response) {
-      console.log(response)
       if (response.success) {
         toastr.success(response.message)
 
@@ -343,7 +339,6 @@ function UpdateCompanyProfileDetails(companyProfileFormData) {
     processData: false,
     contentType: false,
     success: function (response) {
-      console.log(response);
       if (response.success) {
         toastr.success(response.message);
       } else {
@@ -395,8 +390,6 @@ function RenderUpdateCompanyProfileForm(companyId) {
     type: "GET",
     success: function (data) {
       $("#TPOMainContainer").html(data);
-      toastr.error("asdlkf");
-      console.log("asdlfjk");
     },
     error: function (xhr, status, error) {
       alert("An error occurred: " + error);

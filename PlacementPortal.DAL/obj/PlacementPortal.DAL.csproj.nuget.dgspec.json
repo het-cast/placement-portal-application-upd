@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Tatvasoft\\Placement Portal\\PlacementPortal 21.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj": {}
+    "d:\\Tatvasoft\\Placement Portal\\PlacementPortal 21.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj": {}
   },
   "projects": {
-    "D:\\Tatvasoft\\Placement Portal\\PlacementPortal 21.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj": {
+    "d:\\Tatvasoft\\Placement Portal\\PlacementPortal 21.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Tatvasoft\\Placement Portal\\PlacementPortal 21.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj",
+        "projectUniqueName": "d:\\Tatvasoft\\Placement Portal\\PlacementPortal 21.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj",
         "projectName": "PlacementPortal.DAL",
-        "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortal 21.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj",
+        "projectPath": "d:\\Tatvasoft\\Placement Portal\\PlacementPortal 21.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj",
         "packagesPath": "C:\\Users\\pcq16\\.nuget\\packages\\",
-        "outputPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortal 21.06\\PlacementPortalApplication\\PlacementPortal.DAL\\obj\\",
+        "outputPath": "d:\\Tatvasoft\\Placement Portal\\PlacementPortal 21.06\\PlacementPortalApplication\\PlacementPortal.DAL\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\pcq16\\AppData\\Roaming\\NuGet\\NuGet.Config"

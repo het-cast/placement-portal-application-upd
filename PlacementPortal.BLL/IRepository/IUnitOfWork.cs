@@ -22,6 +22,8 @@ public interface IUnitOfWork
 
     ICompanyVisitRepository CompanyVisitRepository { get ; }
 
+    IAuditLogRepository AuditLogRepository { get ; }
+
     Task<OperationStatusViewModel> SaveChangesAsync();
 
 }

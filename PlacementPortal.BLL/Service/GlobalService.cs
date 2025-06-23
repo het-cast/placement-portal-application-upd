@@ -62,11 +62,11 @@ public class GlobalService : IGlobalService
     {
         TokenDataDTO tokenData = GetTokenData();
 
-        StudentDetail? studentAcademic = await _unitOfWork.StudentDetailRepository.GetFirstOrDefault(x => x.Student.Email == tokenData.Email);
+        StudentDetail? studentAcademic = await _unitOfWork.StudentDetailRepository.GetFirstOrDefault(x => x.Student.Email == tokenData.Email)!;
 
-        UserDetail? userDetails = await _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.User.Email == tokenData.Email);
+        UserDetail? userDetails = await _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.User.Email == tokenData.Email)!;
 
-        Resume? resume = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email);
+        Resume? resume = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email)!;
 
         bool isEverythingReady = userDetails != null && studentAcademic != null && resume != null;
 
@@ -84,7 +84,7 @@ public class GlobalService : IGlobalService
 
     public async void SendEmailToAllStudents()
     {
-        var users = await _unitOfWork.AuthenticationRepository.GetList(ua => ua.RoleId == (int)RoleEnum.Student);
+        List<UserAccount> users = await _unitOfWork.AuthenticationRepository.GetList(ua => ua.RoleId == (int)RoleEnum.Student);
 
         foreach (var user in users)
         {

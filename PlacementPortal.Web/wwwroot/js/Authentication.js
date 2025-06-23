@@ -18,10 +18,6 @@ $(document).on("click", "#LoginSubmit", function (e) {
 
   formData.append("rememberMe", rememberMe);
 
-  for (let [key, value] of formData.entries()) {
-    console.log(`${key}: ${value}`);
-  }
-
   if (loginForm.valid()) {
     AuthenticateUser(formData);
   }
@@ -33,10 +29,6 @@ $(document).on("click", "#addStudentSubmit", function (e) {
   let addStudentForm = $("#addStudentForm");
   $.validator.unobtrusive.parse(addStudentForm);
   let addStudentFormData = new FormData(addStudentForm[0]);
-
-  for (let [key, value] of addStudentFormData.entries()) {
-    console.log(`${key}: ${value}`);
-  }
 
   if (addStudentForm.valid()) {
     AddStudentCredentials(addStudentFormData);
@@ -57,7 +49,6 @@ function AuthenticateUser(formData) {
     contentType: false,
     success: function (response) {
       if (response.success) {
-        console.log(response.token);
         window.location.href = response.redirectToUrl;
         toastr.success(response.message);
       } else {

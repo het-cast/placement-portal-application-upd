@@ -44,9 +44,6 @@ $(document).on("click", "#viewEligibleCompanies", async function (e) {
   searchFilter = "";
   $("#searchFilterProfile").val("");
   const studentData = await RetrieveStudentDetails();
-  console.log(studentData);
-  console.log(studentData.studentAcademicDetails.cgpa);
-  console.log(studentData.studentAcademicDetails.pendingBacklog);
   jobFiltersObj = {
     StudentBacklog: studentData.studentAcademicDetails.pendingBacklog,
     StudentCGPA: studentData.studentAcademicDetails.cgpa,
@@ -114,6 +111,7 @@ $(document).on("click", "#previousJobListing", function () {
 $(document).on("click", ".job-listing-apply-btn", function () {
   const companyId = $(this).attr("data-companyid");
   const companyJobId = $(this).attr("data-joblistingid");
+  showSpinner();
   ApplyForJob(companyJobId);
 });
 
@@ -128,10 +126,11 @@ function ApplyForJob(jobListingId) {
       response.success
         ? toastr.success(response.message)
         : toastr.error(response.message);
+      hideSpinner();
     },
     error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
-      console.warn(error);
+      hideSpinner();
+      toastr.error("Job Not Applied Successfully");
     },
   });
 }
@@ -167,12 +166,11 @@ function ResetStorageandRenderInitialView() {
   GetCompaniesList();
 }
 
-$(document).on("click", "#companyListingsNavigation", function () {});
+$(document).on("click", "#companyListingsNavigation", function () { });
 
 $(document).on("click", "#companyJobsListing", function () {
   const companyId = $(this).attr("data-companyid");
   companyIdForJobsFetching = companyId;
-  console.log(`Company Id is ${companyId}`);
   ResetJobListingVariables();
   RenderJobsByCompany();
 });
@@ -255,4 +253,12 @@ function RenderJobsByCompany() {
       console.warn(error);
     },
   });
+}
+
+function showSpinner() {
+  $("#loader").show();
+}
+
+function hideSpinner() {
+  $("#loader").hide();
 }

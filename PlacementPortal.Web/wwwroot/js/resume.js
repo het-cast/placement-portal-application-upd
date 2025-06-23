@@ -34,7 +34,6 @@ $(document).on("click", "#previousResumeList", function () {
 $(document).on("click", ".sort-order-resume", function () {
   sortOrderResumeList = $(this).attr("data-sortorder");
   sortColumnResumeList = $(this).attr("data-sortcolumn");
-  console.log(`It is being clicked`)
   GetResumesPaginated();
 })
 

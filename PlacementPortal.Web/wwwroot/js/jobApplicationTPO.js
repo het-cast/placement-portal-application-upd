@@ -46,7 +46,6 @@ $(document).on("click", ".application-view", function () {
 $(document).on("click", ".sort-order-jobappstudent", function () {
   sortOrderJobApp = $(this).attr("data-sortorder");
   sortColumnJobApp = $(this).attr("data-sortcolumn");
-  console.log(`The Sort column is ${sortOrderJobApp}`);
   GetJobApplications();
 });
 
@@ -60,9 +59,7 @@ $(document).on("click", "#clearFiltersJobApp", function () {
 
 $(document).on("click", ".application-status-edit", async function(){
   const jobApplicationId = $(this).attr("data-applicationid");
-  console.log(`This edit thing was clicked`)
   const data = await RetrieveApplicationDetails(jobApplicationId);
-  console.log(data);
   $("#jobAppUpdateSubmit").attr("data-applicationid", jobApplicationId);
   const applyStatus = data.applyStatus;
   $("#jobApplicationStatusEdit").val(applyStatus);
