@@ -17,6 +17,8 @@ public partial class UserAccount
 
     public bool? IsInitialLogin { get; set; }
 
+    public DateTime CreatedAt { get; set; }
+
     public virtual ICollection<JobApplication> JobApplications { get; } = new List<JobApplication>();
 
     public virtual ICollection<PlacedStudent> PlacedStudents { get; } = new List<PlacedStudent>();

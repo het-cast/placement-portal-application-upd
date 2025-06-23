@@ -13,4 +13,6 @@ public interface IJobApplicationService
     Task<JobApplicationDataDTO> GetApplicationDetails(int applicationId);
 
     Task<PaginationDTO<StudentJobApplicationDTO>> GetPersonalApplicationsPaginatedEnhanced(PaginationRequestDTO paginationRequest);
+
+    Task<OperationStatusViewModel> UpdateApplicationStatus(int applicationId, int applyStatus);
 }

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Org.BouncyCastle.Crypto.Engines;
 using PlacementPortal.BLL.Constants;
+using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
@@ -100,6 +101,7 @@ public class StudentService : IStudentService
 
     public async Task<StudentAcademicDetailsDTO> GetStudentDetails()
     {
+        try{
         TokenDataDTO tokenData = _globalService.GetTokenData();
         UserAccount? existingStudent = await _unitOfWork.AuthenticationRepository
             .GetFirstOrDefault(sd => sd.Email.ToLower().Trim() == tokenData.Email.ToLower().Trim())!;
@@ -112,7 +114,7 @@ public class StudentService : IStudentService
         }
 
         StudentDetail? existingAcademicDetails = await _unitOfWork.StudentDetailRepository
-                                                            .GetFirstOrDefault(a => existingStudent.Id == a.StudentId)!;
+                                                            .GetFirstOrDefaultInclude(a => existingStudent.Id == a.StudentId, a => a.BranchNavigation)!;
 
         if (existingAcademicDetails == null)
         {
@@ -134,9 +136,14 @@ public class StudentService : IStudentService
             DepartmentId = existingAcademicDetails.Branch,
             PendingBacklog = existingAcademicDetails.PendingBacklog ?? 0,
             CpiDiploma = existingAcademicDetails.CpiDiploma,
+            BranchName = existingAcademicDetails.BranchNavigation.Name
         };
 
         return studentDetails;
+        }
+        catch(Exception){
+            throw;
+        }
     }
 
     public async Task<List<DepartmentDTO>> GetDepartments()
@@ -158,7 +165,7 @@ public class StudentService : IStudentService
         GenericReturnDTO result = new()
         {
             Success = false,
-            Message = "Academic Details not updated"
+            Message = Consts.StudentConst.AcademicDetailsNotUpdated
         };
 
         TokenDataDTO tokenData = _globalService.GetTokenData();
@@ -168,7 +175,7 @@ public class StudentService : IStudentService
 
         if (existingStudent == null)
         {
-            result.Message = "Student not found";
+            result.Message = Consts.StudentConst.StudentNotFound;
             return result;
         }
 
@@ -193,7 +200,6 @@ public class StudentService : IStudentService
                     HscPassingYear = dto.HscPassingYear,
                     CpiDiploma = dto.CpiDiploma,
                     EnrollmentYear = dto.EnrollmentYear,
-                    PlacedAlready = dto.PlacedAlready,
                     PendingBacklog = dto.PendingBacklog,
                     Cgpa = dto.Cgpa,
                     Cpi = dto.Cpi
@@ -205,7 +211,7 @@ public class StudentService : IStudentService
                 if (addResult.Success)
                 {
                     result.Success = true;
-                    result.Message = "Academic Details added successfully.";
+                    result.Message = Consts.StudentConst.AcademicDetailsSaved;
                 }
                 else
                 {
@@ -226,7 +232,6 @@ public class StudentService : IStudentService
                 existingAcademicDetails.CpiDiploma = dto.CpiDiploma;
                 existingAcademicDetails.EnrollmentYear = dto.EnrollmentYear;
                 existingAcademicDetails.Branch = dto.DepartmentId;
-                existingAcademicDetails.PlacedAlready = dto.PlacedAlready;
                 existingAcademicDetails.PendingBacklog = dto.PendingBacklog;
                 existingAcademicDetails.Cgpa = dto.Cgpa;
                 existingAcademicDetails.Cpi = dto.Cpi;
@@ -237,7 +242,7 @@ public class StudentService : IStudentService
                 if (updateResult.Success)
                 {
                     result.Success = true;
-                    result.Message = "Academic Details updated successfully.";
+                    result.Message = Consts.StudentConst.AcademicDetailsSaved;
                 }
                 else
                 {
@@ -256,7 +261,7 @@ public class StudentService : IStudentService
         }
         catch (Exception ex)
         {
-            result.Message = "Exception while updating/inserting: " + ex.Message;
+            result.Message = Consts.StudentConst.AcademicDetailsNotSaved;
         }
 
         return result;
@@ -279,10 +284,7 @@ public class StudentService : IStudentService
 
     public async Task<GenericReturnDTO> AddPersonalDetails(UserDetailsDTO userDetailsDTO)
     {
-        GenericReturnDTO result = new()
-        {
-            Message = "User Details not added"
-        };
+        GenericReturnDTO result = new();
 
         TokenDataDTO tokenData = _globalService.GetTokenData();
 
@@ -330,12 +332,12 @@ public class StudentService : IStudentService
         if (!status.Success)
         {
             result.Success = false;
-            result.Message = "User Details not added Successfully";
+            result.Message = Consts.UserConst.UserDetailsNotSaved;
             return result;
         }
 
         result.Success = true;
-        result.Message = "User Details added";
+        result.Message = Consts.UserConst.UserDetailsSaved;
         return result;
     }
 
@@ -359,7 +361,7 @@ public class StudentService : IStudentService
 
             if (student == null)
             {
-                result.Message = "Resume not added Successfully";
+                result.Message = Consts.ResumeConst.ResumeNotSaved;
             }
 
             Resume? existingResumeForStudent = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.StudentId == student.Id);
@@ -367,7 +369,7 @@ public class StudentService : IStudentService
 
             if (resumeUpload.ResumeFile == null)
             {
-                result.Message = "No file selected to upload";
+                result.Message = Consts.ResumeConst.NoFileSelected;
                 return result;
             }
 
@@ -409,7 +411,7 @@ public class StudentService : IStudentService
             if (taskResult.Success)
             {
                 result.Success = true;
-                result.Message = "Resume added Successfully";
+                result.Message = Consts.ResumeConst.ResumeSaved;
                 return result;
             }
         }
@@ -417,7 +419,7 @@ public class StudentService : IStudentService
         {
 
         }
-        result.Message = "Resume not added Successfully";
+        result.Message = Consts.ResumeConst.ResumeNotSaved;
         return result;
     }
 
@@ -439,4 +441,14 @@ public class StudentService : IStudentService
         }
     }
 
+    public async Task<List<UserCredentialsDTO>> GetStudentsList()
+    {
+        List<UserAccount> users = await _unitOfWork.AuthenticationRepository.GetList(ua => ua.RoleId == (int)RoleEnum.Student);
+
+        List<UserCredentialsDTO> userCredentials = users.Select(u => new UserCredentialsDTO{
+            Email = u.Email
+        }).ToList();
+
+        return userCredentials;
+    }
 }

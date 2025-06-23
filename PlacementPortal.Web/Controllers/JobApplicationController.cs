@@ -90,5 +90,34 @@ public class JobApplicationController : Controller
             return Json(ApiResponse.Fail<string>(Consts.JobApplicationConst.FailedToLoadApplicationDetails));
         }
     }
+
+    [HttpGet]
+    public async Task<IActionResult> GetJobApplicationDetailsJson(int applicationId)
+    {
+        try
+        {
+            JobApplicationDataDTO applicationData = await _jobApplicationService.GetApplicationDetails(applicationId);
+            return Json(new ApiResponseDTO<Object>(Consts.GeneralConst.StatusSuccess, Consts.GeneralConst.DateFetched, applicationData));
+        }
+        catch (Exception)
+        {
+            return Json(ApiResponse.Fail<string>(Consts.GeneralConst.ErrorFetchingData));
+        }
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> UpdateJobApplicationStatus(int applicationId, int applyStatus)
+    {
+        try
+        {
+            OperationStatusViewModel result = await _jobApplicationService.UpdateApplicationStatus(applicationId, applyStatus);
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+        }
+        catch (Exception)
+        {
+            return Json(ApiResponse.Fail<string>(Consts.JobApplicationConst.JobApplicationNotUpdated));
+        }
+    }
+
 }
 

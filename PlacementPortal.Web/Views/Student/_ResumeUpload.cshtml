@@ -17,11 +17,11 @@
                                 class="d-block border border-2 border-primary rounded-4 p-4 bg-light file-upload-area"
                                 style="cursor: pointer;">
                                 <i class="fa-solid fa-upload fa-2x text-primary mb-2"></i>
-                                <div class="fw-semibold text-primary">Browse Files</div>
+                                <div class="fw-semibold text-primary">Browse Files(only pdf's allowed)</div>
                                 <small class="text-muted">Click to select your resume
                                     file</small>
                             </label>
-                            <input type="file" id="formfile" name="ResumeFile" class="d-none"
+                            <input type="file" accept=".pdf" id="formfile" name="ResumeFile" class="d-none"
                                 onchange="displayFileName(this)" />
                             <div class="mt-2">
                                 <small id="file-name-display" class="text-success"></small>

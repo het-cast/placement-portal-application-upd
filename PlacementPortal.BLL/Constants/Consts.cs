@@ -16,6 +16,8 @@ public class Consts
 
         public const string ErrorFetchingData = "Error Occurred in fetching Data! Please try again later";
 
+        public const string DateFetched = "Data Fetched successfully";
+
         public const string MailSuccess = "Mail sent successfully";
 
         public const string MailFailed = "Some error occurred in sending mail";
@@ -27,6 +29,10 @@ public class Consts
         public const string Content = "Content";
 
         public const string AlreadyExists = "Company Already exists";
+
+        public const string SessionExpired = "Session Expired! Please Log In Again.";
+
+        public const string NotAvailable = "N/A";
     }
 
     public class EntityConst
@@ -44,6 +50,14 @@ public class Consts
     public class StudentConst
     {
         public const string EligibilityCriteriaNotMet = "Student does not meet the eligibility criteria.";
+
+        public const string AcademicDetailsNotUpdated = "Academic Details not updated";
+
+        public const string StudentNotFound = "Student not found";
+
+        public const string AcademicDetailsSaved = "Academic Details Saved successfully.";
+
+        public const string AcademicDetailsNotSaved = "Academic Details Not Saved successfully.";
     }
 
     public class DashboardConst
@@ -78,7 +92,10 @@ public class Consts
 
         public const string UserAddSuccess = "User added successfully";
 
-        public const string StudentAddEmailSubject = "You were added as a Student in System.";
+        public const string UserDetailsNotSaved = "User Details not saved";
+
+        public const string UserDetailsSaved = "User Details Saved Successfully";
+
     }
 
     public class HashForm
@@ -101,6 +118,12 @@ public class Consts
         public const string SubmitSuccess = "Job application submitted successfully.";
 
         public const string SubmitFailed = "Failed to apply to the application ! Try again Later";
+
+        public const string JobApplicationNotFound = "No Job Application was Found";
+
+        public const string JobApplicationUpdateSuccessfully = "Job Applications Updated Successfully";
+
+        public const string JobApplicationNotUpdated = "Job Applications Not Updated Successfully";
     }
 
     public class ResumeConst
@@ -116,15 +139,27 @@ public class Consts
         public const string ExtPreviewNotSupported = "Preview not supported in this, Please download the file";
 
         public const string ErrorFetchingList = "Error fetching in Resume list";
+
+        public const string ResumeNotSaved = "Resume not saved Successfully";
+
+        public const string ResumeSaved = "Resume Saved Successfully";
+
+        public const string NoFileSelected = "No file selected to upload";
     }
 
     public class CompanyConst
     {
         public const string CompanyNotFound = "No Company Exists with the following data";
 
+        public const string CompanyDeleted = "Company Deleted Successfully";
+
+        public const string CompanyNotDeleted = "Company Not Deleted Successfully";
+
         public const string CompanyFetchingFailed = "Company Profiles not fetched successfully";
 
-        public const string ListingsFetchingFailed = "Company Profiles not fetched successfully";
+        public const string ListingsFetchingFailed = "Job Listings not fetched successfully";
+
+        public const string NoJobListingsFound = "No Job Listings found from that Id(s)";
 
         public const string NoListingsFoundToUpdate = "No Job Listings found to be updated";
 

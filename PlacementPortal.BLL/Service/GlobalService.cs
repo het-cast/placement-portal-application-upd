@@ -29,6 +29,7 @@ public class GlobalService : IGlobalService
         _emailHelper = emailHelper;
     }
 
+    [CustomAuthorize(new string[] { "Admin", "Student", "TPO" })]
     public TokenDataDTO GetTokenData()
     {
         string token = _httpContextAccessor.HttpContext!.Request.Cookies["AuthToken"];
@@ -48,9 +49,9 @@ public class GlobalService : IGlobalService
     {
         TokenDataDTO tokenData = GetTokenData();
 
-        StudentDetail? studentAcademic = await _unitOfWork.StudentDetailRepository.GetFirstOrDefault(x => x.Student.Email == tokenData.Email);
+        StudentDetail? studentAcademic = await _unitOfWork.StudentDetailRepository.GetFirstOrDefault(x => x.Student.Email == tokenData.Email)!;
 
-        UserDetail? userDetails = await _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.User.Email == tokenData.Email);
+        UserDetail? userDetails = await _unitOfWork.UserDetailsRepository.GetFirstOrDefault(ud => ud.User.Email == tokenData.Email)!;
 
         bool isStudentRegistrationComplete = userDetails != null && studentAcademic != null;
 
@@ -83,7 +84,6 @@ public class GlobalService : IGlobalService
 
     public async void SendEmailToAllStudents()
     {
-
         var users = await _unitOfWork.AuthenticationRepository.GetList(ua => ua.RoleId == (int)RoleEnum.Student);
 
         foreach (var user in users)

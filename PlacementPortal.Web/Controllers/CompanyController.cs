@@ -1,8 +1,5 @@
-using System.Runtime.CompilerServices;
-using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc;
 using PlacementPortal.BLL.Constants;
-using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Services;
 using PlacementPortal.DAL.ViewModels;
@@ -43,7 +40,7 @@ public class CompanyController : Controller
   [CustomAuthorize(new string[] { "TPO" })]
   public IActionResult JobListings(int companyId)
   {
-    return View("_JobListingForm");
+    return View("JobListingForm");
   }
 
   [HttpGet]
@@ -65,24 +62,6 @@ public class CompanyController : Controller
   public IActionResult RenderCompaniesList()
   {
     return PartialView("_CompaniesList");
-  }
-
-  [HttpGet]
-  public IActionResult RenderCompanyListMainPage()
-  {
-    return PartialView("_CompaniesListMain");
-  }
-
-  [HttpGet]
-  public IActionResult RenderCompanyProfileForm()
-  {
-    return PartialView("_AddCompanyProfile");
-  }
-
-  [HttpGet]
-  public IActionResult RenderJobListingForm()
-  {
-    return PartialView("_JobListingForm");
   }
 
   [HttpPost]
@@ -115,19 +94,19 @@ public class CompanyController : Controller
     }
   }
 
-  // [HttpPost]
-  // public async Task<IActionResult> AddJobListings(List<CompanyJobListingDTO> jobListings)
-  // {
-  //   try
-  //   {
-  //     OperationStatusViewModel result = await _companyService.AddJobListings(jobListings);
-  //     return Json(new ApiResponseDTO<string>(result.Success, result.Message));
-  //   }
-  //   catch (Exception)
-  //   {
-  //     return Json(ApiResponse.Fail<string>(JobListingConst.FailedToAdd));
-  //   }
-  // }
+  [HttpPost]
+  public async Task<IActionResult> DeleteCompanyProfile(int companyId)
+  {
+    try
+    {
+      OperationStatusViewModel operationStatus = await _companyService.DeleteCompanyProfile(companyId);
+      return Json(new ApiResponseDTO<string>(operationStatus.Success, operationStatus.Message, companyId.ToString()));
+    }
+    catch(Exception)
+    {
+      return Json(ApiResponse.Fail<string>(Consts.CompanyConst.CompanyNotDeleted));
+    }
+  }
 
   [HttpPost]
   public async Task<IActionResult> AddJobListingsEnhanced(JobListingOperationDTO jobListing)

@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
+using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.DAL.ViewModels;
 
@@ -22,9 +23,8 @@ public class JWTService : IJWTService
     }
     public string GenerateJwtToken(string email, string role, int? expiryMinutes = null)
     {
-        var jwtSettings = _configuration.GetSection("JwtSettings");
+        var jwtSettings = _configuration.GetSection(ConfigurationConsts.JWTSection);
 
-        // Use the provided expiry time or fallback to the value from appsettings.json
         int tokenExpiryMinutes = expiryMinutes ?? int.Parse(jwtSettings["TokenExpiryMinutes"] ?? "1440");
 
         var claims = new[]
@@ -42,7 +42,7 @@ public class JWTService : IJWTService
             issuer: jwtSettings["Issuer"],
             audience: jwtSettings["Audience"],
             claims: claims,
-            expires: DateTime.UtcNow.AddMinutes(tokenExpiryMinutes), // Use UTC time for consistency
+            expires: DateTime.UtcNow.AddMinutes(tokenExpiryMinutes),
             signingCredentials: creds
         );
 
@@ -87,6 +87,7 @@ public class JWTService : IJWTService
         }
     }
 
+    // Retrieves Token Data
     public TokenDataDTO GetTokenData()
     {
         var token = _httpContextAccessor.HttpContext.Request.Cookies["AuthToken"];
@@ -109,5 +110,4 @@ public class JWTService : IJWTService
 
         return tokenData;
     }
-
 }

@@ -1,4 +1,3 @@
-using System.Security.Policy;
 using System.Web;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Enums;
@@ -28,7 +27,7 @@ public class AuthenticateService : IAuthenticateService
 
     public async Task<AuthenticationResultViewModel> AuthenticateUser(UserCredentialsDTO userCredentials)
     {
-        AuthenticationResultViewModel result = new() { Message = string.Empty, Token = string.Empty, Role = string.Empty, Email = string.Empty };
+        AuthenticationResultViewModel result = new();
         try
         {
 
@@ -42,12 +41,12 @@ public class AuthenticateService : IAuthenticateService
                 return result;
             }
 
-            string role = user.RoleId switch
+            string role = (RoleEnum)user.RoleId switch
             {
-                1 => "Admin",
-                2 => "TPO",
-                3 => "Student",
-                _ => "Unknown"
+                RoleEnum.Admin => RoleEnum.Admin.ToString(),
+                RoleEnum.TPO => RoleEnum.TPO.ToString(),
+                RoleEnum.Student => RoleEnum.Student.ToString(),
+                _ => RoleConsts.Unknown
             };
 
             string token = _jWTService.GenerateJwtToken(user.Email, role, 1440);
@@ -122,7 +121,6 @@ public class AuthenticateService : IAuthenticateService
         }
 
         return false;
-
     }
 
     public async Task<OperationStatusViewModel> ForgotPasswordPost(string email, string resetUrl)
@@ -136,17 +134,8 @@ public class AuthenticateService : IAuthenticateService
             return result;
         }
 
-        string htmlMessage = $@" 
-                                    <div style='background-color: #0066a7; height: 100px; display: flex;justify-content:center; gap-2;          align-items:center ' class=''> 
-                                    <h2 style='color:white;'>Placement Portal Application</h2> 
-                                    </div> 
-                                    <div class='m-3'> 
-                                    <p>Please click <a href='{HttpUtility.HtmlEncode(resetUrl)}'>here</a> to reset your account Password</p>
-                                    <p>If you encounter any issues or have any questions, please do not hesitate to contact our support team.</p>
-                                    <p><span style='color: orange;'>Important Note:</span> For security reasons, the link will expire in 24 hours. If you did not request a password reset, please ignore this email or contact our support team immediately</p>
-                                    </div>";
-
-        bool emailSent = await emailHelper.SendEmailAsync(email, "Password Reset Request", htmlMessage);
+        string htmlMessage = EmailConsts.GenerateResetUrlHtml(resetUrl);
+        bool emailSent = await emailHelper.SendEmailAsync(email, EmailConsts.PasswordRequestSubject, htmlMessage);
 
         if (emailSent)
         {
@@ -183,25 +172,8 @@ public class AuthenticateService : IAuthenticateService
         result.Success = true;
         result.Message = Consts.UserConst.UserAddSuccess;
 
-        string htmlMessage = @$"
-                            <div style='background-color: #0066a7; height: 100px; display: flex;justify-content:center; gap-2; align-items:center ' class=''>
-                                <img style='height: 80px;'  alt=''>
-                                <h2 style='color:white;'>PLacement Portal Application</h2>
-                            </div>
-                            <div>
-
-                            <div>
-                              <p>Welcome to Placement Portal - :) </p>
-                            </div>
-                            <div class='m-3'>
-                              <h4>Login Details : </h4>
-                            </div>
-                            <div class='m-3 d-flex flex-column'>
-                                <span >Username : {formattedEmail}</span>
-                                <span> Password : {addRegisterStudent.Password}</span>
-                            </div
-                            </div>";
-        await emailHelper.SendEmailAsync(formattedEmail, Consts.UserConst.StudentAddEmailSubject, htmlMessage);
+        string htmlMessage = EmailConsts.GenerateAddUserHtml(formattedEmail, addRegisterStudent.Password ?? "");
+        await emailHelper.SendEmailAsync(formattedEmail, EmailConsts.StudentAddEmailSubject , htmlMessage);
 
         return result;
     }

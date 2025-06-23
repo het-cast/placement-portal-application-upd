@@ -1,5 +1,4 @@
 using System.Linq.Expressions;
-using Microsoft.EntityFrameworkCore.Query;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
@@ -26,7 +25,7 @@ public class ResumeService : IResumeService
 
 
         TokenDataDTO tokenData = _globalService.GetTokenData();
-        Resume? resumeDetails = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email);
+        Resume? resumeDetails = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email)!;
 
         if (resumeDetails == null)
         {
@@ -99,10 +98,14 @@ public class ResumeService : IResumeService
             paginationRequest.PageSize
         );
 
+        int startIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + 1;
+
+        int endIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + resumeDataListing.Count;
+
         return new PaginationDTO<ResumeUploadDTO>
         {
-            StartIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + 1,
-            EndIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + resumeDataListing.Count,
+            StartIndex = resumeDataListing.Count > 0 ? startIndex : 0 ,
+            EndIndex = resumeDataListing.Count > 0 ? endIndex : 0 ,
             CurrentPage = paginationRequest.CurrentPage,
             TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
             Items = resumeDataListing,
@@ -183,25 +186,6 @@ public class ResumeService : IResumeService
         return result;
 
     }
-
-    // public (bool Success, string Message, byte[] FileBytes, string ContentType, string DownloadFileName) DownloadResume(string fileName)
-    // {
-    //     if (string.IsNullOrWhiteSpace(fileName))
-    //         return (false, "Invalid file name.", null!, null!, null!);
-
-    //     string sanitizedPath = fileName.Replace("/", Path.DirectorySeparatorChar.ToString());
-    //     string resumeFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-    //     string fullPath = Path.Combine(resumeFolder, sanitizedPath);
-
-    //     if (!File.Exists(fullPath))
-    //         return (false, "Resume not found.", null!, null!, null!);
-
-    //     byte[] fileBytes = File.ReadAllBytes(fullPath);
-    //     string contentType = "application/octet-stream";
-    //     string downloadFileName = Path.GetFileName(fullPath);
-
-    //     return (true, "Success", fileBytes, contentType, downloadFileName);
-    // }
 }
 
 

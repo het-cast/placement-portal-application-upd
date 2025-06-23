@@ -21,7 +21,7 @@ public class CustomAuthorize : Attribute, IAuthorizationFilter
 
     _redirectUrls = new Dictionary<string, string>();
 
-    // Mapping each role to its corresponding redirect URL
+    // Here mapping each role to the given redirect url
     for (int i = 0; i < roles.Length && i < redirectUrls.Length; i++)
     {
       _redirectUrls[roles[i]] = redirectUrls[i];
@@ -37,7 +37,7 @@ public class CustomAuthorize : Attribute, IAuthorizationFilter
       context.Result = new RedirectToRouteResult(new RouteValueDictionary(new
       {
         controller = "Authentication",
-        action = "Login"
+        action = "Logout"
       }));
       return;
     }
@@ -55,7 +55,6 @@ public class CustomAuthorize : Attribute, IAuthorizationFilter
 
     if (roleClaim == null || !_roles.Contains(roleClaim))
     {
-      // Unauthorized access, redirect to authorization error page
       context.Result = new RedirectToRouteResult(new RouteValueDictionary(new
       {
         controller = "Authentication",
@@ -64,7 +63,6 @@ public class CustomAuthorize : Attribute, IAuthorizationFilter
       return;
     }
 
-    // If a redirection is defined for the role, should redirect
     if (_redirectUrls.TryGetValue(roleClaim, out var redirectUrl))
     {
       if (!string.IsNullOrEmpty(redirectUrl))

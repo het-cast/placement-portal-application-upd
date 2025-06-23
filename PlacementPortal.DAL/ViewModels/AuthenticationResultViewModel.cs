@@ -2,13 +2,13 @@ namespace PlacementPortal.DAL.ViewModels;
 
 public class AuthenticationResultViewModel
 {
-  public bool Success { get ; set ;}
+  public bool Success { get ; set ;} = false;
 
-  public required string Message { get ; set ; }
+  public string Message { get ; set ; } = string.Empty;
+ 
+  public string Token { get ; set ; } = string.Empty;
 
-  public required string Token { get ; set ; }
+  public string Role { get ; set ;} = string.Empty;
 
-  public required string Role { get ; set ;}
-
-  public required string Email { get ; set ; }
+  public string Email { get ; set ; } = string.Empty;
 }

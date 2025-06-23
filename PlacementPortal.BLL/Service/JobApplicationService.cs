@@ -7,6 +7,7 @@ using PlacementPortal.DAL.Models;
 using PlacementPortal.DAL.ViewModels;
 using PlacementPortal.BLL.Constants;
 using LinqKit;
+using Microsoft.AspNetCore.Mvc;
 
 namespace PlacementPortal.BLL.Service;
 
@@ -38,9 +39,8 @@ public class JobApplicationService : IJobApplicationService
             if (jobListingId <= 0)
             {
                 result.Success = false;
-                result.Message = "Invalid job listing ID.";
+                result.Message = Consts.CompanyConst.NoJobListingsFound;
                 return result;
-
             }
 
             TokenDataDTO tokenData = _globalService.GetTokenData();
@@ -48,13 +48,13 @@ public class JobApplicationService : IJobApplicationService
             if (!tokenData.IsTokenPresent)
             {
                 result.Success = false;
-                result.Message = "Session Expired! Log In Again.";
+                result.Message = Consts.GeneralConst.SessionExpired;
                 return result;
             }
 
             bool IsStudentRegistrationComplete = await _globalService.IsStudentRegistrationComplete();
 
-            Resume? resume = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email);
+            Resume? resume = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email)!;
 
             if (!IsStudentRegistrationComplete || resume == null)
             {
@@ -62,7 +62,7 @@ public class JobApplicationService : IJobApplicationService
             }
 
             CompanyJobListing? jobListing = await _unitOfWork.CompanyJobListingRepository
-                                                             .GetFirstOrDefaultInclude(jl => jl.Id == jobListingId, jl => jl.CompanyVisit)!;
+                                                             .GetFirstOrDefaultInclude(jl => jl.Id == jobListingId, jl => jl.CompanyVisit!);
             if (jobListing == null)
             {
                 result.Success = false;
@@ -71,6 +71,7 @@ public class JobApplicationService : IJobApplicationService
             }
 
             StudentDetail? student = await _unitOfWork.StudentDetailRepository.GetFirstOrDefault(s => s.Student.Email == tokenData.Email)!;
+
             if (student == null)
             {
                 result.Success = false;
@@ -78,7 +79,7 @@ public class JobApplicationService : IJobApplicationService
                 return result;
             }
 
-            if (student.Cgpa < jobListing.CompanyVisit.MinCgpaRequired || student.PendingBacklog > jobListing.CompanyVisit.MaxBacklogsAllowed)
+            if ((jobListing.CompanyVisit != null && student.Cgpa < jobListing.CompanyVisit.MinCgpaRequired) || (jobListing.CompanyVisit != null && student.PendingBacklog > jobListing.CompanyVisit.MaxBacklogsAllowed))
             {
                 result.Success = false;
                 result.Message = Consts.StudentConst.EligibilityCriteriaNotMet;
@@ -215,9 +216,12 @@ public class JobApplicationService : IJobApplicationService
                 MinPackageOffered = app.CompanyListing.MinimumSalary ?? 0,
                 MaxPackageOffered = app.CompanyListing.MaximumSalary ?? 0,
                 JobDomain = app.CompanyListing.JobDomain!,
-                JobProfile = app.CompanyListing.JobProfile,
+                JobProfile = app.CompanyListing.JobProfile ?? "",
                 CompanyName = app.CompanyListing.Company.Name
             }).ToList();
+
+            int startIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + 1;
+            int endIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + dtoList.Count;
 
             return new PaginationDTO<StudentJobApplicationDTO>
             {
@@ -226,11 +230,11 @@ public class JobApplicationService : IJobApplicationService
                 TotalRecords = totalCount,
                 PageSize = paginationRequest.PageSize,
                 CurrentPage = paginationRequest.CurrentPage,
-                StartIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + 1,
-                EndIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + dtoList.Count
+                StartIndex = dtoList.Count > 0 ? startIndex : 0,
+                EndIndex = dtoList.Count > 0 ? endIndex : 0
             };
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             return new PaginationDTO<StudentJobApplicationDTO>
             {
@@ -257,7 +261,7 @@ public class JobApplicationService : IJobApplicationService
 
         if (!string.IsNullOrEmpty(paginationRequest.SearchFilter))
         {
-            string keyword = paginationRequest.SearchFilter.ToLower();
+            string keyword = paginationRequest.SearchFilter.ToLower().Trim();
             whereExpression = whereExpression.And(j =>
                 j.CompanyListing.Company.Name.ToLower().Contains(keyword) ||
                 j.CompanyListing.JobProfile!.ToLower().Contains(keyword) ||
@@ -276,8 +280,8 @@ public class JobApplicationService : IJobApplicationService
             {
                 FilterConst.IdSort => j => j.Id,
                 FilterConst.CompanyNameSort => j => j.CompanyListing.Company.Name,
-                FilterConst.MinPackageSort => j => j.CompanyListing.MinimumSalary,
-                FilterConst.MaxPackageSort => j => j.CompanyListing.MaximumSalary,
+                FilterConst.MinPackageSort => j => j.CompanyListing.MinimumSalary ?? j.Id,
+                FilterConst.MaxPackageSort => j => j.CompanyListing.MaximumSalary ?? j.Id,
                 FilterConst.CreatedAtSort => j => j.CreatedAt,
                 _ => j => j.Id
             };
@@ -293,11 +297,11 @@ public class JobApplicationService : IJobApplicationService
                 ApplicationId = j.Id,
                 ApplyStatus = j.ApplyStatus,
                 CompanyName = j.CompanyListing.Company.Name,
-                JobDomain = j.CompanyListing.JobDomain,
+                JobDomain = j.CompanyListing.JobDomain ?? "",
                 JobListingId = j.CompanyListingId,
-                JobProfile = j.CompanyListing.JobProfile,
-                MaxPackageOffered = (decimal)j.CompanyListing.MaximumSalary,
-                MinPackageOffered = (decimal)j.CompanyListing.MinimumSalary,
+                JobProfile = j.CompanyListing.JobProfile ?? "",
+                MaxPackageOffered = j.CompanyListing.MaximumSalary ?? 0m,
+                MinPackageOffered = j.CompanyListing.MinimumSalary ?? 0m,
                 StudentId = j.StudentId,
             },
             orderBy,
@@ -307,13 +311,16 @@ public class JobApplicationService : IJobApplicationService
             paginationRequest.PageSize
         );
 
+        int startIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + 1;
+        int endIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + studentJobs.Count;
+
         return new PaginationDTO<StudentJobApplicationDTO>
         {
             CurrentPage = paginationRequest.CurrentPage,
             TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
             PageSize = paginationRequest.PageSize,
-            StartIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + 1,
-            EndIndex = (paginationRequest.CurrentPage - 1) * paginationRequest.PageSize + studentJobs.Count,
+            StartIndex = studentJobs.Count > 0 ? startIndex : 0,
+            EndIndex = studentJobs.Count > 0 ? endIndex : 0,
             Items = studentJobs,
             TotalRecords = totalCount
         };
@@ -329,11 +336,15 @@ public class JobApplicationService : IJobApplicationService
 
             if (!string.IsNullOrEmpty(paginationRequest.SearchFilter))
             {
-                string keyword = paginationRequest.SearchFilter.ToLower();
+                string keyword = paginationRequest.SearchFilter.ToLower().Trim();
                 whereExpression = whereExpression.And(j =>
                     j.CompanyListing.Company.Name.ToLower().Contains(keyword) ||
-                    j.CompanyListing.JobProfile!.ToLower().Contains(keyword) ||
-                    j.CompanyListing.JobDomain!.ToLower().Contains(keyword)
+                    (j.CompanyListing.JobProfile != null && j.CompanyListing.JobProfile.ToLower().Contains(keyword)) ||
+                    (j.CompanyListing.JobDomain != null && j.CompanyListing.JobDomain.ToLower().Contains(keyword)) ||
+                    j.Student.Email.ToLower().Contains(keyword) ||
+                    j.Student.UserDetails.Any(ud => ud.UserId == j.StudentId && 
+                                                    ud.FirstName != null && 
+                                                    ud.FirstName.ToLower().Contains(keyword))
                 );
             }
 
@@ -355,8 +366,8 @@ public class JobApplicationService : IJobApplicationService
                     FilterConst.IdSort => j => j.Id,
                     FilterConst.StudentIdSort => j => j.StudentId,
                     FilterConst.CompanyNameSort => j => j.CompanyListing.Company.Name,
-                    FilterConst.MinPackageSort => j => j.CompanyListing.MinimumSalary,
-                    FilterConst.MaxPackageSort => j => j.CompanyListing.MaximumSalary,
+                    FilterConst.MinPackageSort => j => j.CompanyListing.MinimumSalary ?? j.Id,
+                    FilterConst.MaxPackageSort => j => j.CompanyListing.MaximumSalary ?? j.Id,
                     FilterConst.CreatedAtSort => j => j.CreatedAt,
                     _ => j => j.Id
                 };
@@ -381,7 +392,7 @@ public class JobApplicationService : IJobApplicationService
                                                     MaxPackageOffered = j.CompanyListing.MaximumSalary ?? 0,
                                                     StudentName = j.Student.UserDetails
                                                     .Select(sd => $"{sd.FirstName} {sd.MiddleName} {sd.LastName}".Trim())
-                                                    .FirstOrDefault() ?? "N/A"
+                                                    .FirstOrDefault() ?? Consts.GeneralConst.NotAvailable
                                                 },
                                                 orderBy,
                                                 orderThenBy,
@@ -442,7 +453,7 @@ public class JobApplicationService : IJobApplicationService
                 sd => sd.BranchNavigation
             );
 
-            Resume? resume = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.StudentId == application.StudentId);
+            Resume? resume = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.StudentId == application.StudentId)!;
 
             JobApplicationDataDTO applicationData = new JobApplicationDataDTO
             {
@@ -453,16 +464,16 @@ public class JobApplicationService : IJobApplicationService
                 ApplyStatus = application.ApplyStatus,
                 MinPackageOffered = application.CompanyListing.MinimumSalary ?? 0,
                 MaxPackageOffered = application.CompanyListing.MaximumSalary ?? 0,
-                JobProfile = application.CompanyListing.JobProfile ?? "N/A",
-                JobDomain = application.CompanyListing.JobDomain ?? "N/A",
-                CompanyName = application.CompanyListing.Company?.Name ?? "N/A",
+                JobProfile = application.CompanyListing.JobProfile ?? Consts.GeneralConst.NotAvailable,
+                JobDomain = application.CompanyListing.JobDomain ?? Consts.GeneralConst.NotAvailable,
+                CompanyName = application.CompanyListing.Company?.Name ?? Consts.GeneralConst.NotAvailable,
                 StudentName = application.Student.UserDetails
                             .Select(ud => $"{ud.FirstName} {ud.MiddleName} {ud.LastName}".Trim())
-                            .FirstOrDefault() ?? "N/A",
+                            .FirstOrDefault() ?? Consts.GeneralConst.NotAvailable,
                 ResumePath = resume?.ResumeFileUrl,
                 ResumeFileName = resume?.ResumeName,
-                StudentEmail = application.Student?.Email ?? "N/A",
-                StudentDepartment = studentDetails?.BranchNavigation?.Name ?? "N/A"
+                StudentEmail = application.Student?.Email ?? Consts.GeneralConst.NotAvailable,
+                StudentDepartment = studentDetails?.BranchNavigation?.Name ?? Consts.GeneralConst.NotAvailable
             };
 
             return applicationData;
@@ -472,4 +483,42 @@ public class JobApplicationService : IJobApplicationService
             return null;
         }
     }
+
+    public async Task<OperationStatusViewModel> UpdateApplicationStatus(int applicationId, int applyStatus)
+    {
+        OperationStatusViewModel result = new();
+
+        try{
+
+            TokenDataDTO tokenData = _globalService.GetTokenData();
+
+            UserAccount userAccount = await _unitOfWork.AuthenticationRepository.GetFirstOrDefault(ua => ua.Email == tokenData.Email)!; 
+
+            JobApplication jobApplication = await _unitOfWork.JobApplicationRepository.GetFirstOrDefault(j => j.Id == applicationId)!;
+
+            if(jobApplication == null){
+                result.Message = Consts.JobApplicationConst.JobApplicationNotFound;
+                return result;
+            }
+
+            jobApplication.ApplyStatus = applyStatus;
+            jobApplication.ModifiedAt = DateTime.Now;
+            jobApplication.ModifiedBy = userAccount.Id;
+
+            GenericReturnDTO genericReturn = _unitOfWork.JobApplicationRepository.Update(jobApplication);
+
+            await _unitOfWork.SaveChangesAsync();
+
+            result.Success = Consts.GeneralConst.StatusSuccess;
+            result.Message = Consts.JobApplicationConst.JobApplicationUpdateSuccessfully;
+
+            return result;
+        }
+        catch(Exception){
+            result.Message = Consts.JobApplicationConst.JobApplicationNotUpdated;
+
+            return result;
+        }
+    }
+
 }

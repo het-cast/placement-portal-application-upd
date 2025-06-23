@@ -23,7 +23,7 @@ public class StudentController : Controller
     _resumeService = resumeService;
   }
 
-  [CustomAuthorize(new string[] { "Student", "TPO" }, "/Student/Student", "/Company/Company")]
+  [CustomAuthorize(new string[] {"Admin",  "Student", "TPO" },"/Dashboard/Dashboard", "/Student/Student", "/Company/Company")]
   [HttpGet]
   public IActionResult Student()
   {
@@ -136,7 +136,7 @@ public class StudentController : Controller
   [HttpGet]
   public IActionResult UpdateStudentDetails()
   {
-    return PartialView("RegisterStudent");
+    return PartialView("_RegisterStudent");
   }
 
   [HttpPost]

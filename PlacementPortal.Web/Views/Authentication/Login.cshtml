@@ -14,10 +14,10 @@
         <div class="mb-3">
           <label for="email" class="form-label">Email address</label>
           <div class="input-group ">
-            <input id="loginEmailInput" type="email" asp-for="Email" class="border form-control" placeholder="Email" aria-label="Username"
-              aria-describedby="basic-addon1" id="inputEmail" />
+            <input id="loginEmailInput" type="email" asp-for="Email" class="border form-control" placeholder="Email"
+              aria-label="Username" aria-describedby="basic-addon1" id="inputEmail" />
           </div>
-            <span class="text-danger" asp-validation-for="Email"></span>
+          <span class="text-danger" asp-validation-for="Email"></span>
         </div>
 
         <div class="mb-3 position-relative">
@@ -29,7 +29,7 @@
               <i class="fa fa-eye trailing fa fw pe-auto" id="PasswordToggle"></i>
             </span>
           </div>
-              <span class="text-danger" asp-validation-for="Password"></span>
+          <span class="text-danger" asp-validation-for="Password"></span>
         </div>
 
 
@@ -45,7 +45,7 @@
         </div>
 
         <div class="mt-3 text-center">
-          <small><a id="forgotPasswordLink"  class="text-decoration-none text-black">Forgot Password ?</a></small>
+          <small><a id="forgotPasswordLink" class="text-decoration-none text-black">Forgot Password ?</a></small>
         </div>
       </form>
     </div>
@@ -62,31 +62,31 @@
     });
   </script>
   <script>
-        $(document).ready(function () {
-            // Success Message
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <text>toastr.success("@TempData["SuccessMessage"]");</text>
-        }
+    $(document).ready(function () {
+      // Success Message
+    @if (TempData["SuccessMessage"] != null)
+    {
+      <text>toastr.success("@TempData["SuccessMessage"]");</text>
+    }
 
-                // Error Message
-        @if (TempData["ErrorMessage"] != null)
-        {
-            <text>toastr.error("@TempData["ErrorMessage"]");</text>
-        }
+        // Error Message
+    @if (TempData["ErrorMessage"] != null)
+    {
+      <text>toastr.error("@TempData["ErrorMessage"]");</text>
+    }
 
-                // Info Message
-        @if (TempData["InfoMessage"] != null)
-        {
-            <text>toastr.info("@TempData["InfoMessage"]");</text>
-        }
+        // Info Message
+    @if (TempData["InfoMessage"] != null)
+    {
+      <text>toastr.info("@TempData["InfoMessage"]");</text>
+    }
 
-                // Warning Message
-        @if (TempData["WarningMessage"] != null)
-        {
-            <text>toastr.warning("@TempData["WarningMessage"]");</text>
-        }
-        });
-    </script>
-  <script src="~/js/Authentication.js"></script>
+        // Warning Message
+    @if (TempData["WarningMessage"] != null)
+    {
+      <text>toastr.warning("@TempData["WarningMessage"]");</text>
+    }
+          });
+  </script>
+  <script src="~/js/authentication.js"></script>
 }

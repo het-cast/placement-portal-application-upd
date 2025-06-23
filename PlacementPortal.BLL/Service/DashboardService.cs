@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using PlacementPortal.BLL.Constants;
+using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.DAL.Models;
@@ -14,6 +15,24 @@ public class DashboardService : IDashboardService
     public DashboardService(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
+    }
+
+    public async Task<AdminDashboardDTO> GetAdminDashboardDetails(string dateSelect)
+    {
+        try{
+            int totalStudents = await TotalStudentsRegistered(dateSelect);
+
+            int totalTPOs = await TotalTPORegistered(dateSelect);
+
+            return new AdminDashboardDTO{
+                TotalActiveStudents = totalStudents,
+                TotalActiveTPOs = totalTPOs
+            };
+        }
+        catch(Exception Ex)
+        {
+            return new AdminDashboardDTO();        
+        }
     }
 
     public async Task<TPODashboardDTO> GetTPODashboardDetails(string dateSelect)
@@ -99,7 +118,7 @@ public class DashboardService : IDashboardService
         {
             FilterConst.Last7Days => ja => ja.CreatedAt >= today.AddDays(-7),
             FilterConst.CurrentMonth => ja => ja.CreatedAt.Year >= today.Year && ja.CreatedAt.Month == today.Month,
-            FilterConst.PreviousMonth => ja =>
+            FilterConst.PreviousMonth => ja =>  ja.IsDeleted == false &&
                                            ja.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                                            ja.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
             FilterConst.CurrentYear => ja => ja.CreatedAt.Year >= today.Year,
@@ -118,7 +137,7 @@ public class DashboardService : IDashboardService
         {
             FilterConst.Last7Days => cp => cp.IsDeleted == false && cp.CreatedAt >= today.AddDays(-7),
             FilterConst.CurrentMonth => cp => cp.IsDeleted == false && cp.CreatedAt.Year >= today.Year && cp.CreatedAt.Month == today.Month,
-            FilterConst.PreviousMonth => cp =>
+            FilterConst.PreviousMonth => cp =>cp.IsDeleted == false &&
                                            cp.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                                            cp.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
             FilterConst.CurrentYear => cp => cp.IsDeleted == false && cp.CreatedAt.Year >= today.Year,
@@ -133,8 +152,67 @@ public class DashboardService : IDashboardService
     {
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
 
-        Expression<Func<CompanyJobListing, bool>> countQuery = jl => (jl.CompanyVisit.ApplicationEndDate >= today || jl.CompanyVisit.ApplicationStartDate >= today) && jl.IsDeleted == false;
+        Expression<Func<CompanyJobListing, bool>> countQuery = jl => ((jl.CompanyVisit != null && jl.CompanyVisit.ApplicationEndDate >= today) || (jl.CompanyVisit != null && jl.CompanyVisit.ApplicationStartDate >= today)) && jl.IsDeleted == false;
 
         return await _unitOfWork.CompanyJobListingRepository.Count(countQuery);
     }
+
+    public async Task<int> TotalStudentsRegistered(string dateSelect)
+    {
+        DateTime today = DateTime.Today;
+
+        Expression<Func<UserAccount, bool>> countQuery = dateSelect switch
+        {
+            FilterConst.Last7Days => ua => ua.RoleId == (int)RoleEnum.Student && ua.CreatedAt >= today.AddDays(-7),
+            FilterConst.CurrentMonth => ua => ua.RoleId == (int)RoleEnum.Student &&  ua.CreatedAt.Year == today.Year && ua.CreatedAt.Month == today.Month,
+            FilterConst.PreviousMonth => ua => ua.RoleId == (int)RoleEnum.Student &&
+                ua.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
+                ua.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
+            FilterConst.CurrentYear => ua => ua.RoleId == (int)RoleEnum.Student && ua.CreatedAt.Year == today.Year,
+            FilterConst.All or null or "" => ua => true,
+            _ => throw new Exception(CustomExceptionConst.InvalidFilter)
+        };
+
+        return await _unitOfWork.AuthenticationRepository.Count(countQuery);
+    }
+
+    public async Task<int> TotalTPORegistered(string dateSelect)
+    {
+        DateTime today = DateTime.Today;
+
+        Expression<Func<UserAccount, bool>> countQuery = dateSelect switch
+        {
+            FilterConst.Last7Days => ua => ua.RoleId == (int)RoleEnum.TPO && ua.CreatedAt >= today.AddDays(-7),
+            FilterConst.CurrentMonth => ua => ua.RoleId == (int)RoleEnum.TPO &&  ua.CreatedAt.Year == today.Year && ua.CreatedAt.Month == today.Month,
+            FilterConst.PreviousMonth => ua => ua.RoleId == (int)RoleEnum.TPO &&
+                ua.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
+                ua.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
+            FilterConst.CurrentYear => ua => ua.RoleId == (int)RoleEnum.TPO && ua.CreatedAt.Year == today.Year,
+            FilterConst.All or null or "" => ua => true,
+            _ => throw new Exception(CustomExceptionConst.InvalidFilter)
+        };
+
+        return await _unitOfWork.AuthenticationRepository.Count(countQuery);
+    }
+
+    public async Task<int> TotalAdminsRegistered(string dateSelect)
+    {
+        DateTime today = DateTime.Today;
+
+        Expression<Func<UserAccount, bool>> countQuery = dateSelect switch
+        {
+            FilterConst.Last7Days => ua => ua.RoleId == (int)RoleEnum.Admin && ua.CreatedAt >= today.AddDays(-7),
+            FilterConst.CurrentMonth => ua => ua.RoleId == (int)RoleEnum.Admin &&  ua.CreatedAt.Year == today.Year && ua.CreatedAt.Month == today.Month,
+            FilterConst.PreviousMonth => ua => ua.RoleId == (int)RoleEnum.Admin &&
+                ua.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
+                ua.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
+            FilterConst.CurrentYear => ua => ua.RoleId == (int)RoleEnum.Admin && ua.CreatedAt.Year == today.Year,
+            FilterConst.All or null or "" => ua => true,
+            _ => throw new Exception(CustomExceptionConst.InvalidFilter)
+        };
+
+        return await _unitOfWork.AuthenticationRepository.Count(countQuery);
+    }
+
+
 }

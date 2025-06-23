@@ -1,6 +1,6 @@
+@using PlacementPortal.BLL.Enums
 @model PlacementPortal.DAL.ViewModels.JobApplicationDataDTO;
 
-<!-- Student Info -->
 <div class="mb-4">
   <h6 class="text-primary fw-bold">Student Information</h6>
   <div class="row">
@@ -12,7 +12,6 @@
   </div>
 </div>
 
-<!-- Job Info -->
 <div class="mb-4">
   <h6 class="text-success fw-bold">Job Information</h6>
   <div class="row">
@@ -23,7 +22,6 @@
   </div>
 </div>
 
-<!-- Application Info -->
 <div class="mb-4">
   <h6 class="text-warning fw-bold">Application Details</h6>
   <div class="row">
@@ -31,26 +29,25 @@
     <div class="col-md-6"><strong>Last Updated:</strong> @Model.ModifiedDate.ToString()</div>
     <div class="col-md-6">
       <strong>Status:</strong>
-      <span class="badge bg-info">In Progress</span>
+      <span class="" style="color: #8c56c2;">@Enum.GetName(typeof(JobApplicationEnum), Model.ApplyStatus)</span>
     </div>
   </div>
 </div>
 
-<!-- Documents -->
 <div class="mb-4">
   <h6 class="text-secondary fw-bold">Documents</h6>
   <div class="row">
     <div class="col-md-6"><strong>Resume:</strong>
-      <a href="@Url.Action("DownloadResume", "Resume", new { fileName = Model.ResumePath })"
-        class="btn btn-sm btn-outline-primary">
+      <a style="color: #764ba2; border: 1px solid #764ba2;" href="@Url.Action("DownloadResume", "Resume", new { fileName = Model.ResumePath })"
+        class="btn btn-sm btn-outline-primary text-decoration-none">
         Download Resume
       </a>
 
     </div>
     <div class="col-md-6"><strong>Resume Preview : </strong>
-      <a target="_blank"
+      <a style="color: #764ba2;" class="text-decoration-none" target="_blank"
         href="@Url.Action("PreviewResume", "Resume", new { fileName = Uri.EscapeDataString(Model.ResumePath) })">
-        Preview
+        See Preview
       </a>
       @* <embed src="@Url.Action("PreviewResume", "JobApplication", new { fileName = Model.ResumePath })"
         type="application/pdf" width="100%" height="600px" /> *@

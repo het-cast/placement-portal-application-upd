@@ -3,7 +3,7 @@ $(document).ready(function () {
 });
 
 let searchFilterJobApp = $("#searchFilterJobApp").val();
-let pageSizeJobApp = 1;
+let pageSizeJobApp = 5;
 let pageNumberJobApp = 1;
 let sortColumnJobApp;
 let sortOrderJobApp;
@@ -48,16 +48,32 @@ $(document).on("click", ".sort-order-jobappstudent", function () {
   sortColumnJobApp = $(this).attr("data-sortcolumn");
   console.log(`The Sort column is ${sortOrderJobApp}`);
   GetJobApplications();
-})
+});
 
 $(document).on("click", "#clearFiltersJobApp", function () {
   searchFilterJobApp = "";
   statusFilterJobApp = "";
   $("#searchFilterJobApp").val("");
-  $("#jobApplicationStatus").val("")
+  $("#jobApplicationStatus").val("");
   GetJobApplications();
-  // GetApplicationDetails(jobApplicationId);
 });
+
+$(document).on("click", ".application-status-edit", async function(){
+  const jobApplicationId = $(this).attr("data-applicationid");
+  console.log(`This edit thing was clicked`)
+  const data = await RetrieveApplicationDetails(jobApplicationId);
+  console.log(data);
+  $("#jobAppUpdateSubmit").attr("data-applicationid", jobApplicationId);
+  const applyStatus = data.applyStatus;
+  $("#jobApplicationStatusEdit").val(applyStatus);
+})
+
+$(document).on("click", "#jobAppUpdateSubmit", function(e){
+  e.preventDefault();
+  const jobApplicationId = $(this).attr("data-applicationid");
+  const applyStatus = $("#jobApplicationStatusEdit").val();
+  UpdateJobApplication(jobApplicationId, applyStatus)
+})
 
 function GetJobApplications() {
   $.ajax({
@@ -67,9 +83,9 @@ function GetJobApplications() {
       CurrentPage: pageNumberJobApp,
       PageSize: pageSizeJobApp,
       SearchFilter: searchFilterJobApp,
-      SortColumn : sortColumnJobApp,
-      SortOrder : sortOrderJobApp,
-      StatusFilter : statusFilterJobApp
+      SortColumn: sortColumnJobApp,
+      SortOrder: sortOrderJobApp,
+      StatusFilter: statusFilterJobApp,
     },
     success: function (response) {
       $("#allApplicationsContainer").html(response);
@@ -91,6 +107,54 @@ function GetApplicationDetails(jobApplicationId) {
     },
     success: function (response) {
       $("#applicationViewContainer").html(response);
+    },
+    error: function (xhr, status, error) {
+      console.warn(status);
+      console.warn(xhr);
+      console.warn(error);
+    },
+  });
+}
+
+function GetApplicationDetailsJson(jobApplicationId) {
+  return new Promise((resolve, reject) => {
+    $.ajax({
+      url: "/JobApplication/GetJobApplicationDetailsJson",
+      type: "Get",
+      data: {
+        applicationId: jobApplicationId,
+      },
+      success: function (data) {
+        resolve(data);
+      },
+      error: function (xhr, status, error) {
+        reject(0);
+      },
+    });
+  });
+}
+
+async function RetrieveApplicationDetails(jobApplicationId) {
+  const jsonData = await GetApplicationDetailsJson(jobApplicationId);
+  return jsonData.data;
+}
+
+function UpdateJobApplication(applicationId, applyStatus) {
+  $.ajax({
+    url: "/JobApplication/UpdateJobApplicationStatus",
+    type: "POST",
+    data: {
+      applicationId,
+      applyStatus
+    },
+    success: function (response) {
+      if(response.success){
+        toastr.success(response.message);
+        GetJobApplications();
+      }
+      else{
+        toatr.error(response.message)
+      }
     },
     error: function (xhr, status, error) {
       console.warn(status);

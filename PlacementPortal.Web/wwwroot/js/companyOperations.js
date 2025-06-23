@@ -63,14 +63,8 @@ const jobListingFormTemplate = `
                     </div>
 `;
 
-// window.addEventListener("hashchange", function () {
-//   location.reload();
-// });
-
-// This function checks the has from the url and redirects to that page if present;
-
 $(document).ready(async function () {
-  GetCompaniesListMain();
+  // GetCompaniesListMain();
 });
 
 $(document).on("click", ".delete-job-profile", function () {
@@ -103,14 +97,12 @@ $(document).on("click", "#saveJobProfiles", function (e) {
   let isValid = true;
   const jobListings = [];
 
-  // const companyId = 1;
   const companyId = GetCompanyId;
   const applicationStartDate = $("#applicationStartDate").val();
   const applicationEndDate = $("#applicationEndDate").val();
   const minCgpaRequired = parseFloat($("#minimumCGPAReq").val());
   const maxBacklogsAllowed = parseInt($("#maximumBacksAllowed").val());
 
-  // Validating general form fields
   if (
     !applicationStartDate ||
     !applicationEndDate ||
@@ -132,10 +124,8 @@ $(document).on("click", "#saveJobProfiles", function (e) {
     const salaryUnit = $row.find("input[name='salaryUnit']").val().trim();
     const positionId = $row.data("position-id") || 0;
 
-    // removing all the prev styles
     $row.find("input, select").removeClass("is-invalid");
 
-    // Initial Validations (Then I will change later)
     if (
       !jobProfile ||
       !jobDomain ||
@@ -225,23 +215,29 @@ $(document).on("click", "#updateCompanyProfileSubmit", function (e) {
   }
 });
 
+
+$(document).on("click", ".delete-job-profile", function(){
+  const companyId = $(this).attr("data-companyid");
+  console.log(companyId)
+  DeleteComapnyProfile(companyId)
+})
+
 $(document).on("click", "#updateCompanyJobListings", async function (e) {
-  e.preventDefault()
+  e.preventDefault();
   let companyEncryptedId = "";
   const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
   CompanyProfileAddedId = companyIdToBeUpdated;
   $.ajax({
     url: "/Company/GetCompanyId",
     type: "GET",
-    data: {companyId : companyIdToBeUpdated},
+    data: { companyId: companyIdToBeUpdated },
     success: function (response) {
       if (response.success) {
-        console.log(response.data)
+        console.log(response.data);
         debugger;
         companyEncryptedId = response.data;
         window.location.href = `/Company/JobListings?updateListings=${true}&companyId=${companyEncryptedId}`;
       } else {
-        
       }
     },
     error: function (xhr, status, error) {
@@ -253,6 +249,27 @@ $(document).on("click", "#updateCompanyJobListings", async function (e) {
 async function RenderJobListingFormWithData(companyIdToBeUpdated) {
   const data = await GetJobListingByCompanyData(companyIdToBeUpdated);
   await UpdateListingsFormWithData(data);
+}
+
+function DeleteComapnyProfile(companyId) {
+  $.ajax({
+    url: "/Company/DeleteCompanyProfile",
+    method: "POST",
+    data: {companyId : companyId},
+    success: function (response) {
+      console.log(response)
+      if (response.success) {
+        toastr.success(response.message)
+
+        GetCompaniesList();
+      } else {
+        toastr.error(response.message);
+      }
+    },
+    error: function () {
+      toastr.error("Company Profile not deleted successfully");
+    },
+  });
 }
 
 function AddJobProfiles(JobProfileData) {
@@ -281,7 +298,6 @@ function UpdateJobProfiles(JobProfileData) {
     success: function (response) {
       if (response.success) {
         toastr.success("Job listings Updated successfully.");
-        // ResetStorageandRenderInitialView();
       } else {
         toastr.error(response.message || "Failed to save listings.");
       }
@@ -327,7 +343,7 @@ function UpdateCompanyProfileDetails(companyProfileFormData) {
     processData: false,
     contentType: false,
     success: function (response) {
-      console.log(response)
+      console.log(response);
       if (response.success) {
         toastr.success(response.message);
       } else {
@@ -369,7 +385,7 @@ function RenderCompanyProfileForm() {
     },
   });
 }
-  
+
 function RenderUpdateCompanyProfileForm(companyId) {
   $.ajax({
     url: "/Company/RenderUpdateCompanyProfile",

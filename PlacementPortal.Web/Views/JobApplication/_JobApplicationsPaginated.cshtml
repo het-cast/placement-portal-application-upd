@@ -3,7 +3,7 @@
 @using PlacementPortal.DAL.ViewModels
 @model PlacementPortal.DAL.ViewModels.PaginationDTO<StudentJobApplicationDTO>;
 
-@if (Model.Items?.Count <= 0)
+@if (Model.Items == null || Model.Items?.Count <= 0)
 {
   <div class="d-flex justify-content-center align-items-center fs-3 fw-bold"
     style="background-color: #eae6f9; color: #5f4dbf;">
@@ -54,13 +54,22 @@ else
               <td>@application.StudentName</td>
               <td>@application.CompanyName</td>
               <td>@application.JobProfile</td>
-              <td><span class="badge bg-success">
+              <td>
+                <span class="badge 
+                    @(application.ApplyStatus == (int)JobApplicationEnum.Hired ? "bg-success" :
+                      application.ApplyStatus == (int)JobApplicationEnum.InProgress ? "bg-warning text-dark" :
+                      application.ApplyStatus == (int)JobApplicationEnum.Rejected ? "bg-danger" :
+                      "bg-secondary")">
                   @((JobApplicationEnum)application.ApplyStatus)
                 </span></td>
               <td>@application.AppliedDate.ToString()</td>
               <td>@application.MinPackageOffered - @application.MaxPackageOffered LPA</td>
               <td>
-                <button class="btn btn-outline-primary btn-sm application-view"
+                <button type="button" class="btn btn-sm application-status-edit" style="color: #764ba2; border: 1px solid #764ba2;"
+                  data-applicationid="@application.ApplicationId" data-bs-toggle="modal" data-bs-target="#editApplicationStatusModal">
+                    <i class="fa-solid fa-pencil"></i>
+                </button>
+                <button class="btn btn-sm application-view" style="color: #764ba2; border: 1px solid #764ba2;"
                   data-applicationid="@application.ApplicationId" data-bs-toggle="modal"
                   data-bs-target="#viewJobApplicationModal">View</button>
               </td>

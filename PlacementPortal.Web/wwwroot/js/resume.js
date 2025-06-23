@@ -15,20 +15,17 @@ $(document).on("keyup", "#searchFilterResumeList", function (e) {
   GetResumesPaginated();
 });
 
-// Item Size Dropdown
 $(document).on("change", "#pageSizeResumeList", function () {
   pageNumberResumeList = 1;
   pageSizeResumeList = $(this).val();
   GetResumesPaginated();
 });
 
-// Next Page Button in Pagination
 $(document).on("click", "#nextResumeList", function () {
   pageNumberResumeList = pageNumberResumeList + 1;
   GetResumesPaginated();
 });
 
-// Previous Page Button in Pagination
 $(document).on("click", "#previousResumeList", function () {
   pageNumberResumeList = pageNumberResumeList - 1;
   GetJobApplicationsByStudent();
@@ -37,7 +34,6 @@ $(document).on("click", "#previousResumeList", function () {
 $(document).on("click", ".sort-order-resume", function () {
   sortOrderResumeList = $(this).attr("data-sortorder");
   sortColumnResumeList = $(this).attr("data-sortcolumn");
-  // console.log(`The Sort column is ${sortOrderJobApplication}`);
   console.log(`It is being clicked`)
   GetResumesPaginated();
 })

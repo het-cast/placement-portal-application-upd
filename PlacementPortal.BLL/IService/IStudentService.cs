@@ -21,4 +21,6 @@ public interface IStudentService
     Task<StudentViewModel> GetCompleteStudentDetails();
 
     Task<GenericReturnDTO> AddResume(ResumeUploadDTO resumeUpload);
+
+    Task<List<UserCredentialsDTO>> GetStudentsList();
 }

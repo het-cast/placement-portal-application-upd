@@ -9,5 +9,9 @@ public class GeneralConst
 
     public const string NoApplicationsFound = "No Applications Found to show here";
 
+    public const string NoCompaniesFound = "No Companies Found";
+
+    public const string NoJobListingsFound = "No Job Listings Found";
+
     public const string UserNotFound = "User does not exist";
 }

@@ -29,8 +29,8 @@ public class AuthenticationController : Controller
     {
         try
         {
-            string rememberMe = Request.Cookies["RememberMe"];
-            string authToken = Request.Cookies["AuthToken"];
+            string rememberMe = Request.Cookies["RememberMe"]!;
+            string authToken = Request.Cookies["AuthToken"]!;
 
             if (!string.IsNullOrEmpty(rememberMe) && !string.IsNullOrEmpty(authToken))
             {
@@ -40,7 +40,7 @@ public class AuthenticationController : Controller
                     return View();
                 }
 
-                return RedirectToAction("Student", "Student");
+                return RedirectToAction("Dashboard", "Dashboard");
             }
 
             return View();
@@ -64,7 +64,7 @@ public class AuthenticationController : Controller
         try
         {
             OperationStatusViewModel? result = await _authenticateService.AddStudentCredentials(addRegisterStudent);
-            return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message!, Url.Action("Dashboard","Dashboard")));
         }
         catch (Exception)
         {
@@ -126,7 +126,7 @@ public class AuthenticationController : Controller
                     Response.Cookies.Delete("RememberMe");
                 }
 
-                return Json(new {success = result.Success, message =result.Message, redirectToUrl = Url.Action("Student", "Student")});
+                return Json(new {success = result.Success, message =result.Message, redirectToUrl = Url.Action("Dashboard", "Dashboard")});
             }
 
             return Json(new ApiResponseDTO<string>(result.Success, result.Message));

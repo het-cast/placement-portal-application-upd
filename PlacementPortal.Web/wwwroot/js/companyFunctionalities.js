@@ -41,30 +41,30 @@ const jobListingFormTemplate = `
                     <div class="col-12 col-md mb-2 mb-md-0">
                         <div class="form-floating mb-1">
                             <input type="text" class="form-control" name="jobProfile"
-                                placeholder="Enrollment Number : ">
-                            <label for="enrollmentNumber">Job Profile</label>
+                                placeholder="Job Profile : ">
+                            <label for="jobProfile">Job Profile</label>
                             <span class="text-danger"></span>
                         </div>
                     </div>
                     <div class="col-12 col-md mb-2 mb-md-0">
                         <div class="form-floating mb-1">
-                            <input type="text" class="form-control" name="minSalary" placeholder="Enrollment Number : ">
-                            <label for="enrollmentNumber">Min. Salary</label>
+                            <input type="text" class="form-control" name="minSalary" placeholder=">Min. Salary : ">
+                            <label for="minSalary">Min. Salary</label>
                             <span class="text-danger"></span>
                         </div>
                     </div>
                     <div class="col-12 col-md mb-2 mb-md-0">
                         <div class="form-floating mb-1">
-                            <input type="text" class="form-control" name="maxSalary" placeholder="Enrollment Number : ">
-                            <label for="enrollmentNumber">Max. Salary</label>
+                            <input type="text" class="form-control" name="maxSalary" placeholder="Max. Salary : ">
+                            <label for="maxSalary">Max. Salary</label>
                             <span class="text-danger"></span>
                         </div>
                     </div>
                     <div class="col-12 col-md mb-2 mb-md-0">
                         <div class="form-floating mb-1">
-                            <input type="text" class="form-control" name="salaryUnit"
-                                placeholder="Enrollment Number : ">
-                            <label for="enrollmentNumber">Salary Unit</label>
+                            <input type="text" class="form-control pe-none" name="salaryUnit"
+                                placeholder="Salary Unit : " value="LPA">
+                            <label for="salaryUnit">Salary Unit</label>
                             <span class="text-danger"></span>
                         </div>
                     </div>
@@ -102,10 +102,6 @@ $(document).on("click", "#saveJobProfiles", function (e) {
   const minCgpaRequired = parseFloat($("#minimumCGPAReq").val());
   const maxBacklogsAllowed = parseInt($("#maximumBacksAllowed").val());
 
-
-
-
-  // Validate general form fields
   if (
     !applicationStartDate ||
     !applicationEndDate ||
@@ -120,7 +116,6 @@ $(document).on("click", "#saveJobProfiles", function (e) {
     return;
   }
 
-  // Date validation
   if (applicationStartDate >= applicationEndDate) {
     toastr.error("Application start date must be before end date.");
     return;
@@ -281,7 +276,6 @@ $(document).on("click", "#updateCompanyJobListings", async function (e) {
       alert("An error occurred: " + error);
     },
   });
-  // RenderJobListingFormWithData(companyIdToBeUpdated);
 });
 
 function UpdateCompanyProfileDetails(companyProfileFormData) {
@@ -295,7 +289,6 @@ function UpdateCompanyProfileDetails(companyProfileFormData) {
       if (response.success) {
         toastr.success(response.message);
         ResetStorageandRenderInitialView();
-        // GetCompaniesList();
       } else {
         toastr.error(response.message);
       }
@@ -317,7 +310,6 @@ function UpdateCompanyProfileDetails(companyProfileFormData) {
       if (response.success) {
         toastr.success(response.message);
         ResetStorageandRenderInitialView();
-        // GetCompaniesList();
       } else {
         toastr.error(response.message);
       }
@@ -367,7 +359,9 @@ function AddJobProfiles(JobProfileData) {
     data: JobProfileData,
     success: function (response) {
       if (response.success) {
-        GetCompaniesList();
+        toastr.success(response.message);
+        window.location.href = "/Company/Company";
+        // GetCompaniesList();
       } else {
         toastr.error(response.message || "Failed to save listings.");
       }
@@ -389,7 +383,6 @@ function SaveCompanyProfileDetails(companyProfileFormData) {
       if (response.success) {
         toastr.success(response.message);
         CompanyProfileAddedId = response.data;
-        // RenderPage(CompanyProfileAddedId);
         window.location.href = `/Company/JobListings?companyId=${CompanyProfileAddedId}`;
       } else {
         toastr.error(response.message);
@@ -507,7 +500,7 @@ async function UpdateListingsFormWithData(data) {
 
       <div class="col-12 col-md mb-2 mb-md-0">
         <div class="form-floating mb-1">
-          <input type="text" class="form-control" name="salaryUnit" value="${job.salaryUnit
+          <input type="text" class="form-control pe-none" name="salaryUnit" value="${job.salaryUnit
         }" />
           <label>Salary Unit</label>
         </div>

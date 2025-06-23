@@ -14,6 +14,8 @@ public partial class PlacementPortalDbContext : DbContext
 
     public virtual DbSet<Aggregatedcounter> Aggregatedcounters { get; set; }
 
+    public virtual DbSet<AuditLog> AuditLogs { get; set; }
+
     public virtual DbSet<CompanyJobListing> CompanyJobListings { get; set; }
 
     public virtual DbSet<CompanyProfile> CompanyProfiles { get; set; }
@@ -72,6 +74,38 @@ public partial class PlacementPortalDbContext : DbContext
             entity.Property(e => e.Expireat).HasColumnName("expireat");
             entity.Property(e => e.Key).HasColumnName("key");
             entity.Property(e => e.Value).HasColumnName("value");
+        });
+
+        modelBuilder.Entity<AuditLog>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("audit_logs_pkey");
+
+            entity.ToTable("audit_logs");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Action)
+                .HasMaxLength(100)
+                .HasColumnName("action");
+            entity.Property(e => e.ActionByEmail)
+                .HasMaxLength(255)
+                .HasColumnName("action_by_email");
+            entity.Property(e => e.Details).HasColumnName("details");
+            entity.Property(e => e.EntityId)
+                .HasMaxLength(150)
+                .HasColumnName("entity_id");
+            entity.Property(e => e.EntityName)
+                .HasMaxLength(150)
+                .HasColumnName("entity_name");
+            entity.Property(e => e.Name)
+                .HasMaxLength(255)
+                .HasColumnName("name");
+            entity.Property(e => e.Role)
+                .HasMaxLength(100)
+                .HasColumnName("role");
+            entity.Property(e => e.Timestamp)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("timestamp");
         });
 
         modelBuilder.Entity<CompanyJobListing>(entity =>
@@ -533,10 +567,6 @@ public partial class PlacementPortalDbContext : DbContext
             entity.Property(e => e.HscPercentage)
                 .HasPrecision(5, 2)
                 .HasColumnName("hsc_percentage");
-            entity.Property(e => e.InterestedForPlacements)
-                .IsRequired()
-                .HasDefaultValueSql("true")
-                .HasColumnName("interested_for_placements");
             entity.Property(e => e.ModifiedAt)
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("modified_at");
@@ -569,6 +599,10 @@ public partial class PlacementPortalDbContext : DbContext
             entity.ToTable("user_accounts");
 
             entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("now()")
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("created_at");
             entity.Property(e => e.Email)
                 .HasMaxLength(255)
                 .HasColumnName("email");

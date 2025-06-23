@@ -12,7 +12,6 @@ $(document).on("click", "#LoginSubmit", function (e) {
   e.preventDefault();
   let rememberMe = CheckRememberMe();
 
-
   let loginForm = $("#loginSubmitForm");
   $.validator.unobtrusive.parse(loginForm);
   let formData = new FormData(loginForm[0]);
@@ -28,7 +27,7 @@ $(document).on("click", "#LoginSubmit", function (e) {
   }
 });
 
-$(document).on('click', "#addStudentSubmit", function(e){
+$(document).on("click", "#addStudentSubmit", function (e) {
   e.preventDefault();
 
   let addStudentForm = $("#addStudentForm");
@@ -44,7 +43,7 @@ $(document).on('click', "#addStudentSubmit", function(e){
   }
 });
 
-function CheckRememberMe(){
+function CheckRememberMe() {
   let rememberMe = $("#RememberMe").prop("checked");
   return rememberMe;
 }
@@ -60,7 +59,7 @@ function AuthenticateUser(formData) {
       if (response.success) {
         console.log(response.token);
         window.location.href = response.redirectToUrl;
-        toastr.success(response.message)
+        toastr.success(response.message);
       } else {
         toastr.error(response.message);
         console.error(response.message);
@@ -81,11 +80,10 @@ function AddStudentCredentials(formData) {
     contentType: false,
     success: function (response) {
       if (response.success) {
-        console.log(response.token);
-        toastr.success(response.message)
+        toastr.success(response.message);
+        window.location.href = response.Data;
       } else {
         toastr.error(response.message);
-        console.error(response.message);
       }
     },
     error: function (xhr, status, error) {
@@ -93,4 +91,3 @@ function AddStudentCredentials(formData) {
     },
   });
 }
-

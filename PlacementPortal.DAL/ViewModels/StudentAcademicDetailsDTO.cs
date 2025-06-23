@@ -46,11 +46,7 @@ public class StudentAcademicDetailsDTO
 
     public int Branch { get; set; }
 
-    public bool? InterestedForPlacements { get; set; }
-    
-    public bool PlacedAlready { get; set; }
-
-    public bool? BacklogAtkt { get; set; }
+    public string? BranchName { get ; set ; }
 
     [Range(0, 5, ErrorMessage = "Pending backlog must be <= 5 / Or write 5 if more.")]
     public int PendingBacklog { get; set; }

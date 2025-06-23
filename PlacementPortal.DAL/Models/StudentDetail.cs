@@ -23,8 +23,6 @@ public partial class StudentDetail
 
     public int Branch { get; set; }
 
-    public bool? InterestedForPlacements { get; set; }
-
     public bool PlacedAlready { get; set; }
 
     public int? PendingBacklog { get; set; }

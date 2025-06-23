@@ -3,7 +3,7 @@
 @using PlacementPortal.BLL.Enums
 @model PlacementPortal.DAL.ViewModels.PaginationDTO<StudentJobApplicationDTO>;
 
-@if (Model.Items?.Count <= 0)
+@if (Model.Items?.Count <= 0 || Model.Items == null)
 {
   <div class="d-flex justify-content-center align-items-center fs-3 fw-bold"
     style="background-color: #eae6f9; color: #5f4dbf;">

@@ -1,6 +1,5 @@
 using Hangfire;
 using Hangfire.PostgreSql;
-using Microsoft.AspNetCore.RequestDecompression;
 using Microsoft.EntityFrameworkCore;
 using PlacementPortal.BLL;
 using PlacementPortal.BLL.Helper;
@@ -8,6 +7,7 @@ using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Repository;
 using PlacementPortal.BLL.Service;
+using PlacementPortal.BLL.Strategies;
 using PlacementPortal.DAL.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,15 +18,13 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddDataProtection();
 
-
-
-
 builder.Services.AddDbContext<PlacementPortalDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services.AddHangfire(config => config
     .UsePostgreSqlStorage(builder.Configuration.GetConnectionString("Default")));
 
+builder.Services.AddHangfireServer();
 
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -40,7 +38,11 @@ builder.Services.AddScoped<IResumeService, ResumeService>();
 builder.Services.AddScoped<IGlobalService, GlobalService>();
 builder.Services.AddScoped<EmailHelper>();
 builder.Services.AddScoped<ProtectorHelper>();
-
+builder.Services.AddScoped<IDashboardStrategy, TPODashboardStrategy>();
+builder.Services.AddScoped<IDashboardStrategy, StudentDashboardStrategy>();
+builder.Services.AddScoped<IDashboardStrategy, AdminDashboardStrategy>();
+builder.Services.AddScoped<DashboardStrategyFactory>();
+builder.Services.AddScoped<IJobDeadlineReminderService, JobDeadlineReminderService>();
 
 var app = builder.Build();
 
@@ -59,7 +61,13 @@ app.UseRouting();
 
 app.UseHangfireDashboard("/hangfire");
 
-app.UseAuthorization();
+RecurringJob.AddOrUpdate<IJobDeadlineReminderService>(
+    "job-deadline-reminder",
+    job => job.SendDeadlineReminderEmailsAsync(),
+    "30 23 * * *"
+);
+
+app.UseAuthorization();  
 
 app.MapControllerRoute(
     name: "default",
