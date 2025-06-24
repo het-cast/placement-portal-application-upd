@@ -17,5 +17,11 @@ public partial class Resume
 
     public DateTime? ModifiedAt { get; set; }
 
+    public string? Comment { get; set; }
+
+    public int? CreatedBy { get; set; }
+
+    public int? ModifiedBy { get; set; }
+
     public virtual UserAccount Student { get; set; } = null!;
 }

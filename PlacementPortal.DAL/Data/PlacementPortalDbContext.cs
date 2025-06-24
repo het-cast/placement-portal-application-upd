@@ -40,6 +40,8 @@ public partial class PlacementPortalDbContext : DbContext
 
     public virtual DbSet<Lock> Locks { get; set; }
 
+    public virtual DbSet<Notification> Notifications { get; set; }
+
     public virtual DbSet<PlacedStudent> PlacedStudents { get; set; }
 
     public virtual DbSet<Resume> Resumes { get; set; }
@@ -205,6 +207,7 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("created_at");
             entity.Property(e => e.CreatedBy).HasColumnName("created_by");
+            entity.Property(e => e.IsDeleted).HasColumnName("is_deleted");
             entity.Property(e => e.MaxBacklogsAllowed).HasColumnName("max_backlogs_allowed");
             entity.Property(e => e.MinCgpaRequired)
                 .HasPrecision(4, 2)
@@ -399,6 +402,29 @@ public partial class PlacementPortalDbContext : DbContext
             entity.Property(e => e.Updatecount).HasColumnName("updatecount");
         });
 
+        modelBuilder.Entity<Notification>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("notifications_pkey");
+
+            entity.ToTable("notifications");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("created_at");
+            entity.Property(e => e.IsRead)
+                .HasDefaultValueSql("false")
+                .HasColumnName("is_read");
+            entity.Property(e => e.Message).HasColumnName("message");
+            entity.Property(e => e.ReadAt)
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("read_at");
+            entity.Property(e => e.RedirectUrl).HasColumnName("redirect_url");
+            entity.Property(e => e.Title).HasColumnName("title");
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+        });
+
         modelBuilder.Entity<PlacedStudent>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("placed_students_pkey");
@@ -436,13 +462,16 @@ public partial class PlacementPortalDbContext : DbContext
             entity.ToTable("resumes");
 
             entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Comment).HasColumnName("comment");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("created_at");
+            entity.Property(e => e.CreatedBy).HasColumnName("created_by");
             entity.Property(e => e.ModifiedAt)
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("modified_at");
+            entity.Property(e => e.ModifiedBy).HasColumnName("modified_by");
             entity.Property(e => e.ResumeFileUrl)
                 .HasMaxLength(500)
                 .HasColumnName("resume_file_url");

@@ -8,15 +8,15 @@ public interface ICompanyService
  
   Task<PaginationDTO<CompanyProfileDTO>> GetCompanyProfilesPaginated(PaginationRequestDTO paginationRequest, JobFiltersDTO jobFilters);
 
-  Task<GenericReturnDTO> AddCompanyProfile(CompanyProfileDTO companyProfile);
+  Task<GenericReturnDTO> AddCompanyProfile(CompanyProfileViewModel companyProfile);
 
-  Task<OperationStatusViewModel> UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId);
+  Task<OperationStatusDTO> UpdateCompanyProfile(CompanyProfileViewModel companyProfile, int companyId);
 
   Task<GenericReturnDTO> UpdateJobListings(JobListingOperationDTO jobListingData);
 
-  Task<CompanyProfileDTO> GetCompanyDetailById(int companyId);
+  Task<CompanyProfileViewModel> GetCompanyDetailById(int companyId);
 
-  Task<OperationStatusViewModel> DeleteCompanyProfile(int companyId);
+  Task<OperationStatusDTO> DeleteCompanyProfile(int companyId);
 
   Task<PaginationDTO<CompanyJobListingDTO>> GetCompanyJobListingsPaginated(int companyId, PaginationRequestDTO paginationRequest, JobFiltersDTO jobFilters);
 

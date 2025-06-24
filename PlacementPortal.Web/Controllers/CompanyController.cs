@@ -28,7 +28,7 @@ public class CompanyController : Controller
   {
     try
     {
-      CompanyProfileDTO companyProfile = await _companyService.GetCompanyDetailById(id);
+      CompanyProfileViewModel companyProfile = await _companyService.GetCompanyDetailById(id);
       return View("AddCompanyProfile", companyProfile);
     }
     catch (Exception)
@@ -65,7 +65,7 @@ public class CompanyController : Controller
   }
 
   [HttpPost]
-  public async Task<IActionResult> AddCompanyProfile(CompanyProfileDTO companyProfile)
+  public async Task<IActionResult> AddCompanyProfile(CompanyProfileViewModel companyProfile)
   {
     try
     {
@@ -80,11 +80,11 @@ public class CompanyController : Controller
   }
 
   [HttpPost]
-  public async Task<IActionResult> UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId)
+  public async Task<IActionResult> UpdateCompanyProfile(CompanyProfileViewModel companyProfile, int companyId)
   {
     try
     {
-      OperationStatusViewModel result = await _companyService.UpdateCompanyProfile(companyProfile, companyId);
+      OperationStatusDTO result = await _companyService.UpdateCompanyProfile(companyProfile, companyId);
 
       return Json(new ApiResponseDTO<string>(result.Success, result.Message));
     }
@@ -99,7 +99,7 @@ public class CompanyController : Controller
   {
     try
     {
-      OperationStatusViewModel operationStatus = await _companyService.DeleteCompanyProfile(companyId);
+      OperationStatusDTO operationStatus = await _companyService.DeleteCompanyProfile(companyId);
       return Json(new ApiResponseDTO<string>(operationStatus.Success, operationStatus.Message, companyId.ToString()));
     }
     catch(Exception)
@@ -125,7 +125,7 @@ public class CompanyController : Controller
   [HttpGet]
   public async Task<IActionResult> RenderUpdateCompanyProfile(int companyId)
   {
-    CompanyProfileDTO companyData = await _companyService.GetCompanyDetailById(companyId);
+    CompanyProfileViewModel companyData = await _companyService.GetCompanyDetailById(companyId);
     return PartialView("_AddCompanyProfile", companyData);
   }
 

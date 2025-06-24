@@ -1,5 +1,8 @@
 using System.Linq.Expressions;
+using Hangfire;
 using PlacementPortal.BLL.Constants;
+using PlacementPortal.BLL.Enums;
+using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.DAL.Models;
@@ -13,17 +16,20 @@ public class ResumeService : IResumeService
 
     private readonly IGlobalService _globalService;
 
-    public ResumeService(IUnitOfWork unitOfWork, IGlobalService globalService)
+    private readonly INotificationService _notificationService;
+
+    private readonly EmailHelper _emailHelper;
+
+    public ResumeService(IUnitOfWork unitOfWork, IGlobalService globalService, INotificationService notificationService, EmailHelper emailHelper)
     {
         _unitOfWork = unitOfWork;
         _globalService = globalService;
+        _notificationService = notificationService;
+        _emailHelper = emailHelper;
     }
-
 
     public async Task<ResumeUploadDTO> GetResumeForStudent()
     {
-
-
         TokenDataDTO tokenData = _globalService.GetTokenData();
         Resume? resumeDetails = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Student.Email == tokenData.Email)!;
 
@@ -104,13 +110,83 @@ public class ResumeService : IResumeService
 
         return new PaginationDTO<ResumeUploadDTO>
         {
-            StartIndex = resumeDataListing.Count > 0 ? startIndex : 0 ,
-            EndIndex = resumeDataListing.Count > 0 ? endIndex : 0 ,
+            StartIndex = resumeDataListing.Count > 0 ? startIndex : 0,
+            EndIndex = resumeDataListing.Count > 0 ? endIndex : 0,
             CurrentPage = paginationRequest.CurrentPage,
             TotalPages = (int)Math.Ceiling((double)totalCount / paginationRequest.PageSize),
             Items = resumeDataListing,
             TotalRecords = totalCount
         };
+    }
+
+    public async Task<ResumeCommentViewModel> GetResumeCommentData(int resumeId)
+    {
+        try
+        {
+            Resume resume = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Id == resumeId) ?? new Resume() { Id = resumeId };
+
+            ResumeCommentViewModel resumeComment = new()
+            {
+                ResumeComment = resume.Comment,
+                ResumeId = resume.Id
+            };
+
+            return resumeComment;
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+    }
+
+    public async Task<OperationStatusDTO> SaveResumeComment(ResumeCommentViewModel resumeComment)
+    {
+        OperationStatusDTO result = new();
+
+        try
+        {
+            Resume resume = await _unitOfWork.ResumeRepository.GetFirstOrDefault(r => r.Id == resumeComment.ResumeId)!;
+
+
+            if (resume == null)
+            {
+                result.Message = Consts.NotFound(Consts.EntityConst.Resume);
+                return result;
+            }
+
+            UserAccount user = await _unitOfWork.AuthenticationRepository.GetFirstOrDefault(ua => ua.Id == resume.StudentId)!;
+
+            if (resume.Comment == null || String.IsNullOrEmpty(resume.Comment))
+            {
+                result.Message = Consts.NothingToBeAdded(Consts.EntityConst.ResumeComment);
+                return result;
+            }
+
+            if (resume.Comment.ToLower().Trim() == resumeComment.ResumeComment.ToLower().Trim())
+            {
+                result.Success = Consts.GeneralConst.StatusSuccess;
+                result.Message = Consts.SavedMessage(Consts.EntityConst.Resume);
+                return result;
+            }
+
+            resume.Comment = resumeComment.ResumeComment;
+            GenericReturnDTO genericReturn = _unitOfWork.ResumeRepository.Update(resume);
+            await _unitOfWork.SaveChangesAsync();
+
+            result.Success = Consts.GeneralConst.StatusSuccess;
+            result.Message = Consts.SavedMessage(Consts.EntityConst.Resume);
+
+            BackgroundJob.Enqueue(() => _emailHelper.SendEmailSync(user.Email, "Resume Related Comment", resume.Comment!));
+
+            await _notificationService.SaveNotificationForSpecificUser(resume.StudentId, $"Resume Comment Updated: {resumeComment.ResumeComment}");
+
+            return result;
+        }
+        catch (Exception)
+        {
+            result.Message = Consts.FailToSaveMessage(Consts.EntityConst.Resume);
+            return result;
+        }
     }
 
     public GenericReturnDTO GetPdfFileIfExists(string fileName)
@@ -178,7 +254,8 @@ public class ResumeService : IResumeService
 
         result.Success = true;
         result.Message = Consts.ResumeConst.ResumeDownloaded;
-        result.Data = new ResumeFileData{
+        result.Data = new ResumeFileData
+        {
             FileBytes = fileBytes,
             ContentType = contentType,
             DownloadFileName = downloadFileName

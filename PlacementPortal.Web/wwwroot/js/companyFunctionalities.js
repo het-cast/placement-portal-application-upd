@@ -1,4 +1,12 @@
 $(document).ready(function () {
+  let today = new Date().toISOString().slice(0, 10);
+  $("#applicationStartDate").attr("min", today);
+  $("#applicationEndDate").attr("min", today);
+  $("#applicationStartDate").on("change", function () {
+    let fromDateValue = $("#applicationStartDate").val();
+    $("#applicationEndDate").attr("min", fromDateValue);
+  });
+  // return;
   let updatePage = getUpdateJobListingsPresentFromQuery();
   if (updatePage) {
     const companyID = getCompanyIdFromQuery();
@@ -355,7 +363,7 @@ function AddJobProfiles(JobProfileData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
-        if(response.data != null){
+        if (response.data != null) {
           setTimeout(() => {
             toastr.error(response.data + "Listings are associated with applications that are currently in In Progress state can't be deleted");
           }, 500);

@@ -29,7 +29,7 @@ public class EmailHelper
             };
 
             using SmtpClient emailClient = new();
-            await emailClient.ConnectAsync(emailSettings["SmtpServer"], int.Parse(emailSettings["Port"]), MailKit.Security.SecureSocketOptions.StartTls);
+            await emailClient.ConnectAsync(emailSettings["SmtpServer"], int.Parse(emailSettings["Port"]!), MailKit.Security.SecureSocketOptions.StartTls);
             await emailClient.AuthenticateAsync(emailSettings["SenderEmail"], emailSettings["SenderPassword"]);
             await emailClient.SendAsync(emailToSend);
             await emailClient.DisconnectAsync(true);

@@ -8,6 +8,10 @@ public interface IResumeService
     
     Task<PaginationDTO<ResumeUploadDTO>> GetResumesPaginated(PaginationRequestDTO paginatedData);
 
+    Task<ResumeCommentViewModel> GetResumeCommentData(int resumeId);
+
+    Task<OperationStatusDTO> SaveResumeComment(ResumeCommentViewModel resumeComment);
+
     GenericReturnDTO GetPdfFileIfExists(string fileName);
 
     GenericReturnDTO DownloadResume(string fileName);

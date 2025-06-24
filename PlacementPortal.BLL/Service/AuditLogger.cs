@@ -22,9 +22,9 @@ public class AuditLogger : IAuditLogger
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<OperationStatusViewModel> LogAsync(string action, string entityName, string entityId, string? details = null)
+    public async Task<OperationStatusDTO> LogAsync(string action, string entityName, string entityId, string? details = null)
     {
-        OperationStatusViewModel result = new OperationStatusViewModel();
+        OperationStatusDTO result = new();
 
         try
         {

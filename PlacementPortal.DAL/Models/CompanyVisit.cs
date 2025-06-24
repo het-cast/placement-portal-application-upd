@@ -25,6 +25,8 @@ public partial class CompanyVisit
 
     public int? ModifiedBy { get; set; }
 
+    public bool IsDeleted { get; set; }
+
     public virtual CompanyProfile Company { get; set; } = null!;
 
     public virtual ICollection<CompanyJobListing> CompanyJobListings { get; } = new List<CompanyJobListing>();

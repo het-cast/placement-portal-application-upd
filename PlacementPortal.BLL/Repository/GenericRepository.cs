@@ -197,6 +197,22 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
+    public async Task<(int, List<TResult>)> GetListAllDTOs<TResult>(
+        Expression<Func<T, bool>> expression,
+        Expression<Func<T, TResult>> selector
+    ){
+        try{
+            IQueryable<T> query = _dbSet.Where(expression);
+            List<TResult> list = await query.Select(selector).ToListAsync();
+
+            return (list.Count, list);
+        }
+        catch(Exception)
+        {
+            throw;
+        }
+    }
+
     public async Task<(int, List<TResult>)> GetListPaginated<TResult>(
     Expression<Func<T, bool>> expression,
     Expression<Func<T, TResult>> selector,
@@ -248,7 +264,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
                 }
             }
 
-            return query.FirstOrDefault();
+            return await query.FirstOrDefaultAsync();
         }
         catch (Exception)
         {

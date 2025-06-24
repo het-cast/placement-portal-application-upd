@@ -28,6 +28,11 @@ public interface IGenericRepository<T> where T : class
 
     Task<int> Count(Expression<Func<T, bool>> expression);
 
+    Task<(int, List<TResult>)> GetListAllDTOs<TResult>(
+        Expression<Func<T, bool>> expression,
+        Expression<Func<T, TResult>> selector
+    );
+
     // Complex generics
     Task<(int, List<TResult>)> GetListPaginated<TResult>(
                                             Expression<Func<T, bool>> expression,

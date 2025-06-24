@@ -29,9 +29,9 @@ public class JobApplicationService : IJobApplicationService
         _globalService = globalService;
     }
 
-    public async Task<OperationStatusViewModel> SubmitJobApplicationAsync(int jobListingId)
+    public async Task<OperationStatusDTO> SubmitJobApplicationAsync(int jobListingId)
     {
-        OperationStatusViewModel result = new();
+        OperationStatusDTO result = new();
 
         try
         {
@@ -123,14 +123,14 @@ public class JobApplicationService : IJobApplicationService
         {
             if (ex.Message == CustomExceptionConst.StudentRegistrationInComplete)
             {
-                return new OperationStatusViewModel
+                return new OperationStatusDTO
                 {
                     Success = false,
                     Message = StudentConst.ShouldCompleteRegistration
                 };
             }
 
-            return new OperationStatusViewModel
+            return new OperationStatusDTO
             {
                 Success = false,
                 Message = Consts.GeneralConst.UnexpectedError
@@ -374,9 +374,9 @@ public class JobApplicationService : IJobApplicationService
         }
     }
 
-    public async Task<OperationStatusViewModel> UpdateApplicationStatus(int applicationId, int applyStatus)
+    public async Task<OperationStatusDTO> UpdateApplicationStatus(int applicationId, int applyStatus)
     {
-        OperationStatusViewModel result = new();
+        OperationStatusDTO result = new();
 
         try
         {

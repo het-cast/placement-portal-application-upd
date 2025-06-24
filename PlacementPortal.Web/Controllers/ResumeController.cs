@@ -37,6 +37,33 @@ public class ResumeController : Controller
   }
 
   [HttpGet]
+  public async Task<IActionResult> RenderResumeCommentPartial(int resumeId)
+  {
+    try
+    {
+      ResumeCommentViewModel resumeData = await _resumeService.GetResumeCommentData(resumeId);
+      return PartialView("_ResumeComment", resumeData);
+    }
+    catch (Exception)
+    {
+      return Json(ApiResponse.Fail<string>(CustomExceptionConst.DataNotFound));
+    }
+  }
+
+  [HttpPost]
+  public async Task<IActionResult> SaveResumeComment(ResumeCommentViewModel commentData){
+    try{
+      OperationStatusDTO result = await _resumeService.SaveResumeComment(commentData);
+      return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+    }
+    catch(Exception)
+    {
+      return Json(ApiResponse.Fail<string>(Consts.FailToSaveMessage(Consts.EntityConst.Resume)));
+    }
+  }
+
+
+  [HttpGet]
   public IActionResult PreviewResume(string fileName)
   {
     GenericReturnDTO result = _resumeService.GetPdfFileIfExists(fileName);

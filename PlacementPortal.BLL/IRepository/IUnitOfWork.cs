@@ -24,6 +24,8 @@ public interface IUnitOfWork
 
     IAuditLogRepository AuditLogRepository { get ; }
 
-    Task<OperationStatusViewModel> SaveChangesAsync();
+    INotificationRepository NotificationRepository { get ;}
+
+    Task<OperationStatusDTO> SaveChangesAsync();
 
 }

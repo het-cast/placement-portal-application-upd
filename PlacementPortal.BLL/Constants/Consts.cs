@@ -47,6 +47,12 @@ public class Consts
 
         public const string Profile = "Profile";
 
+        public const string Resume = "Resume";
+
+        public const string ResumeComment = "Resume Comment";
+
+        public const string Notfication = "Notification";
+
     }
 
     public class StudentConst
@@ -242,6 +248,11 @@ public class Consts
     public static string NotFound(string entityName)
     {
         return $"{entityName} not found.";
+    }
+
+    public static string NothingToBeAdded(string entityName)
+    {
+        return $"There is nothing to be added in {entityName}.";
     }
 
 }

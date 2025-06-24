@@ -35,7 +35,7 @@ public class JobApplicationController : Controller
     {
         try
         {
-            OperationStatusViewModel result = await _jobApplicationService.SubmitJobApplicationAsync(jobListingId);
+            OperationStatusDTO result = await _jobApplicationService.SubmitJobApplicationAsync(jobListingId);
             return Json(new ApiResponseDTO<string>(result.Success, result.Message!));
         }
         catch (Exception ex)
@@ -110,7 +110,7 @@ public class JobApplicationController : Controller
     {
         try
         {
-            OperationStatusViewModel result = await _jobApplicationService.UpdateApplicationStatus(applicationId, applyStatus);
+            OperationStatusDTO result = await _jobApplicationService.UpdateApplicationStatus(applicationId, applyStatus);
             return Json(new ApiResponseDTO<string>(result.Success, result.Message));
         }
         catch (Exception)

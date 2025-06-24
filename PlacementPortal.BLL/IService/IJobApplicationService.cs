@@ -4,7 +4,7 @@ namespace PlacementPortal.BLL.IService;
 
 public interface IJobApplicationService
 {
-    Task<OperationStatusViewModel> SubmitJobApplicationAsync(int jobListingId);
+    Task<OperationStatusDTO> SubmitJobApplicationAsync(int jobListingId);
 
     Task<PaginationDTO<StudentJobApplicationDTO>> GetApplicationsForTpoPaginated(PaginationRequestDTO paginationRequest, int statusFilter);
 
@@ -12,5 +12,5 @@ public interface IJobApplicationService
 
     Task<PaginationDTO<StudentJobApplicationDTO>> GetPersonalApplicationsPaginatedEnhanced(PaginationRequestDTO paginationRequest);
 
-    Task<OperationStatusViewModel> UpdateApplicationStatus(int applicationId, int applyStatus);
+    Task<OperationStatusDTO> UpdateApplicationStatus(int applicationId, int applyStatus);
 }

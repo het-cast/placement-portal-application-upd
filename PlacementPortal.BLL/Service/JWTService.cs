@@ -21,7 +21,7 @@ public class JWTService : IJWTService
         _configuration = configuration;
         _httpContextAccessor = httpContextAccessor;
     }
-    public string GenerateJwtToken(string email, string role, int? expiryMinutes = null)
+    public string GenerateJwtToken(int userId, string email, string role, int? expiryMinutes = null)
     {
         var jwtSettings = _configuration.GetSection(ConfigurationConsts.JWTSection);
 
@@ -32,6 +32,7 @@ public class JWTService : IJWTService
         new Claim(JwtRegisteredClaimNames.Email, email),
         new Claim(ClaimTypes.Email, email),
         new Claim(ClaimTypes.Role, role),
+        new Claim("id", userId.ToString()),
         new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
     };
 
@@ -50,7 +51,7 @@ public class JWTService : IJWTService
     }
 
     // Validates the JWT Token Passed and extracts Claims.
-    public (string, string) ValidateToken(string token)
+    public (string, string, int) ValidateToken(string token)
     {
         try
         {
@@ -76,10 +77,12 @@ public class JWTService : IJWTService
                 throw new SecurityTokenExpiredException("Token has expired.");
             }
 
-            var emailClaim = jwtToken.Claims.FirstOrDefault(e => e.Type == ClaimTypes.Email)?.Value;
-            var roleClaim = jwtToken.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value;
+            string emailClaim = jwtToken.Claims.FirstOrDefault(e => e.Type == ClaimTypes.Email)?.Value;
+            string roleClaim = jwtToken.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value;
+            string userIdString = jwtToken.Claims.FirstOrDefault(c => c.Type == "id")?.Value;
+            int userId = int.Parse(userIdString);
 
-            return (emailClaim, roleClaim);
+            return (emailClaim, roleClaim, userId);
         }
         catch (Exception ex)
         {
@@ -100,12 +103,13 @@ public class JWTService : IJWTService
             };
         }
 
-        (string email, string role) = ValidateToken(token!);
+        (string email, string role, int userId) = ValidateToken(token!);
 
         TokenDataDTO tokenData = new()
         {
             Email = email,
-            Role = role
+            Role = role,
+            UserId = userId
         };
 
         return tokenData;

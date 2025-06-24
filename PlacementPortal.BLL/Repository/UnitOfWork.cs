@@ -34,9 +34,11 @@ public class UnitOfWork : IUnitOfWork
 
     public IAuditLogRepository AuditLogRepository => new AuditLogRepository(_context);
 
-    public async Task<OperationStatusViewModel> SaveChangesAsync()
+    public INotificationRepository NotificationRepository => new NotificationRepository(_context);
+
+    public async Task<OperationStatusDTO> SaveChangesAsync()
     {
-        OperationStatusViewModel result = new();
+        OperationStatusDTO result = new();
         try
         {
             await _context.SaveChangesAsync();

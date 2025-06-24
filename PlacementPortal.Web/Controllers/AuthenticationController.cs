@@ -1,4 +1,7 @@
 using System.Net;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Helper;
@@ -34,7 +37,7 @@ public class AuthenticationController : Controller
 
             if (!string.IsNullOrEmpty(rememberMe) && !string.IsNullOrEmpty(authToken))
             {
-                (string Email, string Role) = _jWTService.ValidateToken(authToken);
+                (string Email, string Role, int userId) = _jWTService.ValidateToken(authToken);
                 if (string.IsNullOrEmpty(Email) && string.IsNullOrEmpty(Role))
                 {
                     return View();
@@ -59,12 +62,12 @@ public class AuthenticationController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent)
+    public async Task<IActionResult> AddStudentCredentials(AddRegisterStudentViewModel addRegisterStudent)
     {
         try
         {
-            OperationStatusViewModel? result = await _authenticateService.AddStudentCredentials(addRegisterStudent);
-            return Json(new ApiResponseDTO<string>(result.Success, result.Message!, Url.Action("Dashboard","Dashboard")));
+            OperationStatusDTO? result = await _authenticateService.AddStudentCredentials(addRegisterStudent);
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message!, Url.Action("Dashboard", "Dashboard")));
         }
         catch (Exception)
         {
@@ -73,14 +76,34 @@ public class AuthenticationController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> AuthenticateUser(UserCredentialsDTO userCredentials, bool rememberMe)
+    public async Task<IActionResult> AuthenticateUser(UserCredentialsViewModel userCredentials, bool rememberMe)
     {
         try
         {
-            AuthenticationResultViewModel result = await _authenticateService.AuthenticateUser(userCredentials);
+            AuthenticationResultDTO result = await _authenticateService.AuthenticateUser(userCredentials);
 
             if (result.Success)
             {
+                List<Claim> claims = new(){
+                    new Claim(ClaimTypes.NameIdentifier, result.UserId.ToString()!),
+                    new Claim(ClaimTypes.Email, result.Email),
+                    new Claim(ClaimTypes.Role, result.Role)
+                };
+
+
+                ClaimsIdentity identity = new(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                ClaimsPrincipal principal = new(identity);
+
+                await HttpContext.SignInAsync(
+                    CookieAuthenticationDefaults.AuthenticationScheme,
+                    principal,
+                    new AuthenticationProperties
+                    {
+                        IsPersistent = true,
+                        ExpiresUtc = DateTime.UtcNow.AddDays(1)
+                    });
+
                 CookieOptions authCookieOptions = new()
                 {
                     HttpOnly = true,
@@ -126,7 +149,7 @@ public class AuthenticationController : Controller
                     Response.Cookies.Delete("RememberMe");
                 }
 
-                return Json(new {success = result.Success, message =result.Message, redirectToUrl = Url.Action("Dashboard", "Dashboard")});
+                return Json(new { success = result.Success, message = result.Message, redirectToUrl = Url.Action("Dashboard", "Dashboard") });
             }
 
             return Json(new ApiResponseDTO<string>(result.Success, result.Message));
@@ -175,7 +198,7 @@ public class AuthenticationController : Controller
         {
             email = email.Trim().ToLower();
 
-            string token = _jWTService.GenerateJwtToken(email, "User", 1440);
+            string token = _jWTService.GenerateJwtToken(-1, email, "User", 1440);
 
             string? resetUrl = Url.Action("ResetPassword", "Authentication", new
             {
@@ -183,7 +206,7 @@ public class AuthenticationController : Controller
                 token
             }, Request.Scheme);
 
-            OperationStatusViewModel result = await _authenticateService.ForgotPasswordPost(email, resetUrl ?? "");
+            OperationStatusDTO result = await _authenticateService.ForgotPasswordPost(email, resetUrl ?? "");
 
             TempData[result.Success.ToString()] = result.Message;
 
@@ -200,7 +223,7 @@ public class AuthenticationController : Controller
     [HttpGet]
     public IActionResult ResetPassword(string email, string token)
     {
-        (string emailFromToken, string role) = _jWTService.ValidateToken(token);
+        (string emailFromToken, string role, int userId) = _jWTService.ValidateToken(token);
 
         if (email != emailFromToken)
         {
@@ -226,7 +249,7 @@ public class AuthenticationController : Controller
     {
         try
         {
-            OperationStatusViewModel result = await _authenticateService.ResetPassword(passwordResetDTO);
+            OperationStatusDTO result = await _authenticateService.ResetPassword(passwordResetDTO);
             TempData[result.Success.ToString()] = result.Message;
 
             return RedirectToAction("Login");

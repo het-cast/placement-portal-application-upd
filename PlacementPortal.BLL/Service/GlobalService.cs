@@ -34,12 +34,13 @@ public class GlobalService : IGlobalService
     {
         string token = _httpContextAccessor.HttpContext!.Request.Cookies["AuthToken"];
 
-        (string email, string role) = _jWTService.ValidateToken(token!);
+        (string email, string role, int userId) = _jWTService.ValidateToken(token!);
 
         TokenDataDTO tokenData = new()
         {
             Email = email,
-            Role = role
+            Role = role,
+            UserId = userId
         };
 
         return tokenData;

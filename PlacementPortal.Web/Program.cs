@@ -1,8 +1,10 @@
 using Hangfire;
 using Hangfire.PostgreSql;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using PlacementPortal.BLL;
 using PlacementPortal.BLL.Helper;
+using PlacementPortal.BLL.Hubs;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Repository;
@@ -15,8 +17,17 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddAuthentication("Cookies")
+    .AddCookie("Cookies", options =>
+    {
+        options.LoginPath = "/Authentication/Login"; // Adjust this path as per your controller/action
+        options.ExpireTimeSpan = TimeSpan.FromDays(1);
+        options.SlidingExpiration = true;
+    });
 
 builder.Services.AddDataProtection();
+
+builder.Services.AddSignalR();
 
 builder.Services.AddDbContext<PlacementPortalDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
@@ -44,6 +55,10 @@ builder.Services.AddScoped<IDashboardStrategy, AdminDashboardStrategy>();
 builder.Services.AddScoped<DashboardStrategyFactory>();
 builder.Services.AddScoped<IJobDeadlineReminderService, JobDeadlineReminderService>();
 builder.Services.AddScoped<IAuditLogger, AuditLogger>();
+builder.Services.AddScoped<IUserIdProvider, CustomUserIdProvider>();
+builder.Services.AddScoped<INotificationService, NotificationService>();
+builder.Services.AddScoped<NotificationHub>();
+builder.Services.AddSingleton<IUserIdProvider, CustomUserIdProvider>();
 
 
 var app = builder.Build();
@@ -63,16 +78,18 @@ app.UseRouting();
 
 app.UseHangfireDashboard("/hangfire");
 
+app.MapHub<NotificationHub>("/notificationHub");
+
 RecurringJob.AddOrUpdate<IJobDeadlineReminderService>(
     "job-deadline-reminder",
     job => job.SendDeadlineReminderEmailsAsync(),
     "30 23 * * *"
 );
 
-app.UseAuthorization();  
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Authentication}/{action=Login}/{id?}");
-
 app.Run();

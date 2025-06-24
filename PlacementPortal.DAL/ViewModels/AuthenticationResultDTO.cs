@@ -1,6 +1,6 @@
 namespace PlacementPortal.DAL.ViewModels;
 
-public class AuthenticationResultViewModel
+public class AuthenticationResultDTO
 {
   public bool Success { get ; set ;} = false;
 
@@ -11,4 +11,6 @@ public class AuthenticationResultViewModel
   public string Role { get ; set ;} = string.Empty;
 
   public string Email { get ; set ; } = string.Empty;
+
+  public int UserId { get ; set ; } = -1; 
 }

@@ -37,6 +37,76 @@ $(document).on("click", ".sort-order-resume", function () {
   GetResumesPaginated();
 })
 
+$(document).on("click", ".resume-comment-modal-btn", function () {
+  const resumeId = $(this).attr("data-resumeid");
+  console.log(`Resume Id is ${resumeId}`);
+  $("#resumeCommentSubmit").attr("data-resumeid", resumeId);
+  RenderResumeCommentPartial(resumeId);
+})
+
+$(document).on("click", "#resumeCommentSubmit", function () {
+  const resumeId = $(this).attr("data-resumeid");
+
+  let resumeCommentForm = $("#resumeCommentForm");
+  $.validator.unobtrusive.parse(resumeCommentForm);
+  let resumeCommentFormData = new FormData(resumeCommentForm[0]);
+
+  for(var pari of resumeCommentFormData){
+    console.log(pari)
+  }
+  // return
+
+  if (resumeCommentForm.valid()) {
+    SaveResumeComment(resumeCommentFormData);
+  }
+})
+
+function SaveResumeComment(formData) {
+  $.ajax({
+    url: "/Resume/SaveResumeComment",
+    type: "POST",
+    data: formData,
+    processData: false,
+    contentType: false,
+    success: function (response) {
+      if (response.success) {
+        toastr.success(response.message);
+        $("#resumeCommentAddModal").modal("hide");
+      }
+      else {
+        toastr.error(response.message);
+        $("#resumeCommentAddModal").modal("hide");
+      }
+    },
+    error: function (xhr, status, error) {
+      console.warn(status);
+      console.warn(xhr);
+      console.warn(error);
+    },
+  });
+}
+
+function RenderResumeCommentPartial(resumeId) {
+  $.ajax({
+    url: "/Resume/RenderResumeCommentPartial",
+    type: "Get",
+    data: {
+      resumeId: resumeId
+    },
+    success: function (response) {
+      if (response.success == false) {
+        toastr.error(response.message);
+      }
+      $("#resumeCommentContainer").html(response);
+    },
+    error: function (xhr, status, error) {
+      console.warn(status);
+      console.warn(xhr);
+      console.warn(error);
+    },
+  });
+}
+
 function GetResumesPaginated() {
   $.ajax({
     url: "/Resume/GetResumesPaginated",
@@ -45,8 +115,8 @@ function GetResumesPaginated() {
       CurrentPage: pageNumberResumeList,
       PageSize: pageSizeResumeList,
       SearchFilter: searchFilterResumeList,
-      SortOrder : sortOrderResumeList,
-      SortColumn : sortColumnResumeList
+      SortOrder: sortOrderResumeList,
+      SortColumn: sortColumnResumeList
     },
     success: function (response) {
       if (response.success == false) {

@@ -194,7 +194,7 @@ public class CompanyService : ICompanyService
         };
     }
 
-    public async Task<GenericReturnDTO> AddCompanyProfile(CompanyProfileDTO companyProfile)
+    public async Task<GenericReturnDTO> AddCompanyProfile(CompanyProfileViewModel companyProfile)
     {
         try
         {
@@ -204,7 +204,7 @@ public class CompanyService : ICompanyService
             };
 
             CompanyProfile? existingCompany = await _unitOfWork.CompanyProfileRepository
-                .GetFirstOrDefault(c => c.Name.ToLower().Trim() == companyProfile.Name.ToLower().Trim())!;
+                .GetFirstOrDefault(c => c.Name.ToLower().Trim() == companyProfile.Name.ToLower().Trim() && c.IsDeleted == false)!;
 
             if (existingCompany != null)
             {
@@ -250,14 +250,14 @@ public class CompanyService : ICompanyService
         }
     }
 
-    public async Task<OperationStatusViewModel> UpdateCompanyProfile(CompanyProfileDTO companyProfile, int companyId)
+    public async Task<OperationStatusDTO> UpdateCompanyProfile(CompanyProfileViewModel companyProfile, int companyId)
     {
 
-        OperationStatusViewModel result = new();
+        OperationStatusDTO result = new();
         companyProfile.CompanyId = companyId;
         CompanyProfile? existingCompany = await _unitOfWork.CompanyProfileRepository
-                                                           .GetFirstOrDefault(c => (c.Name.ToLower().Trim() == companyProfile.Name.ToLower().Trim() ||
-                                                           c.CompanyWebsite!.ToLower().Trim() == companyProfile.CompanyWebsite!.ToLower().Trim()) && c.Id != companyId)!;
+                                                           .GetFirstOrDefault(c => (c.Name.ToLower().Trim() == companyProfile.Name.ToLower().Trim()) && c.Id != companyId
+                                                            && c.IsDeleted == false)!;
 
         if (existingCompany != null)
         {
@@ -303,9 +303,9 @@ public class CompanyService : ICompanyService
         return result;
     }
 
-    public async Task<OperationStatusViewModel> DeleteCompanyProfile(int companyId)
+    public async Task<OperationStatusDTO> DeleteCompanyProfile(int companyId)
     {
-        OperationStatusViewModel result = new();
+        OperationStatusDTO result = new();
 
         CompanyProfile companyProfile = await _unitOfWork.CompanyProfileRepository.GetFirstOrDefault(c => c.Id == companyId)!;
 
@@ -317,7 +317,8 @@ public class CompanyService : ICompanyService
 
         //It will check if the company has its association with the students with In Progress thing as 
         // NoResponse, Hired and Rejected are complete in itself0
-        JobApplication isCompanyRelatedToInProgressStatus = await _unitOfWork.JobApplicationRepository.GetFirstOrDefault(j => j.CompanyListing.CompanyId == companyId && j.ApplyStatus == (int)JobApplicationEnum.InProgress && j.IsDeleted == false);
+        JobApplication isCompanyRelatedToInProgressStatus = await _unitOfWork.JobApplicationRepository
+                                                                             .GetFirstOrDefault(j => j.CompanyListing.CompanyId == companyId && (j.ApplyStatus == (int)JobApplicationEnum.InProgress || j.ApplyStatus == (int)JobApplicationEnum.NoResponse  ) && j.IsDeleted == false )!;
 
         if (isCompanyRelatedToInProgressStatus != null)
         {
@@ -426,7 +427,6 @@ public class CompanyService : ICompanyService
                 }
             }
 
-            bool isAnyListingsAssociatedWithInProgressStatus = false;
             string listingAssociatedWithInProgress = string.Empty;
             foreach (string key in existingMap.Keys)
             {
@@ -494,7 +494,7 @@ public class CompanyService : ICompanyService
             }
             result.Success = true;
             result.Message = Consts.CompanyConst.JobListingSavedSuccessfully;
-            
+
 
         }
         catch (Exception)
@@ -504,21 +504,21 @@ public class CompanyService : ICompanyService
         return result;
     }
 
-    public async Task<CompanyProfileDTO> GetCompanyDetailById(int companyId)
+    public async Task<CompanyProfileViewModel> GetCompanyDetailById(int companyId)
     {
 
         if (companyId == 0)
         {
-            return new CompanyProfileDTO();
+            return new CompanyProfileViewModel();
         }
         CompanyProfile? existingCompanyProfile = await _unitOfWork.CompanyProfileRepository.GetFirstOrDefault(c => c.IsDeleted == false && c.Id == companyId)!;
 
         if (existingCompanyProfile == null)
         {
-            return new CompanyProfileDTO();
+            return new CompanyProfileViewModel();
         }
 
-        CompanyProfileDTO companyData = new()
+        CompanyProfileViewModel companyData = new()
         {
             CompanyId = existingCompanyProfile.Id,
             CompanyWebsite = existingCompanyProfile.CompanyWebsite,

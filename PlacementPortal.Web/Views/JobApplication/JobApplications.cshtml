@@ -78,19 +78,17 @@
         <div id="applicationEditContainer" class="d-flex justify-content-center align-items-center">
           <div class="form-floating mb-1 w-50">
             <select id="jobApplicationStatusEdit" name="CountryId" class="form-select">
-              <option value="" selected>@FilterConst.All</option>
               <option value="@((int)JobApplicationEnum.NoResponse)">@JobApplicationEnum.NoResponse</option>
               <option value="@((int)JobApplicationEnum.InProgress)">@JobApplicationEnum.InProgress</option>
               <option value="@((int)JobApplicationEnum.Hired)">@JobApplicationEnum.Hired</option>
               <option value="@((int)JobApplicationEnum.Rejected)">@JobApplicationEnum.Rejected</option>
-
             </select>
             <label for="jobApplicationStatusEdit">Status</label>
           </div>
         </div>
       </div>
       <div class="modal-footer justify-content-end">
-        <button type="submit" id="jobAppUpdateSubmit" class="btn btn-light" data-bs-dismiss="modal"
+        <button type="submit" id="jobAppUpdateSubmit" class="btn btn-light"
           style="color: #764ba2; border: 1px solid #764ba2;">Save</button>
         <button type="button" class="btn btn-light" data-bs-dismiss="modal"
           style="color: #764ba2; border: 1px solid #764ba2;">Close</button>

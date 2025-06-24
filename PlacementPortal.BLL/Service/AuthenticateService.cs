@@ -25,9 +25,9 @@ public class AuthenticateService : IAuthenticateService
         this.emailHelper = emailHelper;
     }
 
-    public async Task<AuthenticationResultViewModel> AuthenticateUser(UserCredentialsDTO userCredentials)
+    public async Task<AuthenticationResultDTO> AuthenticateUser(UserCredentialsViewModel userCredentials)
     {
-        AuthenticationResultViewModel result = new();
+        AuthenticationResultDTO result = new();
         try
         {
 
@@ -49,7 +49,7 @@ public class AuthenticateService : IAuthenticateService
                 _ => RoleConsts.Unknown
             };
 
-            string token = _jWTService.GenerateJwtToken(user.Email, role, 1440);
+            string token = _jWTService.GenerateJwtToken(user.Id, user.Email, role, 1440);
 
             if (string.IsNullOrEmpty(token))
             {
@@ -63,6 +63,7 @@ public class AuthenticateService : IAuthenticateService
             result.Token = token;
             result.Role = role;
             result.Email = user.Email;
+            result.UserId = user.Id;
 
         }
         catch (Exception)
@@ -73,10 +74,10 @@ public class AuthenticateService : IAuthenticateService
         return result;
     }
 
-    public async Task<OperationStatusViewModel> ResetPassword(PasswordResetDTO passwordReset)
+    public async Task<OperationStatusDTO> ResetPassword(PasswordResetDTO passwordReset)
     {
 
-        OperationStatusViewModel result = new() { Success = false };
+        OperationStatusDTO result = new() { Success = false };
 
         UserAccount? userAccount = await _unitOfWork.AuthenticationRepository
                                                     .GetFirstOrDefault(ua => ua.Email.ToLower().Trim() == passwordReset.Email.ToLower().Trim())!;
@@ -123,9 +124,9 @@ public class AuthenticateService : IAuthenticateService
         return false;
     }
 
-    public async Task<OperationStatusViewModel> ForgotPasswordPost(string email, string resetUrl)
+    public async Task<OperationStatusDTO> ForgotPasswordPost(string email, string resetUrl)
     {
-        OperationStatusViewModel result = new();
+        OperationStatusDTO result = new();
         bool userExists = await CheckUserExistsByEmail(email);
 
         if (!userExists)
@@ -147,9 +148,9 @@ public class AuthenticateService : IAuthenticateService
         return result;
     }
 
-    public async Task<OperationStatusViewModel> AddStudentCredentials(AddRegisterStudentDTO addRegisterStudent)
+    public async Task<OperationStatusDTO> AddStudentCredentials(AddRegisterStudentViewModel addRegisterStudent)
     {
-        OperationStatusViewModel result = new();
+        OperationStatusDTO result = new();
         string formattedEmail = addRegisterStudent.Email!.ToLower().Trim();
         UserAccount? existingStudent = await _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => u.Email == formattedEmail)!;
 

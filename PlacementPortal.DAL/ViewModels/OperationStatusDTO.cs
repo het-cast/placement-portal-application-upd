@@ -1,6 +1,6 @@
 namespace PlacementPortal.DAL.ViewModels;
 
-public class OperationStatusViewModel
+public class OperationStatusDTO
 {
     public bool Success { get ; set ;} = false;
 

@@ -439,11 +439,11 @@ public class StudentService : IStudentService
                 return result;
             }
         }
-        catch (Exception Ex)
+        catch (Exception)
         {
 
+            result.Message = Consts.ResumeConst.ResumeNotSaved;
         }
-        result.Message = Consts.ResumeConst.ResumeNotSaved;
         return result;
     }
 

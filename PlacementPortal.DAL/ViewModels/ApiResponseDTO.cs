@@ -1,6 +1,6 @@
 namespace PlacementPortal.DAL.ViewModels;
 
-public class ApiResponseDTO<T> 
+public class ApiResponseDTO<T>
 {
     public bool Success { get; set; } = false;
     public string? Message { get; set; }

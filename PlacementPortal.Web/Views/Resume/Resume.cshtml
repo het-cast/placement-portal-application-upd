@@ -19,6 +19,32 @@
   </div>
 </div>
 
+<div class="modal fade" id="resumeCommentAddModal" tabindex="-1" aria-labelledby="resumeCommentAddModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+    <div class="modal-content shadow rounded-3 border-0">
+      <div class="modal-header bg-gradient text-black"
+        style="background-color: linear-gradient(90deg, #667eea, #764ba2); !important">
+        <h5 class="modal-title fw-bold" id="viewApplicationModalLabel">Resume Comment</h5>
+        <button type="button" class="btn-close text-black" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="resumeCommentContainer" class="container-fluid d-flex justify-content-center align-items-center">
+          
+        </div>
+      </div>
+      <div class="modal-footer justify-content-end">
+        <button type="submit" id="resumeCommentSubmit" class="btn btn-light"
+          style="color: #764ba2; border: 1px solid #764ba2;">Save</button>
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal"
+          style="color: #764ba2; border: 1px solid #764ba2;">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 <Partial name="_validationScriptsPartial" />
 @section Scripts {
   <script src="~/js/resume.js"></script>
