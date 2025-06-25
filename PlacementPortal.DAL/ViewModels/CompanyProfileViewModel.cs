@@ -10,7 +10,7 @@ namespace PlacementPortal.DAL.ViewModels
         [StringLength(50, ErrorMessage = "Company name can't exceed 100 characters.")]
         public string Name { get; set; } = null!;
 
-        [Required]
+        [Required(ErrorMessage = "Website Url is required")]
         [Url(ErrorMessage = "Please enter a valid website URL.")]
         [Display(Name = "Company Website")]
         public string? CompanyWebsite { get; set; }

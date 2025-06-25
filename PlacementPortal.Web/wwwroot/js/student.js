@@ -28,6 +28,27 @@ $(document).on("click", "#personalDetailsSubmit", function (e) {
 
 $(document).on("click", "#StudentAcadmicDetailsFormSubmit", function (e) {
   e.preventDefault();
+
+  let sscPassingYear = parseInt($("#sscPassingYear").val(), 10);
+  let hscPassingYear = parseInt($("#hscPassingYear").val(), 10);
+  let collegePassingYear = parseInt($("#passoutYear").val(), 10);
+  console.log(collegePassingYear)
+  if (hscPassingYear < sscPassingYear + 2) {
+    toastr.error("Enter valid Hsc / Ssc Passing Year");
+    // $("#StudentAcadmicDetailsForm")
+    //     .find("input[id='sscPassingYear'], input[id='hscPassingYear']")
+    //     .addClass("is-invalid");
+    return;
+  }
+
+  if(collegePassingYear < (hscPassingYear + 4) || collegePassingYear < (sscPassingYear))
+  {
+    toastr.error("Enter a valid college passout year");
+    return;
+  }
+
+
+
   let studentAcademicDetailsStudentForm = $("#StudentAcadmicDetailsForm");
   $.validator.unobtrusive.parse(studentAcademicDetailsStudentForm);
   let studentAcademicDetailsStudentFormData = new FormData(
@@ -78,7 +99,7 @@ function AddResume(resumeFormData) {
             window.location.reload();
           }, 1500);
         }
-        else{
+        else {
           hideSpinner();
         }
 
@@ -146,7 +167,7 @@ function AddStudentAcademicDetails(academicDetailsFormData) {
             window.location.reload();
           }, 1500);
         }
-        else{
+        else {
           hideSpinner();
         }
       } else {
@@ -292,7 +313,7 @@ function GetDepartmentsList() {
       let selectHtml = $("#selectDepartmentStudent");
       selectHtml.empty();
 
-      selectHtml.append('<option value="">Select Department</option>');
+      selectHtml.append('<option value="" selected>Select Department</option>');
 
       data.departments.forEach((dept) => {
         selectHtml.append(`<option value="${dept.id}">${dept.name}</option>`);
@@ -314,6 +335,10 @@ function GetDepartmentIdForStudent() {
     success: function (data) {
       let selectHtml = $("#selectDepartmentStudent");
       selectHtml.val(data.departmentId);
+      console.log(data.departmentId)
+      if (data.departmentId == 0) {
+        selectHtml.val("")
+      }
     },
     error: function () {
       console.error("Failed to fetch department list");

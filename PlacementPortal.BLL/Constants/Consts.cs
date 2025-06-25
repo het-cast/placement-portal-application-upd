@@ -148,6 +148,8 @@ public class Consts
         public const string JobApplicationUpdateSuccessfully = "Job Applications Updated Successfully";
 
         public const string JobApplicationNotUpdated = "Job Applications Not Updated Successfully";
+
+        public const string AlreadyHiredStudent = "Student is already in hired status";
     }
 
     public class ResumeConst

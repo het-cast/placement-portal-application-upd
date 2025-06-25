@@ -156,13 +156,13 @@ public class ResumeService : IResumeService
 
             UserAccount user = await _unitOfWork.AuthenticationRepository.GetFirstOrDefault(ua => ua.Id == resume.StudentId)!;
 
-            if (resume.Comment == null || String.IsNullOrEmpty(resume.Comment))
+            if (resumeComment.ResumeComment == null || String.IsNullOrEmpty(resumeComment.ResumeComment))
             {
                 result.Message = Consts.NothingToBeAdded(Consts.EntityConst.ResumeComment);
                 return result;
             }
 
-            if (resume.Comment.ToLower().Trim() == resumeComment.ResumeComment.ToLower().Trim())
+            if (resume.Comment != null && resume.Comment.ToLower().Trim() == resumeComment.ResumeComment.ToLower().Trim())
             {
                 result.Success = Consts.GeneralConst.StatusSuccess;
                 result.Message = Consts.SavedMessage(Consts.EntityConst.Resume);

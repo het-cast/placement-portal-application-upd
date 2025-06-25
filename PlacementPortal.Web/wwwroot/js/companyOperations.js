@@ -216,7 +216,12 @@ $(document).on("click", "#updateCompanyProfileSubmit", function (e) {
 });
 
 
-$(document).on("click", ".delete-job-profile", function(){
+$(document).on("click", ".delete-company-profile", function(){
+  const companyId = $(this).attr("data-companyid");
+  $(".company-delete-btn").attr("data-companyid", companyId);
+})
+
+$(document).on("click", ".company-delete-btn", function(){
   const companyId = $(this).attr("data-companyid");
   DeleteComapnyProfile(companyId)
 })
@@ -256,11 +261,11 @@ function DeleteComapnyProfile(companyId) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message)
-
         GetCompaniesList();
       } else {
         toastr.error(response.message);
       }
+      $("#deleteCompanyModal").modal('hide');
     },
     error: function () {
       toastr.error("Company Profile not deleted successfully");

@@ -135,7 +135,8 @@ public class StudentService : IStudentService
                 DepartmentId = existingAcademicDetails.Branch,
                 PendingBacklog = existingAcademicDetails.PendingBacklog ?? 0,
                 CpiDiploma = existingAcademicDetails.CpiDiploma,
-                BranchName = existingAcademicDetails.BranchNavigation.Name
+                BranchName = existingAcademicDetails.BranchNavigation.Name,
+                StudentId = existingAcademicDetails.Id
             };
 
             return studentDetails;

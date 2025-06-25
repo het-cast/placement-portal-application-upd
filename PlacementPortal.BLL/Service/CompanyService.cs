@@ -538,7 +538,7 @@ public class CompanyService : ICompanyService
 
             List<CompanyJobListing> jobListings = await _unitOfWork.CompanyJobListingRepository.GetListInclude(jl => jl.CompanyId == companyIdInt && jl.IsDeleted == false, jl => jl.CompanyVisit!);
 
-            List<CompanyJobListingDTO> jobListingsDTO = jobListings.Select(jl => new CompanyJobListingDTO
+            List<CompanyJobListingDTO> jobListingsDTO = jobListings.OrderBy(j => j.Id).Select(jl => new CompanyJobListingDTO
             {
                 ApplicationEndDate = jl.CompanyVisit!.ApplicationEndDate,
                 ApplicationStartDate = jl.CompanyVisit.ApplicationStartDate,

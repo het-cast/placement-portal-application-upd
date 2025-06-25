@@ -68,12 +68,12 @@ else
                                 </a>
 
                                 <button id="updateCompanyJobListings" data-companyid="@company.CompanyId" class="jobs-button"
-                                    type="button" title="Edit @company.Name Profile">
+                                    type="button" title="Edit @company.Name Job Listings">
                                     Update Job Listings
                                 </button>
                                 
-                                <button data-companyid="@company.CompanyId" class="jobs-button delete-job-profile"
-                                    type="button" title="Edit @company.Name Profile">
+                                <button data-bs-toggle="modal" data-bs-target="#deleteCompanyModal" data-companyid="@company.CompanyId" class="jobs-button delete-company-profile"
+                                    type="button" title="Delete @company.Name Profile">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             }

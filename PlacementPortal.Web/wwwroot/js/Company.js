@@ -113,6 +113,7 @@ $(document).on("click", ".job-listing-apply-btn", function () {
   const companyJobId = $(this).attr("data-joblistingid");
   showSpinner();
   ApplyForJob(companyJobId);
+  RenderJobsByCompany();
 });
 
 function ApplyForJob(jobListingId) {
@@ -162,7 +163,6 @@ function GetCompaniesList() {
 function ResetStorageandRenderInitialView() {
   localStorage.removeItem("PartialViewFunctionName");
   localStorage.removeItem("PartialViewFunctionParams");
-  debugger;
   GetCompaniesList();
 }
 
@@ -225,12 +225,20 @@ $(document).on("click", "#submitJobFilters", function (e) {
   GetCompaniesList();
 });
 
+$(document).on('click', ".btn-applied", function(e)
+{
+  e.preventDefault();
+  // toastr.warning("Already applied")
+  toastr.open({ type: 'info', message: 'Already Applied to this Job Posting' });
+})
+
 function clearJobFilters() {
   $("#filterForm")[0].reset();
   $("#resultInfo").hide();
 }
 
 function RenderJobsByCompany() {
+  debugger;
   $.ajax({
     url: "/Company/GetJobListingsByCompany",
     type: "Post",
@@ -246,12 +254,48 @@ function RenderJobsByCompany() {
         toastr.error(response.message);
       }
       $("#jobModalBody").html(response);
+      HasAppliedToggle();
     },
     error: function (xhr, status, error) {
       console.warn(status);
       console.warn(xhr);
       console.warn(error);
     },
+  });
+}
+
+function HasAppliedToggle() {
+  const companyid = parseInt($(".job-listing-apply-btn").first().data("companyid"));
+  CheckListingAssociation(companyid);
+  // jobListingIds.push(parseInt($(this).data("joblistingid")));
+
+  // console.log(studentDetails);
+}
+
+function CheckListingAssociation(companyid) {
+  $.ajax({
+    url: '/JobApplication/GetJobApplicationsByCompanyAndStudent',
+    type: 'GET',
+    data: {
+      companyid: companyid
+    },
+    success: function (response) {
+      $(".job-listing-apply-btn").each(function () {
+        const jobId = parseInt($(this).data("joblistingid"));
+        const appliedJobIds = response.data;
+        console.log(appliedJobIds)
+
+        if (appliedJobIds.includes(jobId)) {
+          $(this).text("Applied")
+            .addClass("btn-applied")
+            .removeClass("btn-apply job-listing-apply-btn");
+            // .prop("disabled", true);
+        }
+      });
+    },
+    error: function () {
+      console.error("Error checking applied job listings.");
+    }
   });
 }
 

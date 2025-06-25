@@ -31,6 +31,7 @@ $(document).on("click", "#addStudentSubmit", function (e) {
   let addStudentFormData = new FormData(addStudentForm[0]);
 
   if (addStudentForm.valid()) {
+    showSpinner();
     AddStudentCredentials(addStudentFormData);
   }
 });
@@ -60,7 +61,7 @@ function AuthenticateUser(formData) {
       alert("An error occurred: " + error);
     },
   });
-}
+} 
 
 function AddStudentCredentials(formData) {
   $.ajax({
@@ -70,15 +71,31 @@ function AddStudentCredentials(formData) {
     processData: false,
     contentType: false,
     success: function (response) {
+      console.log(response);
       if (response.success) {
         toastr.success(response.message);
-        window.location.href = response.Data;
+        setTimeout(() => {
+          hideSpinner();
+          window.location.href = response.data;
+        }, 1500);
+        
       } else {
         toastr.error(response.message);
+        hideSpinner();
       }
     },
     error: function (xhr, status, error) {
       alert("An error occurred: " + error);
+      hideSpinner();
     },
   });
+}
+
+
+function showSpinner() {
+  $("#loader").show();
+}
+
+function hideSpinner() {
+  $("#loader").hide();
 }

@@ -1232,6 +1232,38 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\functionalsample_a392da46-bb64-4b72-b023-7cdfd60b83e6.pdf))</OriginalItemSpec>
     </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\functionalsample_ba6e1683-1df7-421e-a240-4fca0f6621dc.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/functionalsample_ba6e1683-1df7-421e-a240-4fca0f6621dc.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\functionalsample_ba6e1683-1df7-421e-a240-4fca0f6621dc.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\functionalsample_fd8c6ec9-3d00-49d9-aedd-20ffdd8a92b8.pdf))">
+      <SourceType>Package</SourceType>
+      <SourceId>PlacementPortal.Web</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/PlacementPortal.Web</BasePath>
+      <RelativePath>resumes/functionalsample_fd8c6ec9-3d00-49d9-aedd-20ffdd8a92b8.pdf</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\functionalsample_fd8c6ec9-3d00-49d9-aedd-20ffdd8a92b8.pdf))</OriginalItemSpec>
+    </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\resumes\Resume 11AAAA_56066cad-950a-42fe-8330-6ae691c9000f.pdf))">
       <SourceType>Package</SourceType>
       <SourceId>PlacementPortal.Web</SourceId>

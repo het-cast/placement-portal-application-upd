@@ -151,7 +151,9 @@ function UpdateJobApplication(applicationId, applyStatus) {
         GetJobApplications();
       }
       else{
-        toatr.error(response.message)
+        toastr.error(response.message);
+        $("#editApplicationStatusModal").modal("hide");
+        GetJobApplications();
       }
     },
     error: function (xhr, status, error) {

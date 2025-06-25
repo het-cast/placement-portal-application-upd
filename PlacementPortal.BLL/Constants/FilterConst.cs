@@ -33,4 +33,6 @@ public static class FilterConst
     public const string StudentIdSort = "StudentId";
 
     public const string DeptIdSort = "DepartmentId";
+
+    public const string CompanySort = "Company";
 }

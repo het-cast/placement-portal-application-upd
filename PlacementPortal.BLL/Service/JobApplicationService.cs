@@ -393,6 +393,18 @@ public class JobApplicationService : IJobApplicationService
                 return result;
             }
 
+            JobApplication jobAppAlreadyHired = await _unitOfWork.JobApplicationRepository.GetFirstOrDefault(j => j.StudentId == jobApplication.StudentId && j.ApplyStatus == (int)JobApplicationEnum.Hired && j.IsDeleted == false)!;
+
+            if (applyStatus == (int)JobApplicationEnum.Hired)
+            {
+                if (jobAppAlreadyHired != null)
+                {
+                    result.Message = Consts.JobApplicationConst.AlreadyHiredStudent;
+                    return result;
+                }
+            }
+
+
             jobApplication.ApplyStatus = applyStatus;
             jobApplication.ModifiedAt = DateTime.Now;
             jobApplication.ModifiedBy = userAccount.Id;
@@ -412,6 +424,15 @@ public class JobApplicationService : IJobApplicationService
 
             return result;
         }
+    }
+
+    public async Task<ApiResponseDTO<List<int>>> GetJobApplicationsByStudentForCompanyId(int companyId)
+    {
+        TokenDataDTO tokenData = _globalService.GetTokenData();
+        List<JobApplication> listings = await _unitOfWork.JobApplicationRepository.GetListInclude(j => j.StudentId == tokenData.UserId && j.CompanyListing.CompanyId == companyId, j => j.CompanyListing, j => j.CompanyListing.Company);
+        List<int> listingIds = listings.Select(li => li.CompanyListingId).ToList();
+
+        return new ApiResponseDTO<List<int>>(Consts.GeneralConst.StatusSuccess, "Data fetched successfully", listingIds);
     }
 
 }

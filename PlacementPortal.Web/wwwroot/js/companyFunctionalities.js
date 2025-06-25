@@ -104,6 +104,16 @@ $(document).on("click", "#saveJobProfiles", function (e) {
 
   const companyId = getCompanyIdFromQuery();
 
+  const applicationStart = $("#applicationStartDate").val();
+  const applicationEnd = $("#applicationEndDate").val();
+
+  if (applicationStart == "0001-01-01" || applicationEnd == "0001-01-01") {
+    toastr.error("Please enter valid date(s)");
+    return;
+  }
+
+  console.log($("#applicationStartDate").val() == "0001-01-01");
+  console.log(`Application Start date is : ${$("#applicationStartDate").val()}`);
   const applicationStartDate = new Date($("#applicationStartDate").val());
   const applicationEndDate = new Date($("#applicationEndDate").val());
   const minCgpaRequired = parseFloat($("#minimumCGPAReq").val());
@@ -120,6 +130,17 @@ $(document).on("click", "#saveJobProfiles", function (e) {
 
   if (isNaN(minCgpaRequired) || isNaN(maxBacklogsAllowed)) {
     toastr.error("Min CGPA and Max Backlogs must be a number");
+    return;
+  }
+
+
+  if (!applicationStartDate || applicationStartDate === "Mon Jan 01 0001 05:53:28 GMT+0553 (India Standard Time)") {
+    toastr.error("Application end date cannot be empty or invalid.");
+    return;
+  }
+
+  if (!applicationStartDate || !applicationEndDate) {
+    toastr.error("Application start date or end date cannot be empty");
     return;
   }
 
@@ -153,9 +174,7 @@ $(document).on("click", "#saveJobProfiles", function (e) {
     // Empty or invalid value check
     if (
       !jobProfile ||
-      jobProfile.length < 2 ||
       !jobDomain ||
-      jobDomain.length < 2 ||
       isNaN(minSalary) ||
       isNaN(maxSalary) ||
       !salaryUnit
@@ -170,8 +189,26 @@ $(document).on("click", "#saveJobProfiles", function (e) {
       break;
     }
 
-    if (minSalary < 0 || maxSalary < 0) {
-      toastr.error("Salaries must be non-negative numbers.");
+    if (jobProfile.length < 2 || jobProfile.length > 90) {
+      toastr.error("Job Profile should have length > 2 and < 90");
+      isValid = false;
+      break;
+    }
+
+    console.log(`Check this 0.5 thing`)
+    console.log(0.5 < 0.211212);
+
+    if (minSalary < 0.5 || maxSalary < 0.5) {
+      toastr.error("Salaries must be non-negative numbers > 0.5.");
+      $row
+        .find("input[name='minSalary'], input[name='maxSalary']")
+        .addClass("is-invalid");
+      isValid = false;
+      break;
+    }
+
+    if (minSalary > 99 || maxSalary > 99) {
+      toastr.error("Salary should be below 100");
       $row
         .find("input[name='minSalary'], input[name='maxSalary']")
         .addClass("is-invalid");
@@ -234,6 +271,7 @@ $(document).on("click", "#saveJobProfiles", function (e) {
     JobListings: jobListings,
   };
 
+  showSpinner();
   AddJobProfiles(JobListingData);
 });
 
@@ -244,6 +282,7 @@ $(document).on("click", "#SaveCompanyAndNavigateJob", function (e) {
   let companyProfileFormData = new FormData(companyProfileForm[0]);
 
   if (companyProfileForm.valid()) {
+    showSpinner();
     SaveCompanyProfileDetails(companyProfileFormData);
   }
 });
@@ -257,52 +296,32 @@ $(document).on("click", "#updateCompanyProfileSubmit", function (e) {
   companyProfileFormData.append("companyId", companyId);
 
   if (companyProfileForm.valid()) {
+    showSpinner();
     UpdateCompanyProfileDetails(companyProfileFormData);
   }
 });
 
-$(document).on("click", "#updateCompanyJobListings", async function (e) {
-  e.preventDefault()
-  let companyEncryptedId = "";
-  const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
-  CompanyProfileAddedId = companyIdToBeUpdated;
-  $.ajax({
-    url: "/Company/GetCompanyId",
-    type: "GET",
-    data: companyIdToBeUpdated,
-    success: function (response) {
-      if (response.success) {
-        console.log(response)
-      } else {
+// $(document).on("click", "#updateCompanyJobListings", async function (e) {
+//   e.preventDefault()
+//   let companyEncryptedId = "";
+//   const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
+//   CompanyProfileAddedId = companyIdToBeUpdated;
+//   $.ajax({
+//     url: "/Company/GetCompanyId",
+//     type: "GET",
+//     data: companyIdToBeUpdated,
+//     success: function (response) {
+//       if (response.success) {
+//         console.log(response)
+//       } else {
 
-      }
-    },
-    error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
-    },
-  });
-});
-
-function UpdateCompanyProfileDetails(companyProfileFormData) {
-  $.ajax({
-    url: "/Company/UpdateCompanyProfile",
-    type: "POST",
-    data: companyProfileFormData,
-    processData: false,
-    contentType: false,
-    success: function (response) {
-      if (response.success) {
-        toastr.success(response.message);
-        ResetStorageandRenderInitialView();
-      } else {
-        toastr.error(response.message);
-      }
-    },
-    error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
-    },
-  });
-}
+//       }
+//     },
+//     error: function (xhr, status, error) {
+//       alert("An error occurred: " + error);
+//     },
+//   });
+// });
 
 function UpdateCompanyProfileDetails(companyProfileFormData) {
   $.ajax({
@@ -314,8 +333,12 @@ function UpdateCompanyProfileDetails(companyProfileFormData) {
     success: function (response) {
       if (response.success) {
         toastr.success(response.message);
-        ResetStorageandRenderInitialView();
+        setTimeout(() => {
+          hideSpinner();
+          window.location.href = "/Company/Company";
+        }, 1500);
       } else {
+        hideSpinner();
         toastr.error(response.message);
       }
     },
@@ -365,13 +388,25 @@ function AddJobProfiles(JobProfileData) {
         toastr.success(response.message);
         if (response.data != null) {
           setTimeout(() => {
+            // hideSpinner();
             toastr.error(response.data + "Listings are associated with applications that are currently in In Progress state can't be deleted");
           }, 500);
+          setTimeout(() => {
+            hideSpinner();
+            window.location.href = "/Company/Company";
+          }, 4000);
         }
-        console.log(response)
-        // window.location.href = "/Company/Company";
+        if (response.data == null) {
+          setTimeout(() => {
+            hideSpinner();
+            window.location.href = "/Company/Company";
+          }, 1500);
+        }
+
+
         // GetCompaniesList();
       } else {
+        hideSpinner();
         toastr.error(response.message || "Failed to save listings.");
       }
     },
@@ -392,8 +427,13 @@ function SaveCompanyProfileDetails(companyProfileFormData) {
       if (response.success) {
         toastr.success(response.message);
         CompanyProfileAddedId = response.data;
-        window.location.href = `/Company/JobListings?companyId=${CompanyProfileAddedId}`;
+        setTimeout(() => {
+          hideSpinner();
+          window.location.href = `/Company/JobListings?companyId=${CompanyProfileAddedId}`;
+        }, 1500);
+
       } else {
+        hideSpinner();
         toastr.error(response.message);
       }
     },
@@ -451,6 +491,8 @@ async function UpdateListingsFormWithData(data) {
   if (!areJobListingsEmpty) {
     $("#applicationEndDate").val(data[0].applicationEndDate);
     $("#applicationStartDate").val(data[0].applicationStartDate);
+    $("#applicationStartDate").addClass("pe-none").attr('tabindex', '-1');
+
     $("#minimumCGPAReq").val(data[0].minCgpaRequired);
     $("#maximumBacksAllowed").val(data[0].maxBacklogsAllowed);
 
@@ -528,3 +570,10 @@ async function UpdateListingsFormWithData(data) {
   $("#saveJobProfiles").attr("data-submittype", "Update");
 }
 
+function showSpinner() {
+  $("#loader").show();
+}
+
+function hideSpinner() {
+  $("#loader").hide();
+}

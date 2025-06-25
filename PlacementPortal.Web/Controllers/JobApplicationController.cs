@@ -119,5 +119,22 @@ public class JobApplicationController : Controller
         }
     }
 
+    [HttpGet]
+    public async Task<IActionResult> GetJobApplicationsByCompanyAndStudent(int companyId)
+    {
+        try
+        {
+            ApiResponseDTO<List<int>> apiResponse = await _jobApplicationService.GetJobApplicationsByStudentForCompanyId(companyId);
+
+            return Json(apiResponse);
+        }
+        catch(Exception)
+        {
+            return Json(ApiResponse.Fail<string>("Failed to retrive application data for students"));
+        }
+
+
+    }
+
 }
 

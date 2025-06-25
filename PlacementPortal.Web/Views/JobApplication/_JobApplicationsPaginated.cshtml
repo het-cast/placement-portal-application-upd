@@ -27,7 +27,15 @@ else
               </div>
             </div>
           </th>
-          <th>Company</th>
+          <th><div class="d-flex gap-2 justify-content-center flex-wrap">
+              <span>Company</span>
+              <div class="sorting-filters">
+                <i class="fa-solid fa-arrow-down sort-order-jobappstudent" data-sortcolumn="@FilterConst.CompanyNameSort"
+                  data-sortorder="@FilterConst.Descending"></i>
+                <i class="fa-solid fa-arrow-up sort-order-jobappstudent" data-sortcolumn="@FilterConst.CompanyNameSort"
+                  data-sortorder="@FilterConst.Ascending"></i>
+              </div>
+            </div></th>
           <th>Job Profile</th>
           <th>Apply Status</th>
           <th>

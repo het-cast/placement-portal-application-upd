@@ -5,17 +5,22 @@ namespace PlacementPortal.DAL.ViewModels;
 public class UserDetailsDTO
 {
     [Required(ErrorMessage = "Please enter First Name")]
+    [RegularExpression(@"^\S+$", ErrorMessage = "First Name cannot contain spaces")]
     public string? FirstName { get; set; } = null!;
 
     [Required(ErrorMessage = "Please enter Middle Name")]
+    [RegularExpression(@"^\S+$", ErrorMessage = "Middle Name cannot contain spaces")]
     public string? MiddleName { get; set; }
 
     [Required(ErrorMessage = "Please enter Last Name")]
+    [RegularExpression(@"^\S+$", ErrorMessage = "Last Name cannot contain spaces")]
     public string? LastName { get; set; } = null!;
 
     [Required]
     [Phone]
-    [RegularExpression("^[6-9][0-9]{9}$", ErrorMessage = "Phone number must start with 6 or 7 and should be 10 digits.")]
+    // [RegularExpression("^[6-9][0-9]{9}$", ErrorMessage = "Phone number must start with 6 or 7 and should be 10 digits.")]
+    [RegularExpression(@"^\s*[6-9]\d{9}\s*$", ErrorMessage = "Phone number must be 10 digits, start with 6-9, and contain no spaces.")]
+
     public long? Phone { get; set; } 
 
     [Required]
