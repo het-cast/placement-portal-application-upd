@@ -42,6 +42,8 @@ public partial class PlacementPortalDbContext : DbContext
 
     public virtual DbSet<Notification> Notifications { get; set; }
 
+    public virtual DbSet<NotificationUserMapping> NotificationUserMappings { get; set; }
+
     public virtual DbSet<PlacedStudent> PlacedStudents { get; set; }
 
     public virtual DbSet<Resume> Resumes { get; set; }
@@ -413,16 +415,40 @@ public partial class PlacementPortalDbContext : DbContext
                 .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("created_at");
-            entity.Property(e => e.IsRead)
-                .HasDefaultValueSql("false")
-                .HasColumnName("is_read");
             entity.Property(e => e.Message).HasColumnName("message");
-            entity.Property(e => e.ReadAt)
-                .HasColumnType("timestamp without time zone")
-                .HasColumnName("read_at");
             entity.Property(e => e.RedirectUrl).HasColumnName("redirect_url");
             entity.Property(e => e.Title).HasColumnName("title");
+        });
+
+        modelBuilder.Entity<NotificationUserMapping>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("notification_user_mapping_pkey");
+
+            entity.ToTable("notification_user_mapping");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("now()")
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("created_at");
+            entity.Property(e => e.IsDeleted).HasColumnName("is_deleted");
+            entity.Property(e => e.IsRead).HasColumnName("is_read");
+            entity.Property(e => e.ModifiedAt)
+                .HasDefaultValueSql("now()")
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("modified_at");
+            entity.Property(e => e.NotificationId).HasColumnName("notification_id");
             entity.Property(e => e.UserId).HasColumnName("user_id");
+
+            entity.HasOne(d => d.Notification).WithMany(p => p.NotificationUserMappings)
+                .HasForeignKey(d => d.NotificationId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("notification_user_mapping_notification_id_fkey");
+
+            entity.HasOne(d => d.User).WithMany(p => p.NotificationUserMappings)
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("notification_user_mapping_user_id_fkey");
         });
 
         modelBuilder.Entity<PlacedStudent>(entity =>

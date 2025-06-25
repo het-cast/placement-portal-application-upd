@@ -36,6 +36,8 @@ public class UnitOfWork : IUnitOfWork
 
     public INotificationRepository NotificationRepository => new NotificationRepository(_context);
 
+    public INotificationMappingRepository NotificationMappingRepository => new NotificationMappingRepository(_context);
+
     public async Task<OperationStatusDTO> SaveChangesAsync()
     {
         OperationStatusDTO result = new();

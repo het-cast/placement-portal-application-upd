@@ -26,6 +26,8 @@ public interface IUnitOfWork
 
     INotificationRepository NotificationRepository { get ;}
 
+    INotificationMappingRepository NotificationMappingRepository { get ;}
+
     Task<OperationStatusDTO> SaveChangesAsync();
 
 }

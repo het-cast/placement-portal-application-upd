@@ -7813,11 +7813,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
+      "projectUniqueName": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
       "projectName": "PlacementPortal.Web",
-      "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
+      "projectPath": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\PlacementPortal.Web.csproj",
       "packagesPath": "C:\\Users\\pcq16\\.nuget\\packages\\",
-      "outputPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\",
+      "outputPath": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\pcq16\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -7832,8 +7832,8 @@
         "net7.0": {
           "targetAlias": "net7.0",
           "projectReferences": {
-            "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj": {
-              "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj"
+            "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj": {
+              "projectPath": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj"
             }
           }
         }

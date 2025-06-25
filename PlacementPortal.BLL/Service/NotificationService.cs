@@ -1,5 +1,6 @@
 using System.Buffers;
 using Microsoft.AspNetCore.SignalR;
+using Org.BouncyCastle.Ocsp;
 using PlacementPortal.BLL.Constants;
 using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.Hubs;
@@ -45,12 +46,17 @@ public class NotificationService : INotificationService
 
         Notification notification = new()
         {
-            IsRead = false,
             Message = message,
-            UserId = userId,
         };
 
-        GenericReturnDTO addResult = await _unitOfWork.NotificationRepository.Add(notification);
+        NotificationUserMapping notificationMapping = new()
+        {
+            UserId = userId,
+            Notification = notification
+        };
+
+        GenericReturnDTO addResultNotification = await _unitOfWork.NotificationRepository.Add(notification);
+        GenericReturnDTO addResultNotificationMapping = await _unitOfWork.NotificationMappingRepository.Add(notificationMapping);
         await _unitOfWork.SaveChangesAsync();
 
         result.Success = Consts.GeneralConst.StatusSuccess;
@@ -66,22 +72,29 @@ public class NotificationService : INotificationService
         OperationStatusDTO result = new();
 
         List<UserAccountDTO> students = await GetStudentsList();
+        Notification notification = new()
+        {
+            Message = message,
+        };
 
-        List<Notification> notifications = new();
+        await _unitOfWork.NotificationRepository.Add(notification);
+        await _unitOfWork.SaveChangesAsync();
+
+        List<NotificationUserMapping> notificationMappings = new();
 
         foreach (var student in students)
         {
-            Notification notification = new()
+            NotificationUserMapping notificationMapping = new()
             {
-                IsRead = false,
-                Message = message,
+                Notification = notification,
                 UserId = student.Id,
             };
 
-            notifications.Add(notification);
+            notificationMappings.Add(notificationMapping);
         }
 
-        await _unitOfWork.NotificationRepository.AddRange(notifications);
+
+        await _unitOfWork.NotificationMappingRepository.AddRange(notificationMappings);
         result.Success = true;
         result.Message = Consts.AddedMessage(Consts.EntityConst.Notfication);
         return result;
@@ -110,14 +123,15 @@ public class NotificationService : INotificationService
         try
         {
             TokenDataDTO tokenData = _globalService.GetTokenData();
-            (int totalCount, List<NotificationDTO> notifications) = await _unitOfWork.NotificationRepository
+            (int totalCount, List<NotificationDTO> notifications) = await _unitOfWork.NotificationMappingRepository
                                                              .GetListAllDTOs(
-                                                                n => n.IsRead == false && n.UserId == tokenData.UserId,
+                                                                n => !n.IsRead && n.UserId == tokenData.UserId && !n.IsDeleted,
                                                                 n => new NotificationDTO
                                                                 {
                                                                     CreatedAt = n.CreatedAt ?? DateTime.Now,
-                                                                    Message = n.Message,
-                                                                    IsRead = n.IsRead ?? false
+                                                                    Message = n.Notification.Message,
+                                                                    IsRead = n.IsRead,
+                                                                    Id = n.Id
                                                                 }
                                                                 );
 
@@ -127,6 +141,30 @@ public class NotificationService : INotificationService
         {
             return new List<NotificationDTO>();
         }
+    }
+
+    public async Task<OperationStatusDTO> ReadAllNotificationsOfCurrentUser()
+    {
+        OperationStatusDTO result = new();
+        try
+        {
+            TokenDataDTO tokenData = _globalService.GetTokenData();
+            List<NotificationUserMapping> notificationMappings = await _unitOfWork.NotificationMappingRepository.GetList(n => n.UserId == tokenData.UserId && !n.IsRead && !n.IsDeleted);
+            foreach (var notification in notificationMappings)
+            {
+                notification.IsRead = true;
+            }
+
+            _unitOfWork.NotificationMappingRepository.UpdateRange(notificationMappings);
+            result.Success = Consts.GeneralConst.StatusSuccess;
+            result.Message = Consts.NotificationConst.MarkedAsReadAll;
+        }
+        catch (Exception)
+        {
+            result.Message = Consts.NotificationConst.NotMarkedAsRead;
+            return result;
+        }
+        return result;
     }
 
 }

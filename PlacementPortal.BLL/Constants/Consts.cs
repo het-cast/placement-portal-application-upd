@@ -55,6 +55,19 @@ public class Consts
 
     }
 
+    public class NotificationConst
+    {
+        public const string NotificationFetchingFailed = "Failed to fetch notifications";
+
+        public const string NotficationsFetched = "Fetched Notifications";
+
+        public const string MarkedAsRead = "Marked as read successfully";
+
+        public const string MarkedAsReadAll = "All Notifications marked as read successfully";
+
+        public const string NotMarkedAsRead = "Notifications not marked as read";
+    }
+
     public class StudentConst
     {
         public const string EligibilityCriteriaNotMet = "Student does not meet the eligibility criteria.";

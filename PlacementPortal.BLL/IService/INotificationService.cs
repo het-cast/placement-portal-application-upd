@@ -13,4 +13,6 @@ public interface INotificationService
     Task NotifyRoleAsync(string role, string message);
 
     Task<List<NotificationDTO>> RetrieveNotificationsForCurrentUser();
+
+    Task<OperationStatusDTO> ReadAllNotificationsOfCurrentUser();
 }

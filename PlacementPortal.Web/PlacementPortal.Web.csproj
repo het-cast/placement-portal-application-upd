@@ -2,8 +2,6 @@
   <ItemGroup>
     <ProjectReference Include="..\PlacementPortal.BLL\PlacementPortal.BLL.csproj" />
   </ItemGroup>
-  <ItemGroup>
-  </ItemGroup>
   <PropertyGroup>
     <TargetFramework>net7.0</TargetFramework>
     <Nullable>enable</Nullable>

@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "XLw3oU3uXo0cW3gQmLiLY+2a8XdptlI2Th2cfCOkrX4=",
+  "Hash": "XVV1DV2eeAe6ozWJaN3YarpO0odIGvtM1BsBl1AFSkk=",
   "Source": "PlacementPortal.Web",
   "BasePath": "_content/PlacementPortal.Web",
   "Mode": "Default",
@@ -10,17 +10,17 @@
     {
       "Name": "PlacementPortal.Web\\wwwroot",
       "Source": "PlacementPortal.Web",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "Pattern": "**"
     }
   ],
   "Assets": [
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\bundle\\PlacementPortal.Web.styles.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\bundle\\PlacementPortal.Web.styles.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Computed",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\bundle\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\bundle\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "PlacementPortal.Web.styles.css",
       "AssetKind": "All",
@@ -31,13 +31,13 @@
       "AssetTraitValue": "ApplicationBundle",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\bundle\\PlacementPortal.Web.styles.css"
+      "OriginalItemSpec": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\bundle\\PlacementPortal.Web.styles.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\projectbundle\\PlacementPortal.Web.bundle.scp.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\projectbundle\\PlacementPortal.Web.bundle.scp.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Computed",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\projectbundle\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\projectbundle\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "PlacementPortal.Web.bundle.scp.css",
       "AssetKind": "All",
@@ -48,13 +48,13 @@
       "AssetTraitValue": "ProjectBundle",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\projectbundle\\PlacementPortal.Web.bundle.scp.css"
+      "OriginalItemSpec": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\obj\\Debug\\net7.0\\scopedcss\\projectbundle\\PlacementPortal.Web.bundle.scp.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\css\\site.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\css\\site.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "css/site.css",
       "AssetKind": "All",
@@ -68,10 +68,10 @@
       "OriginalItemSpec": "wwwroot\\css\\site.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\favicon.ico",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\favicon.ico",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "favicon.ico",
       "AssetKind": "All",
@@ -85,10 +85,10 @@
       "OriginalItemSpec": "wwwroot\\favicon.ico"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\Authentication.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\Authentication.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/Authentication.js",
       "AssetKind": "All",
@@ -102,10 +102,10 @@
       "OriginalItemSpec": "wwwroot\\js\\Authentication.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\Company.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\Company.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/Company.js",
       "AssetKind": "All",
@@ -119,10 +119,10 @@
       "OriginalItemSpec": "wwwroot\\js\\Company.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\companyFunctionalities.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\companyFunctionalities.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/companyFunctionalities.js",
       "AssetKind": "All",
@@ -136,10 +136,10 @@
       "OriginalItemSpec": "wwwroot\\js\\companyFunctionalities.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\companyOperations.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\companyOperations.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/companyOperations.js",
       "AssetKind": "All",
@@ -153,10 +153,10 @@
       "OriginalItemSpec": "wwwroot\\js\\companyOperations.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\dashboard.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\dashboard.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/dashboard.js",
       "AssetKind": "All",
@@ -170,10 +170,10 @@
       "OriginalItemSpec": "wwwroot\\js\\dashboard.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\jobApplication.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\jobApplication.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/jobApplication.js",
       "AssetKind": "All",
@@ -187,10 +187,10 @@
       "OriginalItemSpec": "wwwroot\\js\\jobApplication.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\jobApplicationTPO.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\jobApplicationTPO.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/jobApplicationTPO.js",
       "AssetKind": "All",
@@ -204,10 +204,10 @@
       "OriginalItemSpec": "wwwroot\\js\\jobApplicationTPO.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\jobListing.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\jobListing.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/jobListing.js",
       "AssetKind": "All",
@@ -221,10 +221,10 @@
       "OriginalItemSpec": "wwwroot\\js\\jobListing.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\resume.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\resume.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/resume.js",
       "AssetKind": "All",
@@ -238,10 +238,10 @@
       "OriginalItemSpec": "wwwroot\\js\\resume.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\site.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\site.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/site.js",
       "AssetKind": "All",
@@ -255,10 +255,10 @@
       "OriginalItemSpec": "wwwroot\\js\\site.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\student.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\js\\student.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "js/student.js",
       "AssetKind": "All",
@@ -272,10 +272,10 @@
       "OriginalItemSpec": "wwwroot\\js\\student.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.css",
       "AssetKind": "All",
@@ -289,10 +289,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.css.map",
       "AssetKind": "All",
@@ -306,10 +306,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.min.css",
       "AssetKind": "All",
@@ -323,10 +323,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
       "AssetKind": "All",
@@ -340,10 +340,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
       "AssetKind": "All",
@@ -357,10 +357,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
       "AssetKind": "All",
@@ -374,10 +374,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
       "AssetKind": "All",
@@ -391,10 +391,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
       "AssetKind": "All",
@@ -408,10 +408,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.css",
       "AssetKind": "All",
@@ -425,10 +425,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.css.map",
       "AssetKind": "All",
@@ -442,10 +442,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.min.css",
       "AssetKind": "All",
@@ -459,10 +459,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
       "AssetKind": "All",
@@ -476,10 +476,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
       "AssetKind": "All",
@@ -493,10 +493,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
       "AssetKind": "All",
@@ -510,10 +510,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
       "AssetKind": "All",
@@ -527,10 +527,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
       "AssetKind": "All",
@@ -544,10 +544,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.css",
       "AssetKind": "All",
@@ -561,10 +561,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.css.map",
       "AssetKind": "All",
@@ -578,10 +578,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.min.css",
       "AssetKind": "All",
@@ -595,10 +595,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
       "AssetKind": "All",
@@ -612,10 +612,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
       "AssetKind": "All",
@@ -629,10 +629,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
       "AssetKind": "All",
@@ -646,10 +646,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
       "AssetKind": "All",
@@ -663,10 +663,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
       "AssetKind": "All",
@@ -680,10 +680,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.css",
       "AssetKind": "All",
@@ -697,10 +697,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.css.map",
       "AssetKind": "All",
@@ -714,10 +714,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.min.css",
       "AssetKind": "All",
@@ -731,10 +731,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.min.css.map",
       "AssetKind": "All",
@@ -748,10 +748,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.css",
       "AssetKind": "All",
@@ -765,10 +765,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.css.map",
       "AssetKind": "All",
@@ -782,10 +782,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.min.css",
       "AssetKind": "All",
@@ -799,10 +799,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
       "AssetKind": "All",
@@ -816,10 +816,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.js",
       "AssetKind": "All",
@@ -833,10 +833,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.js.map",
       "AssetKind": "All",
@@ -850,10 +850,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.min.js",
       "AssetKind": "All",
@@ -867,10 +867,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
       "AssetKind": "All",
@@ -884,10 +884,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.js",
       "AssetKind": "All",
@@ -901,10 +901,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.js.map",
       "AssetKind": "All",
@@ -918,10 +918,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.min.js",
       "AssetKind": "All",
@@ -935,10 +935,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
       "AssetKind": "All",
@@ -952,10 +952,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.js",
       "AssetKind": "All",
@@ -969,10 +969,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.js.map",
       "AssetKind": "All",
@@ -986,10 +986,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.min.js",
       "AssetKind": "All",
@@ -1003,10 +1003,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.min.js.map",
       "AssetKind": "All",
@@ -1020,10 +1020,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\bootstrap\\LICENSE",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/bootstrap/LICENSE",
       "AssetKind": "All",
@@ -1037,10 +1037,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\LICENSE"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
       "AssetKind": "All",
@@ -1054,10 +1054,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
       "AssetKind": "All",
@@ -1071,10 +1071,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery-validation-unobtrusive/LICENSE.txt",
       "AssetKind": "All",
@@ -1088,10 +1088,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery-validation/dist/additional-methods.js",
       "AssetKind": "All",
@@ -1105,10 +1105,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery-validation/dist/additional-methods.min.js",
       "AssetKind": "All",
@@ -1122,10 +1122,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery-validation/dist/jquery.validate.js",
       "AssetKind": "All",
@@ -1139,10 +1139,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery-validation/dist/jquery.validate.min.js",
       "AssetKind": "All",
@@ -1156,10 +1156,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery-validation/LICENSE.md",
       "AssetKind": "All",
@@ -1173,10 +1173,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\LICENSE.md"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery/dist/jquery.js",
       "AssetKind": "All",
@@ -1190,10 +1190,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery\\dist\\jquery.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery/dist/jquery.min.js",
       "AssetKind": "All",
@@ -1207,10 +1207,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery\\dist\\jquery.min.js"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery/dist/jquery.min.map",
       "AssetKind": "All",
@@ -1224,10 +1224,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery\\dist\\jquery.min.map"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\lib\\jquery\\LICENSE.txt",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "lib/jquery/LICENSE.txt",
       "AssetKind": "All",
@@ -1241,10 +1241,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery\\LICENSE.txt"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_1caf35dd-b516-4c16-af14-3d7f974429e9.docx",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_1caf35dd-b516-4c16-af14-3d7f974429e9.docx",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/ATS classic HR resume_1caf35dd-b516-4c16-af14-3d7f974429e9.docx",
       "AssetKind": "All",
@@ -1258,10 +1258,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\ATS classic HR resume_1caf35dd-b516-4c16-af14-3d7f974429e9.docx"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_c9198261-f8cc-4e6e-87de-ff955aff40af.docx",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_c9198261-f8cc-4e6e-87de-ff955aff40af.docx",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/ATS classic HR resume_c9198261-f8cc-4e6e-87de-ff955aff40af.docx",
       "AssetKind": "All",
@@ -1275,10 +1275,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\ATS classic HR resume_c9198261-f8cc-4e6e-87de-ff955aff40af.docx"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_ee5f7154-203e-4e0d-ab0b-040532efcbd3.docx",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\ATS classic HR resume_ee5f7154-203e-4e0d-ab0b-040532efcbd3.docx",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/ATS classic HR resume_ee5f7154-203e-4e0d-ab0b-040532efcbd3.docx",
       "AssetKind": "All",
@@ -1292,10 +1292,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\ATS classic HR resume_ee5f7154-203e-4e0d-ab0b-040532efcbd3.docx"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\functionalsample_72462e36-5d22-4d9c-86ec-2dbf9865e898_0680a305-37ba-4ca5-bba0-fc5d4515ec66.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\functionalsample_72462e36-5d22-4d9c-86ec-2dbf9865e898_0680a305-37ba-4ca5-bba0-fc5d4515ec66.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/functionalsample_72462e36-5d22-4d9c-86ec-2dbf9865e898_0680a305-37ba-4ca5-bba0-fc5d4515ec66.pdf",
       "AssetKind": "All",
@@ -1309,10 +1309,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\functionalsample_72462e36-5d22-4d9c-86ec-2dbf9865e898_0680a305-37ba-4ca5-bba0-fc5d4515ec66.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\functionalsample_72462e36-5d22-4d9c-86ec-2dbf9865e898.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\functionalsample_72462e36-5d22-4d9c-86ec-2dbf9865e898.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/functionalsample_72462e36-5d22-4d9c-86ec-2dbf9865e898.pdf",
       "AssetKind": "All",
@@ -1326,10 +1326,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\functionalsample_72462e36-5d22-4d9c-86ec-2dbf9865e898.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\functionalsample_a392da46-bb64-4b72-b023-7cdfd60b83e6.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\functionalsample_a392da46-bb64-4b72-b023-7cdfd60b83e6.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/functionalsample_a392da46-bb64-4b72-b023-7cdfd60b83e6.pdf",
       "AssetKind": "All",
@@ -1343,10 +1343,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\functionalsample_a392da46-bb64-4b72-b023-7cdfd60b83e6.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\functionalsample_ba6e1683-1df7-421e-a240-4fca0f6621dc.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\functionalsample_ba6e1683-1df7-421e-a240-4fca0f6621dc.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/functionalsample_ba6e1683-1df7-421e-a240-4fca0f6621dc.pdf",
       "AssetKind": "All",
@@ -1360,10 +1360,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\functionalsample_ba6e1683-1df7-421e-a240-4fca0f6621dc.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\functionalsample_fd8c6ec9-3d00-49d9-aedd-20ffdd8a92b8.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\functionalsample_fd8c6ec9-3d00-49d9-aedd-20ffdd8a92b8.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/functionalsample_fd8c6ec9-3d00-49d9-aedd-20ffdd8a92b8.pdf",
       "AssetKind": "All",
@@ -1377,10 +1377,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\functionalsample_fd8c6ec9-3d00-49d9-aedd-20ffdd8a92b8.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume 11AAAA_56066cad-950a-42fe-8330-6ae691c9000f.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume 11AAAA_56066cad-950a-42fe-8330-6ae691c9000f.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume 11AAAA_56066cad-950a-42fe-8330-6ae691c9000f.pdf",
       "AssetKind": "All",
@@ -1394,10 +1394,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume 11AAAA_56066cad-950a-42fe-8330-6ae691c9000f.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume 11AAAA_a4599983-e757-4104-9069-6bb7c120a927.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume 11AAAA_a4599983-e757-4104-9069-6bb7c120a927.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume 11AAAA_a4599983-e757-4104-9069-6bb7c120a927.pdf",
       "AssetKind": "All",
@@ -1411,10 +1411,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume 11AAAA_a4599983-e757-4104-9069-6bb7c120a927.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_0316ffbc-5e02-40b0-823d-876c5e69be0b.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_0316ffbc-5e02-40b0-823d-876c5e69be0b.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_0316ffbc-5e02-40b0-823d-876c5e69be0b.pdf",
       "AssetKind": "All",
@@ -1428,10 +1428,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_0316ffbc-5e02-40b0-823d-876c5e69be0b.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_28108b6e-e4d4-4a3b-86ec-a1daf087ae58.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_28108b6e-e4d4-4a3b-86ec-a1daf087ae58.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_28108b6e-e4d4-4a3b-86ec-a1daf087ae58.pdf",
       "AssetKind": "All",
@@ -1445,10 +1445,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_28108b6e-e4d4-4a3b-86ec-a1daf087ae58.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_3ca21a80-7682-4b65-9c32-d78851846153.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_3ca21a80-7682-4b65-9c32-d78851846153.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_3ca21a80-7682-4b65-9c32-d78851846153.pdf",
       "AssetKind": "All",
@@ -1462,10 +1462,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_3ca21a80-7682-4b65-9c32-d78851846153.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_499634ca-6764-4ae8-9e3c-40c81f546d52.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_499634ca-6764-4ae8-9e3c-40c81f546d52.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_499634ca-6764-4ae8-9e3c-40c81f546d52.pdf",
       "AssetKind": "All",
@@ -1479,10 +1479,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_499634ca-6764-4ae8-9e3c-40c81f546d52.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_5deba0cc-63a6-4f35-9a6a-22f6c67911b5.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_5deba0cc-63a6-4f35-9a6a-22f6c67911b5.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_5deba0cc-63a6-4f35-9a6a-22f6c67911b5.pdf",
       "AssetKind": "All",
@@ -1496,10 +1496,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_5deba0cc-63a6-4f35-9a6a-22f6c67911b5.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_70c455d8-66d4-4aec-a797-f1f530519900.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_70c455d8-66d4-4aec-a797-f1f530519900.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_70c455d8-66d4-4aec-a797-f1f530519900.pdf",
       "AssetKind": "All",
@@ -1513,10 +1513,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_70c455d8-66d4-4aec-a797-f1f530519900.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_83f266d7-c029-4bda-a6e5-091df8624525.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_83f266d7-c029-4bda-a6e5-091df8624525.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_83f266d7-c029-4bda-a6e5-091df8624525.pdf",
       "AssetKind": "All",
@@ -1530,10 +1530,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_83f266d7-c029-4bda-a6e5-091df8624525.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_8c63fc97-bef0-4a99-a155-4a69fd16591d.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_8c63fc97-bef0-4a99-a155-4a69fd16591d.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_8c63fc97-bef0-4a99-a155-4a69fd16591d.pdf",
       "AssetKind": "All",
@@ -1547,10 +1547,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_8c63fc97-bef0-4a99-a155-4a69fd16591d.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_8e8dcf8c-8c84-4026-93c2-7e356419c5ec.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_8e8dcf8c-8c84-4026-93c2-7e356419c5ec.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_8e8dcf8c-8c84-4026-93c2-7e356419c5ec.pdf",
       "AssetKind": "All",
@@ -1564,10 +1564,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_8e8dcf8c-8c84-4026-93c2-7e356419c5ec.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_90c5b035-99b1-4a8d-9c27-f3f7ea182c55.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_90c5b035-99b1-4a8d-9c27-f3f7ea182c55.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_90c5b035-99b1-4a8d-9c27-f3f7ea182c55.pdf",
       "AssetKind": "All",
@@ -1581,10 +1581,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_90c5b035-99b1-4a8d-9c27-f3f7ea182c55.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_92ac9035-c6d2-41cb-b3e5-9bc852d831f8.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_92ac9035-c6d2-41cb-b3e5-9bc852d831f8.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_92ac9035-c6d2-41cb-b3e5-9bc852d831f8.pdf",
       "AssetKind": "All",
@@ -1598,10 +1598,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_92ac9035-c6d2-41cb-b3e5-9bc852d831f8.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_a21e26fe-3737-493c-a053-196c9e3d7f53.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_a21e26fe-3737-493c-a053-196c9e3d7f53.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_a21e26fe-3737-493c-a053-196c9e3d7f53.pdf",
       "AssetKind": "All",
@@ -1615,10 +1615,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_a21e26fe-3737-493c-a053-196c9e3d7f53.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_ac6d16be-6a17-44cb-8901-1c1d7af4ebbc.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_ac6d16be-6a17-44cb-8901-1c1d7af4ebbc.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_ac6d16be-6a17-44cb-8901-1c1d7af4ebbc.pdf",
       "AssetKind": "All",
@@ -1632,10 +1632,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_ac6d16be-6a17-44cb-8901-1c1d7af4ebbc.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_cd080a97-3128-4a93-80ea-7d610c92d3ab.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_cd080a97-3128-4a93-80ea-7d610c92d3ab.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_cd080a97-3128-4a93-80ea-7d610c92d3ab.pdf",
       "AssetKind": "All",
@@ -1649,10 +1649,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_cd080a97-3128-4a93-80ea-7d610c92d3ab.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_cfc44779-876b-40e2-b662-f6dad9d9db87.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_cfc44779-876b-40e2-b662-f6dad9d9db87.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_cfc44779-876b-40e2-b662-f6dad9d9db87.pdf",
       "AssetKind": "All",
@@ -1666,10 +1666,10 @@
       "OriginalItemSpec": "wwwroot\\resumes\\Resume Sample pdf_cfc44779-876b-40e2-b662-f6dad9d9db87.pdf"
     },
     {
-      "Identity": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_eb65986a-c350-4d65-bdba-c6b7b8f8e06c.pdf",
+      "Identity": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\resumes\\Resume Sample pdf_eb65986a-c350-4d65-bdba-c6b7b8f8e06c.pdf",
       "SourceId": "PlacementPortal.Web",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
+      "ContentRoot": "d:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 25.06 Notifications\\PlacementPortalApplication\\PlacementPortal.Web\\wwwroot\\",
       "BasePath": "_content/PlacementPortal.Web",
       "RelativePath": "resumes/Resume Sample pdf_eb65986a-c350-4d65-bdba-c6b7b8f8e06c.pdf",
       "AssetKind": "All",

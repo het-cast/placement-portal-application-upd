@@ -21,6 +21,8 @@ public partial class UserAccount
 
     public virtual ICollection<JobApplication> JobApplications { get; } = new List<JobApplication>();
 
+    public virtual ICollection<NotificationUserMapping> NotificationUserMappings { get; } = new List<NotificationUserMapping>();
+
     public virtual ICollection<PlacedStudent> PlacedStudents { get; } = new List<PlacedStudent>();
 
     public virtual ICollection<Resume> Resumes { get; } = new List<Resume>();
