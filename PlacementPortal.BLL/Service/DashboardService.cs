@@ -27,10 +27,19 @@ public class DashboardService : IDashboardService
 
             int totalTPOs = await TotalTPORegistered(dateSelect);
 
+            int totalJobListingsActive = await GetActiveJobListingCount(dateSelect);
+
+            int rejectedOrNoResponseApplicationsCount = await GetRejectedOrNoReponseApplicationsCount(dateSelect);
+
+            int totalStudentsHired = await GetHiredStudentsCount(dateSelect);
+
             return new AdminDashboardDTO
             {
                 TotalActiveStudents = totalStudents,
                 TotalActiveTPOs = totalTPOs,
+                TotalJobListingsActive = totalJobListingsActive,
+                RejectedOrNoReponseApplicationsCount = rejectedOrNoResponseApplicationsCount,
+                TotalStudentsHired = totalStudentsHired,
                 AuditLogs = logs
             };
         }
@@ -135,6 +144,44 @@ public class DashboardService : IDashboardService
         return await _unitOfWork.JobApplicationRepository.Count(countQuery);
     }
 
+    public async Task<int> GetHiredStudentsCount(string dateSelect)
+    {
+        DateTime today = DateTime.Today;
+
+        Expression<Func<JobApplication, bool>> countQuery = dateSelect switch
+        {
+            FilterConst.Last7Days => ja => ja.CreatedAt >= today.AddDays(-7) && ja.ApplyStatus == (int)JobApplicationEnum.Hired ,
+            FilterConst.CurrentMonth => ja => ja.CreatedAt.Year >= today.Year && ja.CreatedAt.Month == today.Month && ja.ApplyStatus == (int)JobApplicationEnum.Hired,
+            FilterConst.PreviousMonth => ja => ja.IsDeleted == false &&
+                                           ja.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
+                                           ja.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1) && ja.ApplyStatus == (int)JobApplicationEnum.Hired,
+            FilterConst.CurrentYear => ja => ja.CreatedAt.Year >= today.Year && ja.ApplyStatus == (int)JobApplicationEnum.Hired,
+            FilterConst.All or null or "" => ja => true && ja.ApplyStatus == (int)JobApplicationEnum.Hired,
+            _ => throw new Exception(CustomExceptionConst.InvalidFilter)
+        };
+
+        return await _unitOfWork.JobApplicationRepository.Count(countQuery);
+    }
+
+    public async Task<int> GetRejectedOrNoReponseApplicationsCount(string dateSelect)
+    {
+        DateTime today = DateTime.Today;
+
+        Expression<Func<JobApplication, bool>> countQuery = dateSelect switch
+        {
+            FilterConst.Last7Days => ja => ja.CreatedAt >= today.AddDays(-7) && (ja.ApplyStatus == (int)JobApplicationEnum.NoResponse || ja.ApplyStatus == (int)JobApplicationEnum.Rejected ) ,
+            FilterConst.CurrentMonth => ja => ja.CreatedAt.Year >= today.Year && ja.CreatedAt.Month == today.Month && (ja.ApplyStatus == (int)JobApplicationEnum.NoResponse || ja.ApplyStatus == (int)JobApplicationEnum.Rejected ),
+            FilterConst.PreviousMonth => ja => ja.IsDeleted == false &&
+                                           ja.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
+                                           ja.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1) && (ja.ApplyStatus == (int)JobApplicationEnum.NoResponse || ja.ApplyStatus == (int)JobApplicationEnum.Rejected ),
+            FilterConst.CurrentYear => ja => ja.CreatedAt.Year >= today.Year && (ja.ApplyStatus == (int)JobApplicationEnum.NoResponse || ja.ApplyStatus == (int)JobApplicationEnum.Rejected ),
+            FilterConst.All or null or "" => ja => true && (ja.ApplyStatus == (int)JobApplicationEnum.NoResponse || ja.ApplyStatus == (int)JobApplicationEnum.Rejected ),
+            _ => throw new Exception(CustomExceptionConst.InvalidFilter)
+        };
+
+        return await _unitOfWork.JobApplicationRepository.Count(countQuery);
+    }
+
     public async Task<int> GetCompaniesCount(string dateSelect)
     {
         DateTime today = DateTime.Today;
@@ -175,7 +222,7 @@ public class DashboardService : IDashboardService
                 ua.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                 ua.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
             FilterConst.CurrentYear => ua => ua.RoleId == (int)RoleEnum.Student && ua.CreatedAt.Year == today.Year,
-            FilterConst.All or null or "" => ua => true,
+            FilterConst.All or null or "" => ua => ua.RoleId == (int)RoleEnum.Student,
             _ => throw new Exception(CustomExceptionConst.InvalidFilter)
         };
 
@@ -194,7 +241,7 @@ public class DashboardService : IDashboardService
                 ua.CreatedAt.Year == (today.Month == 1 ? today.Year - 1 : today.Year) &&
                 ua.CreatedAt.Month == (today.Month == 1 ? 12 : today.Month - 1),
             FilterConst.CurrentYear => ua => ua.RoleId == (int)RoleEnum.TPO && ua.CreatedAt.Year == today.Year,
-            FilterConst.All or null or "" => ua => true,
+            FilterConst.All or null or "" => ua => ua.RoleId == (int)RoleEnum.TPO,
             _ => throw new Exception(CustomExceptionConst.InvalidFilter)
         };
 
@@ -244,8 +291,5 @@ public class DashboardService : IDashboardService
         );
 
         return audits;
-
     }
-
-
 }

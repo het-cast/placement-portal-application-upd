@@ -20,6 +20,8 @@ public static class FilterConst
 
     public const string IdSort = "Id";
 
+    public const string EmailSort = "Email";
+
     public const string CreatedAtSort = "CreatedAt";
 
     public const string CompanyNameSort = "CompanyName";

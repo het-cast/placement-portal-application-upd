@@ -36,6 +36,21 @@ $(document).on("click", "#addStudentSubmit", function (e) {
   }
 });
 
+$(document).on("click", ".add-user", function (e) {
+  e.preventDefault();
+  const roleId = $(this).attr("data-usertype");
+  let addUserForm = $("#addUserForm");
+  $.validator.unobtrusive.parse(addUserForm);
+  let addUserFormData = new FormData(addUserForm[0]);
+
+  addUserFormData.append("RoleId", roleId);
+
+  if (addUserForm.valid()) {
+    showSpinner();
+    AddUserCredentials(addUserFormData);
+  }
+})
+
 function CheckRememberMe() {
   let rememberMe = $("#RememberMe").prop("checked");
   return rememberMe;
@@ -61,7 +76,7 @@ function AuthenticateUser(formData) {
       alert("An error occurred: " + error);
     },
   });
-} 
+}
 
 function AddStudentCredentials(formData) {
   $.ajax({
@@ -78,7 +93,35 @@ function AddStudentCredentials(formData) {
           hideSpinner();
           window.location.href = response.data;
         }, 1500);
-        
+
+      } else {
+        toastr.error(response.message);
+        hideSpinner();
+      }
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+      hideSpinner();
+    },
+  });
+}
+
+function AddUserCredentials(formData) {
+  $.ajax({
+    url: "/Authentication/AddUserCredentials",
+    type: "POST",
+    data: formData,
+    processData: false,
+    contentType: false,
+    success: function (response) {
+      console.log(response);
+      if (response.success) {
+        toastr.success(response.message);
+        setTimeout(() => {
+          hideSpinner();
+          window.location.href = response.data;
+        }, 1000);
+
       } else {
         toastr.error(response.message);
         hideSpinner();

@@ -55,7 +55,7 @@ public class CustomAuthorize : Attribute, IAuthorizationFilter
       context.Result = new RedirectToRouteResult(new RouteValueDictionary(new
       {
         controller = "Authentication",
-        action = "Login"
+        action = "Logout"
       }));
       return;
     }

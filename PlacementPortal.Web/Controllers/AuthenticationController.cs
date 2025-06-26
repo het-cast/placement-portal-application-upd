@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using PlacementPortal.BLL.Constants;
+using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.Helper;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.BLL.Services;
@@ -55,18 +56,42 @@ public class AuthenticationController : Controller
         }
     }
 
+    [CustomAuthorize(new string[] { RoleConsts.AdminRole, RoleConsts.TPORole })]
     [HttpGet]
     public IActionResult AddStudent()
     {
         return View();
     }
 
+    [CustomAuthorize(new string[] { RoleConsts.AdminRole })]
+    [HttpGet]
+    public IActionResult AddUserAdmin()
+    {
+        return View();
+    }
+
+    [CustomAuthorize(new string[] { RoleConsts.AdminRole })]
     [HttpPost]
     public async Task<IActionResult> AddStudentCredentials(AddRegisterStudentViewModel addRegisterStudent)
     {
         try
         {
             OperationStatusDTO? result = await _authenticateService.AddStudentCredentials(addRegisterStudent);
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message!, Url.Action("Dashboard", "Dashboard")));
+        }
+        catch (Exception)
+        {
+            return Json(new ApiResponseDTO<string>(Consts.GeneralConst.StatusFailed, Consts.AuthenticationConst.UserCredentialsNotAdded));
+        }
+    }
+
+    [CustomAuthorize(new string[] { RoleConsts.AdminRole })]
+    [HttpPost]
+    public async Task<IActionResult> AddUserCredentials(AddRegisterUserViewModel addUser)
+    {
+        try
+        {
+            OperationStatusDTO? result = await _authenticateService.AddUserCredentials(addUser);
             return Json(new ApiResponseDTO<string>(result.Success, result.Message!, Url.Action("Dashboard", "Dashboard")));
         }
         catch (Exception)

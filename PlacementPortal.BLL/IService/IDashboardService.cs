@@ -12,6 +12,10 @@ public interface IDashboardService
 
     Task<int> GetActiveJobListingCount(string dateSelect);
 
+    Task<int> GetRejectedOrNoReponseApplicationsCount(string dateSelect);
+
+    Task<int> GetHiredStudentsCount(string dateSelect);
+
     Task<int> GetStudentCount(string dateSelect);
 
     Task<int> GetApplicationsCount(string dateSelect);

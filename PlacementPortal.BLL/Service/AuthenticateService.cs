@@ -174,7 +174,38 @@ public class AuthenticateService : IAuthenticateService
         result.Message = Consts.UserConst.UserAddSuccess;
 
         string htmlMessage = EmailConsts.GenerateAddUserHtml(formattedEmail, addRegisterStudent.Password ?? "");
-        await emailHelper.SendEmailAsync(formattedEmail, EmailConsts.StudentAddEmailSubject , htmlMessage);
+        await emailHelper.SendEmailAsync(formattedEmail, EmailConsts.StudentAddEmailSubject, htmlMessage);
+
+        return result;
+    }
+
+    public async Task<OperationStatusDTO> AddUserCredentials(AddRegisterUserViewModel addUser)
+    {
+        OperationStatusDTO result = new();
+        string formattedEmail = addUser.Email!.ToLower().Trim();
+        UserAccount? existingUser = await _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => u.Email == formattedEmail)!;
+
+        if (existingUser != null)
+        {
+            result.Message = Consts.UserConst.UserAlreadyExists;
+            return result;
+        }
+
+        UserAccount newUser = new()
+        {
+            Email = formattedEmail,
+            Password = BcryptHash.HashPassword(addUser.Password),
+            RoleId = addUser.RoleId ?? (int)RoleEnum.TPO
+        };
+
+        GenericReturnDTO addStudentResult = await _unitOfWork.AuthenticationRepository.Add(newUser);
+        await _unitOfWork.SaveChangesAsync();
+
+        result.Success = true;
+        result.Message = Consts.UserConst.UserAddSuccess;
+
+        string htmlMessage = EmailConsts.GenerateAddUserHtml(formattedEmail, newUser.Password ?? "");
+        await emailHelper.SendEmailAsync(formattedEmail, EmailConsts.GenerateAddedUserSubject(((RoleEnum)addUser.RoleId!).ToString()!), htmlMessage);
 
         return result;
     }

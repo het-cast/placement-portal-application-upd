@@ -13,4 +13,10 @@ public class RoleConsts
 
     public static readonly string Unknown = "Unknown";
 
+    public const string AdminRole = "Admin";
+
+    public const string TPORole = "TPO";
+
+    public const string StudentRole = "Student";
+
 }

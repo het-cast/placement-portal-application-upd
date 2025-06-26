@@ -210,6 +210,27 @@
             </a>
           </li>
         }
+        @if (role == RoleEnum.Admin.ToString())
+        {
+          <li class="list-group-item p-2 border-0 d-flex align-items-center mb-2">
+            <a asp-action="AddUserAdmin" asp-controller="Authentication"
+              class="d-flex align-items-center w-100 bg-dark text-white text-decoration-none ">
+              <div class="col-1">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div class="col-10 ms-3">Add User</div>
+            </a>
+          </li>
+          <li class="list-group-item p-2 border-0 d-flex align-items-center mb-2">
+            <a asp-action="TPOs" asp-controller="Admin"
+              class="d-flex align-items-center w-100 bg-dark text-white text-decoration-none ">
+              <div class="col-1">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div class="col-10 ms-3">TPO <Section></Section></div>
+            </a>
+          </li>
+        }
       </ul>
     </div>
 

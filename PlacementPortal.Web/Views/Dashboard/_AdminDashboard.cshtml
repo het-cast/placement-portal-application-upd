@@ -19,10 +19,34 @@
       </div>
     </div>
   </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h5 class="card-title text-muted">@Model.TotalJobListingsActive</h5>
+        <p class="text-muted mb-0">Active Job Listings Currently</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h5 class="card-title text-muted">@Model.RejectedOrNoReponseApplicationsCount</h5>
+        <p class="text-muted mb-0">Students Not Hired</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h5 class="card-title text-muted">@Model.TotalStudentsHired</h5>
+        <p class="text-muted mb-0">Students Hired</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 
-<div class="" id="auditLogsContainer">
+<div class="my-5" id="auditLogsContainer">
   <h4>Audit Logs</h4>
 
   @if (Model.AuditLogs == null || Model.AuditLogs.Count <= 0)

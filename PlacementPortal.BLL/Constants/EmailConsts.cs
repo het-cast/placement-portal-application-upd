@@ -13,6 +13,10 @@ public class EmailConsts
 
     public const string DeadlineSoon = $"📢 Reminder: Application Deadline Soon!";
 
+    public static string GenerateAddedUserSubject(string roleName){
+        return $"You were added as a {roleName} in the system.";
+    }
+
     public static string GenerateResetUrlHtml(string resetUrl)
     {
         string htmlMessage = $@" 

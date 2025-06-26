@@ -12,5 +12,7 @@ public interface IAuthenticateService
 
     Task<OperationStatusDTO> AddStudentCredentials(AddRegisterStudentViewModel addRegisterStudent);
 
+    Task<OperationStatusDTO> AddUserCredentials(AddRegisterUserViewModel addUser);
+
     Task<OperationStatusDTO> ForgotPasswordPost(string email, string resetUrl);
 }
