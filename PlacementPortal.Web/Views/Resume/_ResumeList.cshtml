@@ -32,9 +32,9 @@ else
             <div class="d-flex gap-2 justify-content-center flex-wrap">
               <span>Department</span>
               <div class="sorting-filters">
-                <i class="fa-solid fa-arrow-down sort-order-resume" data-sortcolumn="@FilterConst.DeptIdSort"
+                <i class="fa-solid fa-arrow-down sort-order-resume" data-sortcolumn="@FilterConst.DeptNameSort"
                   data-sortorder="@FilterConst.Descending"></i>
-                <i class="fa-solid fa-arrow-up sort-order-resume" data-sortcolumn="@FilterConst.DeptIdSort"
+                <i class="fa-solid fa-arrow-up sort-order-resume" data-sortcolumn="@FilterConst.DeptNameSort"
                   data-sortorder="@FilterConst.Ascending"></i>
               </div>
             </div>
@@ -100,7 +100,7 @@ else
           </select>
         </div>
       </div>
-      <button id="nextJobResumeList" @(Model.CurrentPage < Model.TotalPages ? "" : "disabled") type="button"
+      <button id="nextResumeList" @(Model.CurrentPage < Model.TotalPages ? "" : "disabled") type="button"
         style="background-color: rgba(102, 126, 234, 0.1);"
         class="btn btn-outline-secondary arrows d-flex justify-content-center align-items-center px-3 py-2 me-1">
         <i class="fa-solid fa-angle-right" style="color: #5473ff;"></i>

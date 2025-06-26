@@ -24,6 +24,8 @@ public interface ICompanyService
 
   Task<List<CompanyProfile>> GetJobsClosingWithin24HoursAsync();
 
+  Task<GenericReturnDTO> GetDistinctJobProfiles();
+
   string ProtectId(int id);
 
   int UnProtectId(string id);

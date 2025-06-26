@@ -78,6 +78,7 @@ public class ResumeService : IResumeService
             {
                 FilterConst.StudentFirstNameSort => r => r.StudentId,
                 FilterConst.DeptIdSort => r => r.Student.StudentDetails.First().Branch,
+                FilterConst.DeptNameSort => r => r.Student.StudentDetails.First().BranchNavigation.Name,
                 FilterConst.CreatedAtSort => r => r.CreatedAt,
                 _ => j => j.Id
             };

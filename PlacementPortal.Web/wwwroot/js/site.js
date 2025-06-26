@@ -106,9 +106,13 @@ function GetNotificationsData() {
                 notificationsArray.forEach((notification) => {
                     liElements += `
               <div class="notification-item">
-                <div class="d-flex flex-column gap-2">
+                <div class="d-flex gap-2 align-items-center justify-content-between">
                   <span class="message">${notification.message}</span>
-                  <button class="read-btn read-singular-notification" data-notificationmapid="${notification.id}">Mark as Read</button>
+                  <div class="d-flex justify-content-end">
+                   <button title="Mark it read" class="read-btn read-singular-notification d-flex justify-content-center align-items-center" data-notificationmapid="${notification.id}" style="width: 50px; height: 50%;" > 
+                    <i class="fa-solid fa-check"></i>
+                   </button>
+                  </div>
                 </div>
               </div>
             `;

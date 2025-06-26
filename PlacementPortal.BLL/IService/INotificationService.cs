@@ -8,6 +8,8 @@ public interface INotificationService
 
     Task<OperationStatusDTO> SaveNotificationAsyncsForAllStudents(string message);
 
+    Task<OperationStatusDTO> SaveNotificationAsyncsForAllTPOs(string message);
+
     Task NotifyUserAsync(string userId, string message);
     
     Task NotifyRoleAsync(string role, string message);

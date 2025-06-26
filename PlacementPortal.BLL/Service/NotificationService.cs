@@ -40,6 +40,20 @@ public class NotificationService : INotificationService
         return studentsList;
     }
 
+    public async Task<List<UserAccountDTO>> GetTPOsList()
+    {
+        (int totalCount, List<UserAccountDTO> tposList) = await _unitOfWork.AuthenticationRepository
+                                                                                .GetListAllDTOs(ua => ua.RoleId == (int)RoleEnum.TPO,
+                                                                                    ua => new UserAccountDTO
+                                                                                    {
+                                                                                        Email = ua.Email,
+                                                                                        Id = ua.Id,
+                                                                                        RoleId = ua.RoleId
+                                                                                    }
+                                                                                );
+        return tposList;
+    }
+
     public async Task<OperationStatusDTO> SaveNotificationForSpecificUser(int userId, string message)
     {
         OperationStatusDTO result = new();
@@ -138,6 +152,40 @@ public class NotificationService : INotificationService
         await _unitOfWork.NotificationMappingRepository.AddRange(notificationMappings);
         result.Success = true;
         result.Message = Consts.AddedMessage(Consts.EntityConst.Notfication);
+        return result;
+    }
+
+    public async Task<OperationStatusDTO> SaveNotificationAsyncsForAllTPOs(string message)
+    {
+        OperationStatusDTO result = new();
+
+        List<UserAccountDTO> tpos = await GetTPOsList();
+        Notification notification = new()
+        {
+            Message = message,
+        };
+
+        await _unitOfWork.NotificationRepository.Add(notification);
+        await _unitOfWork.SaveChangesAsync();
+
+        List<NotificationUserMapping> notificationMappings = new();
+
+        foreach (var tpo in tpos)
+        {
+            NotificationUserMapping notificationMapping = new()
+            {
+                Notification = notification,
+                UserId = tpo.Id,
+            };
+
+            notificationMappings.Add(notificationMapping);
+        }
+
+
+        await _unitOfWork.NotificationMappingRepository.AddRange(notificationMappings);
+        result.Success = true;
+        result.Message = Consts.AddedMessage(Consts.EntityConst.Notfication);
+        await NotifyAllUsersAsync(message);
         return result;
     }
 

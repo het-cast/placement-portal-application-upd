@@ -625,3 +625,32 @@ body {
     border-radius: 0 0 10px 10px;
   }
 }
+
+
+/* Below for this job profile rows */
+.job-listing-field{
+  min-width: 135px !important;
+}
+
+/* .job-profile-row
+{
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  
+} */
+
+.job-profile-row {
+  box-shadow: 1px 5px 8px rgba(171, 81, 255, 0.3) !important;
+}
+
+/* Auto suggestion thing */
+.suggestion-list {
+  background: #fff;
+  border: 1px solid #ccc;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.suggestion-item:hover {
+  background-color: #f0f0f0;
+}
+

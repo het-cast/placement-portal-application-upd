@@ -325,7 +325,7 @@ public class CompanyService : ICompanyService
         //It will check if the company has its association with the students with In Progress thing as 
         // NoResponse, Hired and Rejected are complete in itself0
         JobApplication isCompanyRelatedToInProgressStatus = await _unitOfWork.JobApplicationRepository
-                                                                             .GetFirstOrDefault(j => j.CompanyListing.CompanyId == companyId && (j.ApplyStatus == (int)JobApplicationEnum.InProgress || j.ApplyStatus == (int)JobApplicationEnum.NoResponse  ) && j.IsDeleted == false )!;
+                                                                             .GetFirstOrDefault(j => j.CompanyListing.CompanyId == companyId && (j.ApplyStatus == (int)JobApplicationEnum.InProgress || j.ApplyStatus == (int)JobApplicationEnum.NoResponse) && j.IsDeleted == false)!;
 
         if (isCompanyRelatedToInProgressStatus != null)
         {
@@ -385,6 +385,7 @@ public class CompanyService : ICompanyService
 
             List<CompanyJobListing> existingListings = await _unitOfWork.CompanyJobListingRepository
                                                                         .GetListInclude(x => x.CompanyId == companyId && x.IsDeleted == false, x => x.CompanyVisit!);
+
             CompanyVisit exisingCompanyVisit = await _unitOfWork.CompanyVisitRepository.GetFirstOrDefault(cv => cv.CompanyId == companyId)!;
 
             exisingCompanyVisit ??= new()
@@ -508,7 +509,7 @@ public class CompanyService : ICompanyService
             }
             result.Success = true;
             result.Message = Consts.CompanyConst.JobListingSavedSuccessfully;
-            await _notificationService.SaveNotificationsForStudentsEnhancedMessage(idOfLoggedInUser, Consts.GenerateNotificationMessage.Deleted(Consts.EntityConst.JobListing, companyProfile.Name ));
+            await _notificationService.SaveNotificationsForStudentsEnhancedMessage(idOfLoggedInUser, Consts.GenerateNotificationMessage.Modified(Consts.EntityConst.JobListing, companyProfile.Name));
 
         }
         catch (Exception)
@@ -596,6 +597,32 @@ public class CompanyService : ICompanyService
 
         return companyProfiles;
     }
+
+    public async Task<GenericReturnDTO> GetDistinctJobProfiles()
+    {
+        GenericReturnDTO data = new();
+        try
+        {
+            List<string> jobProfiles = await _unitOfWork.CompanyJobListingRepository
+                                                        .GetDistinctValues(
+                                                            j => true,
+                                                            j => j.JobProfile!,
+                                                            j => j.First().JobProfile!);
+
+            return new GenericReturnDTO()
+            {
+                Data = jobProfiles,
+                Success = Consts.GeneralConst.StatusSuccess,
+                Message = Consts.GeneralConst.DateFetched
+            };
+        }
+        catch (Exception)
+        {
+            data.Message = Consts.GeneralConst.ErrorFetchingData;
+            return data;
+        }
+    }
+
 
     public string ProtectId(int id)
     {

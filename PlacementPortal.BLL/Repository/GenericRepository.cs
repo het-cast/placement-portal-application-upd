@@ -142,7 +142,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         {
             return await _dbSet.Where(expression).FirstOrDefaultAsync();
         }
-        catch(Exception)
+        catch (Exception)
         {
             throw new Exception(CustomExceptionConst.DataNotFound);
         }
@@ -159,6 +159,28 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
         return await _dbSet.Where(expression).ToListAsync();
     }
+
+    // public async Task<List<TResult>> GetDistinctValues<TResult>(Expression<Func<T, bool>> expression, Expression<Func<T, object>> DistinctBy, Expression<Func<T, TResult>> selectExpression)
+    // {
+    //     return await _dbSet.Where(expression).DistinctBy(DistinctBy).Select(selectExpression).ToListAsync();
+    // }
+
+
+
+    public async Task<List<TResult>> GetDistinctValues<TResult>(
+    Expression<Func<T, bool>> expression,
+    Expression<Func<T, object>> groupByExpression,
+    Expression<Func<IGrouping<object, T>, TResult>> selectExpression)
+    {
+        return await _dbSet
+            .Where(expression)
+            .GroupBy(groupByExpression)
+            .Select(selectExpression)
+            .ToListAsync();
+    }
+
+
+
 
     public async Task<List<T>> GetListInclude(Expression<Func<T, bool>> expression, params Expression<Func<T, object>>[] includes)
     {
@@ -200,14 +222,16 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
     public async Task<(int, List<TResult>)> GetListAllDTOs<TResult>(
         Expression<Func<T, bool>> expression,
         Expression<Func<T, TResult>> selector
-    ){
-        try{
+    )
+    {
+        try
+        {
             IQueryable<T> query = _dbSet.Where(expression);
             List<TResult> list = await query.Select(selector).ToListAsync();
 
             return (list.Count, list);
         }
-        catch(Exception)
+        catch (Exception)
         {
             throw;
         }

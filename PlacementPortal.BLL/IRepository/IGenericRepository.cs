@@ -33,6 +33,13 @@ public interface IGenericRepository<T> where T : class
         Expression<Func<T, TResult>> selector
     );
 
+    Task<List<TResult>> GetDistinctValues<TResult>(
+    Expression<Func<T, bool>> expression,
+    Expression<Func<T, object>> groupByExpression,
+    Expression<Func<IGrouping<object, T>, TResult>> selectExpression);
+
+    // Task<List<TResult>> GetDistinctValues<TResult>(Expression<Func<T, bool>> expression, Expression<Func<T, object>> DistinctBy, Expression<Func<T, TResult>> selectExpression);
+
     // Complex generics
     Task<(int, List<TResult>)> GetListPaginated<TResult>(
                                             Expression<Func<T, bool>> expression,

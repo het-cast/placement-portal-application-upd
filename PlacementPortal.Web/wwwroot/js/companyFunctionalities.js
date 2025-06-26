@@ -1,7 +1,7 @@
 const jobListingFormTemplate = `
-<div class="row row-cols-5 mb-3 job-profile-row">
+<div class="row row-cols-5 mb-3 job-profile-row d-flex flex-wrap align-items-center justify-content-center">
                     
-                    <div class="col-12 col-md mb-2 mb-md-0">
+                    <div class="col-12 col-md mb-2 mb-md-0 job-listing-field">
                         <div class="form-floating mb-1">
                                 <select class="form-select" name="jobDomain">
                                     <option value="">Select Job Domain / Industry</option>
@@ -19,29 +19,31 @@ const jobListingFormTemplate = `
                                 <span class="text-danger"></span>
                             </div>
                     </div>
-                    <div class="col-12 col-md mb-2 mb-md-0">
+                    <div class="col-12 col-md mb-2 mb-md-0 job-listing-field">
                         <div class="form-floating mb-1">
-                            <input type="text" class="form-control" name="jobProfile"
-                                placeholder="Job Profile : ">
+                            <input type="text" class="form-control job-profile" name="jobProfile"
+                                placeholder="Job Profile : " autocomplete="off">
+                            <ul class="list-group position-absolute suggestion-list d-none" style="z-index: 999; width:100%;"></ul>
+
                             <label for="jobProfile">Job Profile</label>
                             <span class="text-danger"></span>
                         </div>
                     </div>
-                    <div class="col-12 col-md mb-2 mb-md-0">
+                    <div class="col-12 col-md mb-2 mb-md-0 job-listing-field">
                         <div class="form-floating mb-1">
                             <input type="text" class="form-control" name="minSalary" placeholder=">Min. Salary : ">
                             <label for="minSalary">Min. Salary</label>
                             <span class="text-danger"></span>
                         </div>
                     </div>
-                    <div class="col-12 col-md mb-2 mb-md-0">
+                    <div class="col-12 col-md mb-2 mb-md-0 job-listing-field">
                         <div class="form-floating mb-1">
                             <input type="text" class="form-control" name="maxSalary" placeholder="Max. Salary : ">
                             <label for="maxSalary">Max. Salary</label>
                             <span class="text-danger"></span>
                         </div>
                     </div>
-                    <div class="col-12 col-md mb-2 mb-md-0">
+                    <div class="col-12 col-md mb-2 mb-md-0 job-listing-field">
                         <div class="form-floating mb-1">
                             <input type="text" class="form-control pe-none" name="salaryUnit"
                                 placeholder="Salary Unit : " value="LPA">
@@ -61,8 +63,9 @@ let CompanyProfileAddedId = 0;
 let uniqueKeys = [];
 let currentlyUpdatingCompanyId;
 let currentlyUpdatedJobListingCompanyId;
+let distinctJobProfiles;
 
-$(document).ready(function () {
+$(document).ready(async function () {
   let today = new Date().toISOString().slice(0, 10);
   $("#applicationStartDate").attr("min", today);
   $("#applicationEndDate").attr("min", today);
@@ -76,6 +79,8 @@ $(document).ready(function () {
     const companyID = getCompanyIdFromQuery();
     RenderJobListingFormWithData(companyID);
   }
+
+  distinctJobProfiles = await GetDistinctProfiles();
 });
 
 
@@ -299,6 +304,43 @@ $(document).on("click", "#saveJobProfiles", function (e) {
   AddJobProfiles(JobListingData);
 });
 
+// Typing inside input
+$(document).on("input", ".job-profile", function () {
+  const inputVal = $(this).val().toLowerCase();
+  const $suggestionList = $(this).siblings('.suggestion-list'); // FIXED: Use siblings
+  let suggestionsHtml = '';
+
+  const matchedProfiles = distinctJobProfiles.filter(profile =>
+    profile.toLowerCase().includes(inputVal)
+  );
+
+  if (inputVal.length > 0 && matchedProfiles.length > 0) {
+    matchedProfiles.forEach(profile => {
+      suggestionsHtml += `<li class="list-group-item suggestion-item" style="cursor:pointer;">${profile}</li>`;
+    });
+    $suggestionList.html(suggestionsHtml).removeClass('d-none').show();
+  } else {
+    $suggestionList.hide();
+  }
+});
+
+// Clicking on suggestion
+$(document).on('click', '.suggestion-item', function () {
+  const selectedText = $(this).text();
+  const $input = $(this).closest('.form-floating').find('.job-profile'); // FIXED
+
+  $input.val(selectedText);
+  $(this).parent('.suggestion-list').hide(); // Hide current suggestion list
+});
+
+// Clicking outside input or suggestions
+$(document).on('click', function (e) {
+  if (!$(e.target).closest('.form-floating').length) {
+    $('.suggestion-list').hide();
+  }
+});
+
+
 // Functions Definitions and all
 
 // checks If the page is for update job listings
@@ -403,6 +445,27 @@ function AddJobProfiles(JobProfileData) {
   });
 }
 
+function GetDistinctJobProfilesPromise() {
+  return new Promise((resolve, reject) => {
+    $.ajax({
+      url: "/Company/GetDistinctJobProfiles",
+      type: "Get",
+      success: function (data) {
+        resolve(data);
+      },
+      error: function (xhr, status, error) {
+        reject(0);
+      },
+    });
+  });
+}
+
+async function GetDistinctProfiles() {
+  const jsonData = await GetDistinctJobProfilesPromise();
+  console.log(jsonData.data);
+  return jsonData.data;
+}
+
 // Retrieves Job Listings data by promise and all by company Id
 function GetJobListingsByCompany(companyId) {
   return new Promise((resolve, reject) => {
@@ -446,9 +509,9 @@ async function UpdateListingsFormWithData(data) {
 
     jobListings.forEach((job, index) => {
       const rowHtml = `
-    <div class="row row-cols-5 mb-3 job-profile-row" data-uniquekey="${job.uniqueGeneratedKey
+    <div class="row row-cols-5 mb-3 job-profile-row d-flex flex-wrap align-items-center justify-content-center" data-uniquekey="${job.uniqueGeneratedKey
         }"> 
-      <div class="col-12 col-md mb-2 mb-md-0">
+      <div class=" col-12 col-md mb-2 mb-md-0 job-listing-field">
         <div class="form-floating mb-1">
           <select class="form-select" name="jobDomain">
             <option value="">Select Job Domain / Industry</option>
@@ -473,15 +536,16 @@ async function UpdateListingsFormWithData(data) {
         </div>
       </div>
 
-      <div class="col-12 col-md mb-2 mb-md-0">
+      <div class="col-12 col-md mb-2 mb-md-0 job-listing-field">
         <div class="form-floating mb-1">
-          <input type="text" class="form-control" name="jobProfile" value="${job.jobProfie
-        }" />
+          <input type="text" class="form-control job-profile" name="jobProfile" value="${job.jobProfie
+        }" autocomplete="off"/>
+        <ul class="list-group position-absolute suggestion-list d-none" style="z-index: 999; width:100%;"></ul>
           <label>Job Profile</label>
         </div>
       </div>
 
-      <div class="col-12 col-md mb-2 mb-md-0">
+      <div class="col-12 col-md mb-2 mb-md-0 job-listing-field">
         <div class="form-floating mb-1">
           <input type="text" class="form-control" name="minSalary" value="${job.minimumSalary
         }" />
@@ -489,7 +553,7 @@ async function UpdateListingsFormWithData(data) {
         </div>
       </div>
 
-      <div class="col-12 col-md mb-2 mb-md-0">
+      <div class="col-12 col-md mb-2 mb-md-0 job-listing-field">
         <div class="form-floating mb-1">
           <input type="text" class="form-control" name="maxSalary" value="${job.maximumSalary
         }" />
@@ -497,7 +561,7 @@ async function UpdateListingsFormWithData(data) {
         </div>
       </div>
 
-      <div class="col-12 col-md mb-2 mb-md-0">
+      <div class="col-12 col-md mb-2 mb-md-0 job-listing-field">
         <div class="form-floating mb-1">
           <input type="text" class="form-control pe-none" name="salaryUnit" value="${job.salaryUnit
         }" />

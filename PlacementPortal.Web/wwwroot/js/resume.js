@@ -23,12 +23,12 @@ $(document).on("change", "#pageSizeResumeList", function () {
 
 $(document).on("click", "#nextResumeList", function () {
   pageNumberResumeList = pageNumberResumeList + 1;
-  GetResumesPaginated();
+  GetResumesPaginated(); 
 });
 
 $(document).on("click", "#previousResumeList", function () {
   pageNumberResumeList = pageNumberResumeList - 1;
-  GetJobApplicationsByStudent();
+  GetResumesPaginated();
 });
 
 $(document).on("click", ".sort-order-resume", function () {

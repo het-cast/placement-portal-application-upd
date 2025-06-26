@@ -286,5 +286,11 @@ public class Consts
         {
             return $"Deleted {entityName} - {deletedCompanyName}.";
         }
+
+        public static string AppliedToJob(string applierEmail, string companyName)
+        {
+            return $"{applierEmail} applied to some listing of {companyName}";
+        }
+
     }
 }

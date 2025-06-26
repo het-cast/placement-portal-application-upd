@@ -113,7 +113,6 @@ $(document).on("click", ".job-listing-apply-btn", function () {
   const companyJobId = $(this).attr("data-joblistingid");
   showSpinner();
   ApplyForJob(companyJobId);
-  RenderJobsByCompany();
 });
 
 function ApplyForJob(jobListingId) {
@@ -124,10 +123,17 @@ function ApplyForJob(jobListingId) {
       jobListingId: jobListingId,
     },
     success: function (response) {
-      response.success
-        ? toastr.success(response.message)
-        : toastr.error(response.message);
-      hideSpinner();
+      if (response.success) {
+        toastr.success(response.message);
+        setTimeout(() => {
+          RenderJobsByCompany();
+          hideSpinner();
+        }, 1300);
+      }
+      else {
+        toastr.error(response.message);
+        hideSpinner();
+      }
     },
     error: function (xhr, status, error) {
       hideSpinner();
@@ -305,6 +311,7 @@ $(document).on("click", ".delete-company-profile", function () {
 
 $(document).on("click", ".company-delete-btn", function () {
   const companyId = $(this).attr("data-companyid");
+  showSpinner();
   DeleteComapnyProfile(companyId)
 })
 
@@ -336,13 +343,14 @@ function DeleteComapnyProfile(companyId) {
     method: "POST",
     data: { companyId: companyId },
     success: function (response) {
+      $("#deleteCompanyModal").modal('hide');
       if (response.success) {
         toastr.success(response.message)
         GetCompaniesList();
       } else {
         toastr.error(response.message);
       }
-      $("#deleteCompanyModal").modal('hide');
+      hideSpinner();
     },
     error: function () {
       toastr.error("Company Profile not deleted successfully");

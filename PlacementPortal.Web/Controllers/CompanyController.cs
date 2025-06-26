@@ -102,7 +102,7 @@ public class CompanyController : Controller
       OperationStatusDTO operationStatus = await _companyService.DeleteCompanyProfile(companyId);
       return Json(new ApiResponseDTO<string>(operationStatus.Success, operationStatus.Message, companyId.ToString()));
     }
-    catch(Exception)
+    catch (Exception)
     {
       return Json(ApiResponse.Fail<string>(Consts.CompanyConst.CompanyNotDeleted));
     }
@@ -162,6 +162,20 @@ public class CompanyController : Controller
     catch (Exception)
     {
       throw new Exception(Consts.CompanyConst.ListingsFetchingFailed);
+    }
+  }
+
+  [HttpGet]
+  public async Task<IActionResult> GetDistinctJobProfiles()
+  {
+    try
+    {
+      GenericReturnDTO data = await _companyService.GetDistinctJobProfiles();
+      return Json(new ApiResponseDTO<List<string>>(data.Success, data.Message, data.Data as List<string> ?? new List<string>()));
+    }
+    catch (Exception)
+    {
+      return Json(ApiResponse.Fail<string>(Consts.GeneralConst.ErrorFetchingData));
     }
   }
 }

@@ -14,19 +14,16 @@ public class JobApplicationService : IJobApplicationService
 {
     private readonly IUnitOfWork _unitOfWork;
 
-    private readonly IJWTService _jwtService;
-
-    private readonly IHttpContextAccessor _httpContextAccessor;
-
     private readonly IGlobalService _globalService;
 
+    private readonly INotificationService _notificationService;
 
-    public JobApplicationService(IUnitOfWork unitOfWork, IJWTService jwtService, IHttpContextAccessor httpContextAccessor, IGlobalService globalService)
+
+    public JobApplicationService(IUnitOfWork unitOfWork, IGlobalService globalService, INotificationService notificationService)
     {
         _unitOfWork = unitOfWork;
-        _jwtService = jwtService;
-        _httpContextAccessor = httpContextAccessor;
         _globalService = globalService;
+        _notificationService = notificationService;
     }
 
     public async Task<OperationStatusDTO> SubmitJobApplicationAsync(int jobListingId)
@@ -43,6 +40,8 @@ public class JobApplicationService : IJobApplicationService
             }
 
             TokenDataDTO tokenData = _globalService.GetTokenData();
+
+            int idOfLoggedInUser = _globalService.IdOfLoggedInUser();
 
             if (!tokenData.IsTokenPresent)
             {
@@ -102,9 +101,11 @@ public class JobApplicationService : IJobApplicationService
                 ApplyStatus = (int)JobApplicationEnum.NoResponse,
                 ModifiedDate = DateTime.Now,
                 CreatedAt = DateTime.Now,
-                ModifiedBy = _globalService.RoleIdOfLoggedInUser(),
-                CreatedBy = _globalService.RoleIdOfLoggedInUser()
+                ModifiedBy = idOfLoggedInUser,
+                CreatedBy = idOfLoggedInUser
             };
+
+            CompanyProfile company = await _unitOfWork.CompanyProfileRepository.GetFirstOrDefault(c => c.Id == jobListing.CompanyId)!;
 
             GenericReturnDTO addResult = await _unitOfWork.JobApplicationRepository.Add(jobApplication);
             await _unitOfWork.SaveChangesAsync();
@@ -113,6 +114,8 @@ public class JobApplicationService : IJobApplicationService
             {
                 result.Success = Consts.GeneralConst.StatusSuccess;
                 result.Message = Consts.JobApplicationConst.SubmitSuccess;
+                string notificationMessage = Consts.GenerateNotificationMessage.AppliedToJob(tokenData.Email, company.Name ?? "XYZ Company");
+                await _notificationService.SaveNotificationAsyncsForAllTPOs(notificationMessage);
                 return result;
             }
             result.Success = Consts.GeneralConst.StatusFailed;
@@ -434,5 +437,4 @@ public class JobApplicationService : IJobApplicationService
 
         return new ApiResponseDTO<List<int>>(Consts.GeneralConst.StatusSuccess, "Data fetched successfully", listingIds);
     }
-
 }
