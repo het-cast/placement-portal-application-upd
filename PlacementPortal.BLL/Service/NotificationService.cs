@@ -67,6 +67,47 @@ public class NotificationService : INotificationService
         return result;
     }
 
+    public async Task<OperationStatusDTO> SaveNotificationsForStudentsEnhancedMessage(int senderId, string message)
+    {
+        OperationStatusDTO result = new();
+
+        List<UserAccountDTO> students = await GetStudentsList();
+
+        UserAccount sender = await _unitOfWork.AuthenticationRepository.GetFirstOrDefault(u => u.Id == senderId)!;
+
+        string senderEmail = sender.Email;
+
+        string modifiedMessage = $"{senderEmail} {message}";
+
+        Notification notification = new()
+        {
+            Message = modifiedMessage,
+        };
+
+        await _unitOfWork.NotificationRepository.Add(notification);
+        await _unitOfWork.SaveChangesAsync();
+
+        List<NotificationUserMapping> notificationMappings = new();
+
+        foreach (var student in students)
+        {
+            NotificationUserMapping notificationMapping = new()
+            {
+                Notification = notification,
+                UserId = student.Id,
+            };
+
+            notificationMappings.Add(notificationMapping);
+        }
+
+
+        await _unitOfWork.NotificationMappingRepository.AddRange(notificationMappings);
+        result.Success = true;
+        result.Message = Consts.AddedMessage(Consts.EntityConst.Notfication);
+        await NotifyAllUsersAsync(message);
+        return result;
+    }
+
     public async Task<OperationStatusDTO> SaveNotificationAsyncsForAllStudents(string message)
     {
         OperationStatusDTO result = new();
@@ -98,14 +139,17 @@ public class NotificationService : INotificationService
         result.Success = true;
         result.Message = Consts.AddedMessage(Consts.EntityConst.Notfication);
         return result;
-        // In this above thing, Save changes is in Repository Method Itself
-
     }
 
 
     public async Task NotifyUserAsync(string userId, string message)
     {
         await _hubContext.Clients.All.SendAsync("ReceiveNotification", message, userId);
+    }
+
+    public async Task NotifyAllUsersAsync(string message)
+    {
+        await _hubContext.Clients.All.SendAsync("ReceiveNotification", message);
     }
 
     public async Task NotifyRoleAsync(string role, string message)
@@ -162,7 +206,26 @@ public class NotificationService : INotificationService
         catch (Exception)
         {
             result.Message = Consts.NotificationConst.NotMarkedAsRead;
-            return result;
+        }
+        return result;
+    }
+
+    public async Task<OperationStatusDTO> ReadSingularNotifications(int notificationMapId)
+    {
+        OperationStatusDTO result = new();
+        try
+        {
+            NotificationUserMapping notificationMapping = await _unitOfWork.NotificationMappingRepository.GetFirstOrDefault(n => n.Id == notificationMapId)!;
+
+            notificationMapping.IsRead = true;
+            _unitOfWork.NotificationMappingRepository.Update(notificationMapping);
+            await _unitOfWork.SaveChangesAsync();
+            result.Success = Consts.GeneralConst.StatusSuccess;
+            result.Message = Consts.NotificationConst.MarkedAsRead;
+        }
+        catch (Exception)
+        {
+            result.Message = Consts.NotificationConst.NotMarkedAsRead;
         }
         return result;
     }

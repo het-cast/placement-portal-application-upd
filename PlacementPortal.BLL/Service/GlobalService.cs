@@ -83,6 +83,12 @@ public class GlobalService : IGlobalService
         return roleId;
     }
 
+    public int IdOfLoggedInUser()
+    {
+        TokenDataDTO tokenData = GetTokenData();
+        return tokenData.UserId;
+    }
+
     public async void SendEmailToAllStudents()
     {
         List<UserAccount> users = await _unitOfWork.AuthenticationRepository.GetList(ua => ua.RoleId == (int)RoleEnum.Student);

@@ -1,6 +1,5 @@
 @using PlacementPortal.BLL.Enums
 @using PlacementPortal.BLL.Service;
-
 @{
   string role = Context.Request.Cookies["Role"]!;
 }
@@ -51,80 +50,90 @@
     #mainContent {
       height: 100% !important;
       overflow-y: auto;
-      padding-bottom: 50px;
-      /* Optional: for spacing at bottom */
+      padding-bottom: 50px
     }
 
     .offcanvas-body {
       overflow-y: auto;
-    }
-
-    .notification-icon-btn {
-      position: relative;
-    }
-
-    .notifications-count {
-      position: absolute;
-      top: 0px;
-      right: 13px;
-      z-index: 100;
-      font-weight: bold;
     }
   </style>
 </head>
 
 <body>
 
-  @* Navigation Bar *@
   <nav class="navbar navbar-dark bg-dark ">
     <div class="container-fluid">
 
-      @* Offcanvas toggle button *@
+
       <button class="btn btn-outline-light d-md-none" type="button" data-bs-toggle="offcanvas"
         data-bs-target="#sidebarOffcanvas">
         <i class="fas fa-bars"></i>
       </button>
 
-      @* Large screen toggle *@
+
       <button class="btn btn-outline-light d-none d-md-inline-block me-2" id="toggleDesktopSidebar">
         <i class="fas fa-bars"></i>
       </button>
 
       <span class="navbar-brand">Welcome, @role</span>
-      <div class="d-flex">
-        <div class="dropdown">
-          <button class="btn btn-sm text-white notification-icon-btn" id="notificationIconBtn" data-bs-toggle="dropdown"
-            aria-expanded="false">
-            <span id="notificationsCount" class="text-danger notifications-count"></span>
+      <div class="d-flex gap-3">
+        <div class="notification-wrapper">
+          <button class="notification-icon-btn" id="notificationIcon">
+            <span id="notificationsCount" class=""></span>
             <i class="fa-solid fa-bell"></i>
           </button>
 
-          <ul class="dropdown-menu dropdown-menu-end text-white notifications-dropdown-menu" aria-labelledby="notificationIconBtn" style="background-color: #ebd7ff; width: 375px; max-height: 475px; overflow-y: scroll;">
-            @* Here the notifications thing will be rendered through javascript *@
+          <div class="notifications-dropdown" id="notificationsDropdown">
+            <div class="notifications-container d-flex flex-column justify-content-center align-items-center">
 
-
-            @* <li><span class="dropdown-item">Someone liked your photo</span></li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-            <li><span class="dropdown-item">New friend request</span></li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-            <li><span class="dropdown-item">System update available</span></li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-            <li id="readAllNotificationBtn" class="w-100 d-flex justify-content-center">
-              <span class="dropdown-item btn w-50" style="color: #764ba2; border: 1px solid #764ba2;">Read All
-              </span>
-            </li> *@
-          </ul>
+            </div>
+            <!-- JS added notifications will be rendered here -->
+          </div>
         </div>
         <button data-bs-toggle="modal" data-bs-target="#logoutModal" class="btn btn-sm btn-danger">Logout</button>
       </div>
     </div>
   </nav>
+  @* <nav class="navbar-custom">
+  <div class="d-flex align-items-center gap-3">
+  <!-- Mobile Toggle -->
+  <button class="btn btn-outline-light d-md-none" type="button" data-bs-toggle="offcanvas"
+  data-bs-target="#sidebarOffcanvas">
+  <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- Desktop Sidebar Toggle -->
+  <button class="btn btn-outline-light d-none d-md-inline-block" id="toggleDesktopSidebar">
+  <i class="fas fa-bars"></i>
+  </button>
+
+  <span class="navbar-brand">Welcome, </span>
+  </div>
+
+  <div class="d-flex align-items-center gap-3">
+  <!-- Notification -->
+  <div class="notification-wrapper">
+  <button class="notification-icon-btn" id="notificationIcon">
+  <span id="notificationsCount" class="notifications-count"></span>
+  <i class="fa-solid fa-bell"></i>
+  </button>
+
+  <div class="notifications-dropdown" id="notificationsDropdown">
+  <div class="notifications-container d-flex flex-column justify-content-center align-items-center">
+
+  </div>
+  <!-- Add JS-rendered notifications here -->
+
+  <div class="read-all-btn">
+  <button id="readAllNotificationBtn">Read All</button>
+  </div>
+  </div>
+  </div>
+
+  <!-- Logout -->
+  <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</button>
+  </div>
+  </nav> *@
   <div id="loader" class="spinner-border text-primary" style="display: none;" role="status">
     <span class="visually-hidden">Loading...</span>
   </div>
@@ -296,6 +305,22 @@
     });
 
   </script>
+  <script>
+    const icon = document.getElementById("notificationIcon");
+    const dropdown = document.getElementById("notificationsDropdown");
+
+    icon.addEventListener("click", function (e) {
+      dropdown.classList.toggle("dropdown-show");
+    });
+
+    // Optional: click outside to close
+    document.addEventListener("click", function (e) {
+      if (!icon.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove("dropdown-show");
+      }
+    });
+  </script>
+
   <script>
     $(document).ready(function () {
     @if (TempData["SuccessMessage"] != null)

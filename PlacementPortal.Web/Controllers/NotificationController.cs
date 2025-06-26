@@ -43,5 +43,17 @@ public class NotificationController : Controller
 
     }
 
-
+    [HttpPost]
+    public async Task<IActionResult> ReadSingularNotification(int notificationMapId)
+    {
+        try
+        {
+            OperationStatusDTO result = await  _notificationService.ReadSingularNotifications(notificationMapId);
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+        }
+        catch(Exception)
+        {
+            return Json(ApiResponse.Fail<string>(Consts.NotificationConst.NotMarkedAsRead));
+        }
+    }
 }

@@ -1,30 +1,3 @@
-$(document).ready(function () {
-  let today = new Date().toISOString().slice(0, 10);
-  $("#applicationStartDate").attr("min", today);
-  $("#applicationEndDate").attr("min", today);
-  $("#applicationStartDate").on("change", function () {
-    let fromDateValue = $("#applicationStartDate").val();
-    $("#applicationEndDate").attr("min", fromDateValue);
-  });
-  // return;
-  let updatePage = getUpdateJobListingsPresentFromQuery();
-  if (updatePage) {
-    const companyID = getCompanyIdFromQuery();
-    RenderJobListingFormWithData(companyID);
-  }
-});
-
-function getUpdateJobListingsPresentFromQuery() {
-  const urlParams = new URLSearchParams(window.location.search);
-  return urlParams.get("updateListings");
-}
-
-const jobListingRowsContainer = $("#companyProfileFormRows");
-let CompanyProfileAddedId = 0;
-let uniqueKeys = [];
-let currentlyUpdatingCompanyId;
-let currentlyUpdatedJobListingCompanyId;
-
 const jobListingFormTemplate = `
 <div class="row row-cols-5 mb-3 job-profile-row">
                     
@@ -83,6 +56,57 @@ const jobListingFormTemplate = `
                     </div>
                     </div>
 `;
+const jobListingRowsContainer = $("#companyProfileFormRows");
+let CompanyProfileAddedId = 0;
+let uniqueKeys = [];
+let currentlyUpdatingCompanyId;
+let currentlyUpdatedJobListingCompanyId;
+
+$(document).ready(function () {
+  let today = new Date().toISOString().slice(0, 10);
+  $("#applicationStartDate").attr("min", today);
+  $("#applicationEndDate").attr("min", today);
+  $("#applicationStartDate").on("change", function () {
+    let fromDateValue = $("#applicationStartDate").val();
+    $("#applicationEndDate").attr("min", fromDateValue);
+  });
+  // return;
+  let updatePage = getUpdateJobListingsPresentFromQuery();
+  if (updatePage) {
+    const companyID = getCompanyIdFromQuery();
+    RenderJobListingFormWithData(companyID);
+  }
+});
+
+
+// Event Listeners and other document related things
+
+$(document).on("click", "#SaveCompanyAndNavigateJob", function (e) {
+  e.preventDefault();
+  let companyProfileForm = $("#CompanyProfileForm");
+  $.validator.unobtrusive.parse(companyProfileForm);
+  let companyProfileFormData = new FormData(companyProfileForm[0]);
+
+  if (companyProfileForm.valid()) {
+    showSpinner();
+    SaveCompanyProfileDetails(companyProfileFormData);
+  }
+});
+
+$(document).on("click", "#updateCompanyProfileSubmit", function (e) {
+  e.preventDefault();
+  const companyId = $(this).attr("data-companyid");
+  let companyProfileForm = $("#CompanyProfileForm");
+  $.validator.unobtrusive.parse(companyProfileForm);
+  let companyProfileFormData = new FormData(companyProfileForm[0]);
+  companyProfileFormData.append("companyId", companyId);
+
+  if (companyProfileForm.valid()) {
+    showSpinner();
+    UpdateCompanyProfileDetails(companyProfileFormData);
+  }
+});
+
 $(document).on("click", "#addNewJobListing", function () {
   $("#companyProfileFormRows").append(jobListingFormTemplate);
 });
@@ -275,147 +299,21 @@ $(document).on("click", "#saveJobProfiles", function (e) {
   AddJobProfiles(JobListingData);
 });
 
-$(document).on("click", "#SaveCompanyAndNavigateJob", function (e) {
-  e.preventDefault();
-  let companyProfileForm = $("#CompanyProfileForm");
-  $.validator.unobtrusive.parse(companyProfileForm);
-  let companyProfileFormData = new FormData(companyProfileForm[0]);
+// Functions Definitions and all
 
-  if (companyProfileForm.valid()) {
-    showSpinner();
-    SaveCompanyProfileDetails(companyProfileFormData);
-  }
-});
-
-$(document).on("click", "#updateCompanyProfileSubmit", function (e) {
-  e.preventDefault();
-  const companyId = $(this).attr("data-companyid");
-  let companyProfileForm = $("#CompanyProfileForm");
-  $.validator.unobtrusive.parse(companyProfileForm);
-  let companyProfileFormData = new FormData(companyProfileForm[0]);
-  companyProfileFormData.append("companyId", companyId);
-
-  if (companyProfileForm.valid()) {
-    showSpinner();
-    UpdateCompanyProfileDetails(companyProfileFormData);
-  }
-});
-
-// $(document).on("click", "#updateCompanyJobListings", async function (e) {
-//   e.preventDefault()
-//   let companyEncryptedId = "";
-//   const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
-//   CompanyProfileAddedId = companyIdToBeUpdated;
-//   $.ajax({
-//     url: "/Company/GetCompanyId",
-//     type: "GET",
-//     data: companyIdToBeUpdated,
-//     success: function (response) {
-//       if (response.success) {
-//         console.log(response)
-//       } else {
-
-//       }
-//     },
-//     error: function (xhr, status, error) {
-//       alert("An error occurred: " + error);
-//     },
-//   });
-// });
-
-function UpdateCompanyProfileDetails(companyProfileFormData) {
-  $.ajax({
-    url: "/Company/UpdateCompanyProfile",
-    type: "POST",
-    data: companyProfileFormData,
-    processData: false,
-    contentType: false,
-    success: function (response) {
-      if (response.success) {
-        toastr.success(response.message);
-        setTimeout(() => {
-          hideSpinner();
-          window.location.href = "/Company/Company";
-        }, 1500);
-      } else {
-        hideSpinner();
-        toastr.error(response.message);
-      }
-    },
-    error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
-    },
-  });
+// checks If the page is for update job listings
+function getUpdateJobListingsPresentFromQuery() {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get("updateListings");
 }
 
-
-$(document).on("click", "#updateCompanyProfile", function (e) {
-  e.preventDefault();
-  const companyId = $(this).attr("data-companyid");
-  currentlyUpdatingCompanyId = companyId;
-  toastr.error("this wokr");
-  RenderUpdateCompanyProfileForm(companyId);
-});
-
-function RenderUpdateCompanyProfileForm(companyId) {
-  $.ajax({
-    url: "/Company/RenderUpdateCompanyProfile",
-    data: {
-      CompanyId: companyId,
-    },
-    type: "GET",
-    success: function (data) {
-      $("#TPOMainContainer").html(data);
-    },
-    error: function (xhr, status, error) {
-      alert("An error occurred: " + error);
-    },
-  });
-}
-
+// Extracts hashed / protected Company Id from the query parameter
 function getCompanyIdFromQuery() {
   const urlParams = new URLSearchParams(window.location.search);
   return urlParams.get("companyId");
 }
 
-function AddJobProfiles(JobProfileData) {
-  $.ajax({
-    url: "/Company/AddJobListingsEnhanced",
-    method: "POST",
-    data: JobProfileData,
-    success: function (response) {
-      if (response.success) {
-        toastr.success(response.message);
-        if (response.data != null) {
-          setTimeout(() => {
-            // hideSpinner();
-            toastr.error(response.data + "Listings are associated with applications that are currently in In Progress state can't be deleted");
-          }, 500);
-          setTimeout(() => {
-            hideSpinner();
-            window.location.href = "/Company/Company";
-          }, 4000);
-        }
-        if (response.data == null) {
-          setTimeout(() => {
-            hideSpinner();
-            window.location.href = "/Company/Company";
-          }, 1500);
-        }
-
-
-        // GetCompaniesList();
-      } else {
-        hideSpinner();
-        toastr.error(response.message || "Failed to save listings.");
-      }
-    },
-    error: function () {
-      toastr.error("An error occurred while saving job listings.");
-    },
-  });
-}
-
+// Saves Company Profile Details and navigates to job listings page
 function SaveCompanyProfileDetails(companyProfileFormData) {
   $.ajax({
     url: "/Company/AddCompanyProfile",
@@ -443,13 +341,25 @@ function SaveCompanyProfileDetails(companyProfileFormData) {
   });
 }
 
-function RenderPage(companyId) {
-  toastr.success(`RenderCompanyJobListingsForm function called`);
+// Updates Company Profile
+function UpdateCompanyProfileDetails(companyProfileFormData) {
   $.ajax({
-    url: `/Company/JobListings?companyId=${companyId}`,
-    type: "GET",
-    success: function (data) {
-      // $("#TPOMainContainer").html(data);
+    url: "/Company/UpdateCompanyProfile",
+    type: "POST",
+    data: companyProfileFormData,
+    processData: false,
+    contentType: false,
+    success: function (response) {
+      if (response.success) {
+        toastr.success(response.message);
+        setTimeout(() => {
+          hideSpinner();
+          window.location.href = "/Company/Company";
+        }, 1500);
+      } else {
+        hideSpinner();
+        toastr.error(response.message);
+      }
     },
     error: function (xhr, status, error) {
       alert("An error occurred: " + error);
@@ -457,12 +367,43 @@ function RenderPage(companyId) {
   });
 }
 
-async function RenderJobListingFormWithData(companyIdToBeUpdated) {
-  // RenderCompanyJobListingsForm();
-  const data = await GetJobListingByCompanyData(companyIdToBeUpdated);
-  await UpdateListingsFormWithData(data);
+// Adds / Updates Job Listings
+function AddJobProfiles(JobProfileData) {
+  $.ajax({
+    url: "/Company/AddJobListingsEnhanced",
+    method: "POST",
+    data: JobProfileData,
+    success: function (response) {
+      if (response.success) {
+        toastr.success(response.message);
+        if (response.data != null) {
+          setTimeout(() => {
+            // hideSpinner();
+            toastr.error(response.data + "Listings are associated with applications that are currently in In Progress state can't be deleted");
+          }, 500);
+          setTimeout(() => {
+            hideSpinner();
+            window.location.href = "/Company/Company";
+          }, 4000);
+        }
+        if (response.data == null) {
+          setTimeout(() => {
+            hideSpinner();
+            window.location.href = "/Company/Company";
+          }, 1500);
+        }
+      } else {
+        hideSpinner();
+        toastr.error(response.message || "Failed to save listings.");
+      }
+    },
+    error: function () {
+      toastr.error("An error occurred while saving job listings.");
+    },
+  });
 }
 
+// Retrieves Job Listings data by promise and all by company Id
 function GetJobListingsByCompany(companyId) {
   return new Promise((resolve, reject) => {
     $.ajax({
@@ -479,12 +420,19 @@ function GetJobListingsByCompany(companyId) {
   });
 }
 
+// Extracts jsonData from the promise of GetJobListingsByCompany function
 async function GetJobListingByCompanyData(companyId) {
   const jsonData = await GetJobListingsByCompany(companyId);
   return companyId == 0 ? null : jsonData.data;
 }
 
+// Retrieves data and calls the Update Page with retrieved job listings data
+async function RenderJobListingFormWithData(companyIdToBeUpdated) {
+  const data = await GetJobListingByCompanyData(companyIdToBeUpdated);
+  await UpdateListingsFormWithData(data);
+}
 
+// It Updates Job Listings Form with the data
 async function UpdateListingsFormWithData(data) {
   const jobListings = data;
   let areJobListingsEmpty = $.isEmptyObject(jobListings);
@@ -570,10 +518,12 @@ async function UpdateListingsFormWithData(data) {
   $("#saveJobProfiles").attr("data-submittype", "Update");
 }
 
+// Shows Spinner
 function showSpinner() {
   $("#loader").show();
 }
 
+// Hides Spinner
 function hideSpinner() {
   $("#loader").hide();
 }

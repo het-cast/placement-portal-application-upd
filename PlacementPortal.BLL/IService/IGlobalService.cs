@@ -13,4 +13,6 @@ public interface IGlobalService
     public void SendEmailToAllStudents();
 
     int RoleIdOfLoggedInUser();
+
+    int IdOfLoggedInUser();
 }

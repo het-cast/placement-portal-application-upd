@@ -494,3 +494,134 @@ body {
 .form-tab-student-active {
   background-color: #6f42c1 !important;
 }
+
+
+.navbar-custom {
+  background: #343a40;
+  color: white;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notification-wrapper {
+  position: relative;
+}
+
+.notification-icon-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  position: relative;
+  padding: 4px;
+  transition: transform 0.2s ease;
+}
+
+.notification-icon-btn:hover {
+  transform: scale(1.1);
+}
+
+.notifications-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 0.7rem;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* === DROPDOWN STYLES === */
+.notifications-dropdown {
+  position: absolute;
+  top: 125%;
+  right: 0;
+  width: 375px;
+  background-color: #ebd7ff;
+  color: #333;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  max-height: 475px;
+  overflow-y: auto;
+  display: none;
+  z-index: 999;
+}
+
+.dropdown-show {
+  display: block;
+}
+
+/* === INDIVIDUAL ITEM === */
+.notification-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid #d4b5ff;
+}
+
+/* .notification-item:last-child {
+  border-bottom: none;
+} */
+
+.notification-item .message {
+  font-size: 0.95rem;
+  color: #333;
+  margin-bottom: 6px;
+  word-wrap: break-word;
+}
+
+.notification-item .read-btn {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  color: #764ba2;
+  background-color: transparent;
+  border: 1px solid #764ba2;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.notification-item .read-btn:hover {
+  background-color: #f1e6ff;
+}
+
+/* === READ ALL BUTTON === */
+.read-all {
+  padding: 12px;
+  text-align: center;
+  /* background-color: #f3eaff; */
+  /* border-top: 1px solid #d4b5ff; */
+}
+
+.read-all button {
+  padding: 6px 20px;
+  font-size: 0.9rem;
+  color: #764ba2;
+  border: 1px solid #764ba2;
+  /* background-color: transparent; */
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.read-all button:hover {
+  background-color: #ecd8ff;
+}
+
+@media (max-width: 768px) {
+  .navbar-custom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .notifications-dropdown {
+    right: auto;
+    left: 0;
+    width: 100%;
+    border-radius: 0 0 10px 10px;
+  }
+}

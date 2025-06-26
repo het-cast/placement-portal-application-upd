@@ -15,4 +15,8 @@ public interface INotificationService
     Task<List<NotificationDTO>> RetrieveNotificationsForCurrentUser();
 
     Task<OperationStatusDTO> ReadAllNotificationsOfCurrentUser();
+
+    Task<OperationStatusDTO> ReadSingularNotifications(int notificationMapId);
+
+    Task<OperationStatusDTO> SaveNotificationsForStudentsEnhancedMessage(int senderId, string message);
 }

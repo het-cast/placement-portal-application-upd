@@ -23,14 +23,17 @@ public class CompanyService : ICompanyService
 
     private readonly IAuditLogger _auditLogger;
 
+    private readonly INotificationService _notificationService;
 
-    public CompanyService(IUnitOfWork unitOfWork, ProtectorHelper protector, IGlobalService globalService, EmailHelper emailHelper, IAuditLogger auditLogger)
+
+    public CompanyService(IUnitOfWork unitOfWork, ProtectorHelper protector, IGlobalService globalService, EmailHelper emailHelper, IAuditLogger auditLogger, INotificationService notificationService)
     {
         _unitOfWork = unitOfWork;
         _protector = protector;
         _globalService = globalService;
         _emailHelper = emailHelper;
         _auditLogger = auditLogger;
+        _notificationService = notificationService;
     }
 
     public async Task<PaginationDTO<CompanyJobListingDTO>> GetCompanyJobListingsPaginated(int companyId, PaginationRequestDTO paginationRequest, JobFiltersDTO jobFilters)
@@ -203,6 +206,8 @@ public class CompanyService : ICompanyService
                 Success = false
             };
 
+            int idOfLoggedInUser = _globalService.IdOfLoggedInUser();
+
             CompanyProfile? existingCompany = await _unitOfWork.CompanyProfileRepository
                 .GetFirstOrDefault(c => c.Name.ToLower().Trim() == companyProfile.Name.ToLower().Trim() && c.IsDeleted == false)!;
 
@@ -220,8 +225,8 @@ public class CompanyService : ICompanyService
                 Location = companyProfile.Location,
                 CreatedAt = DateTime.Now,
                 ModifiedAt = DateTime.Now,
-                CreatedBy = _globalService.RoleIdOfLoggedInUser(),
-                ModifiedBy = _globalService.RoleIdOfLoggedInUser()
+                CreatedBy = idOfLoggedInUser,
+                ModifiedBy = idOfLoggedInUser
             };
 
             await _unitOfWork.CompanyProfileRepository.Add(company);
@@ -241,7 +246,7 @@ public class CompanyService : ICompanyService
             result.Data = protectedId;
             result.Id = company.Id;
             await _auditLogger.LogAsync(Consts.OperationsForLog.Added, Consts.EntityConst.CompanyProfile, company.Id.ToString());
-
+            await _notificationService.SaveNotificationsForStudentsEnhancedMessage(idOfLoggedInUser, Consts.GenerateNotificationMessage.Added(Consts.EntityConst.CompanyProfile, companyProfile.Name));
             return result;
         }
         catch (Exception)
@@ -255,6 +260,7 @@ public class CompanyService : ICompanyService
 
         OperationStatusDTO result = new();
         companyProfile.CompanyId = companyId;
+        int idOfLoggedInUser = _globalService.IdOfLoggedInUser();
         CompanyProfile? existingCompany = await _unitOfWork.CompanyProfileRepository
                                                            .GetFirstOrDefault(c => (c.Name.ToLower().Trim() == companyProfile.Name.ToLower().Trim()) && c.Id != companyId
                                                             && c.IsDeleted == false)!;
@@ -282,7 +288,7 @@ public class CompanyService : ICompanyService
             targetedCompany.Location = companyProfile.Location;
             targetedCompany.Description = companyProfile.Description;
             targetedCompany.ModifiedAt = DateTime.Now;
-            targetedCompany.ModifiedBy = _globalService.RoleIdOfLoggedInUser();
+            targetedCompany.ModifiedBy = idOfLoggedInUser;
             operationResult = _unitOfWork.CompanyProfileRepository.Update(targetedCompany);
             await _unitOfWork.SaveChangesAsync();
         }
@@ -297,6 +303,7 @@ public class CompanyService : ICompanyService
             }
             result.Message = Consts.SavedMessage(Consts.EntityConst.CompanyProfile);
             await _auditLogger.LogAsync(Consts.OperationsForLog.Added, Consts.EntityConst.CompanyProfile, targetedCompany!.Id.ToString());
+            await _notificationService.SaveNotificationsForStudentsEnhancedMessage(idOfLoggedInUser, Consts.GenerateNotificationMessage.Modified(Consts.EntityConst.CompanyProfile, targetedCompany.Name));
             return result;
         }
         result.Message = Consts.UpdatedFailedMessage(Consts.EntityConst.CompanyProfile);
@@ -306,7 +313,7 @@ public class CompanyService : ICompanyService
     public async Task<OperationStatusDTO> DeleteCompanyProfile(int companyId)
     {
         OperationStatusDTO result = new();
-
+        int idOfLoggedInUser = _globalService.IdOfLoggedInUser();
         CompanyProfile companyProfile = await _unitOfWork.CompanyProfileRepository.GetFirstOrDefault(c => c.Id == companyId)!;
 
         if (companyProfile == null)
@@ -327,6 +334,8 @@ public class CompanyService : ICompanyService
         }
 
         companyProfile.IsDeleted = true;
+        companyProfile.ModifiedBy = idOfLoggedInUser;
+        companyProfile.ModifiedAt = DateTime.Now;
 
         GenericReturnDTO genericResult = _unitOfWork.CompanyProfileRepository.Update(companyProfile);
 
@@ -340,6 +349,7 @@ public class CompanyService : ICompanyService
         result.Success = Consts.GeneralConst.StatusSuccess;
         result.Message = Consts.CompanyConst.CompanyDeleted;
         await _auditLogger.LogAsync(Consts.OperationsForLog.Added, Consts.EntityConst.CompanyProfile, companyId.ToString());
+        await _notificationService.SaveNotificationsForStudentsEnhancedMessage(idOfLoggedInUser, Consts.GenerateNotificationMessage.Deleted(Consts.EntityConst.CompanyProfile, companyProfile.Name));
         return result;
     }
 
@@ -348,6 +358,8 @@ public class CompanyService : ICompanyService
         GenericReturnDTO result = new();
         try
         {
+            int idOfLoggedInUser = _globalService.IdOfLoggedInUser();
+
             if (jobListingData.JobListingCommon == null || jobListingData.JobListingCommon.CompanyId == null)
             {
                 result.Message = Consts.CompanyConst.CompanyNotFound;
@@ -405,7 +417,7 @@ public class CompanyService : ICompanyService
                     entity.MaximumSalary = dto.MaximumSalary;
                     entity.SalaryUnit = jobListingData.JobListingCommon.SalaryUnit;
                     entity.ModifiedAt = DateTime.Now;
-                    entity.ModifiedBy = _globalService.RoleIdOfLoggedInUser();
+                    entity.ModifiedBy = idOfLoggedInUser;
                     toUpdate.Add(entity);
                 }
                 else
@@ -419,8 +431,8 @@ public class CompanyService : ICompanyService
                         MaximumSalary = dto.MaximumSalary,
                         SalaryUnit = jobListingData.JobListingCommon.SalaryUnit,
                         IsDeleted = false,
-                        CreatedBy = _globalService.RoleIdOfLoggedInUser(),
-                        ModifiedBy = _globalService.RoleIdOfLoggedInUser(),
+                        CreatedBy = idOfLoggedInUser,
+                        ModifiedBy = idOfLoggedInUser,
                         CompanyVisitId = exisingCompanyVisit.Id
                     };
                     toAdd.Add(newEntity);
@@ -437,6 +449,8 @@ public class CompanyService : ICompanyService
                     if (jobListingsAssociatedWithInProgressStatus == null)
                     {
                         entity.IsDeleted = true;
+                        entity.ModifiedBy = idOfLoggedInUser;
+                        entity.ModifiedAt = DateTime.Now;
                         toUpdate.Add(entity);
                     }
                     else
@@ -456,8 +470,8 @@ public class CompanyService : ICompanyService
                     CompanyId = companyId,
                     MaxBacklogsAllowed = jobListingData.JobListingCommon.MaxBacklogsAllowed,
                     MinCgpaRequired = jobListingData.JobListingCommon.MinCgpaRequired,
-                    ModifiedBy = _globalService.RoleIdOfLoggedInUser(),
-                    CreatedBy = _globalService.RoleIdOfLoggedInUser(),
+                    ModifiedBy = idOfLoggedInUser,
+                    CreatedBy = idOfLoggedInUser,
                     ModifiedAt = DateTime.Now,
                     CreatedAt = DateTime.Now
                 };
@@ -494,7 +508,7 @@ public class CompanyService : ICompanyService
             }
             result.Success = true;
             result.Message = Consts.CompanyConst.JobListingSavedSuccessfully;
-
+            await _notificationService.SaveNotificationsForStudentsEnhancedMessage(idOfLoggedInUser, Consts.GenerateNotificationMessage.Deleted(Consts.EntityConst.JobListing, companyProfile.Name ));
 
         }
         catch (Exception)

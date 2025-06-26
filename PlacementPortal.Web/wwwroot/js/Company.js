@@ -225,8 +225,7 @@ $(document).on("click", "#submitJobFilters", function (e) {
   GetCompaniesList();
 });
 
-$(document).on('click', ".btn-applied", function(e)
-{
+$(document).on('click', ".btn-applied", function (e) {
   e.preventDefault();
   // toastr.warning("Already applied")
   toastr.open({ type: 'info', message: 'Already Applied to this Job Posting' });
@@ -289,13 +288,65 @@ function CheckListingAssociation(companyid) {
           $(this).text("Applied")
             .addClass("btn-applied")
             .removeClass("btn-apply job-listing-apply-btn");
-            // .prop("disabled", true);
+          // .prop("disabled", true);
         }
       });
     },
     error: function () {
       console.error("Error checking applied job listings.");
     }
+  });
+}
+
+$(document).on("click", ".delete-company-profile", function () {
+  const companyId = $(this).attr("data-companyid");
+  $(".company-delete-btn").attr("data-companyid", companyId);
+})
+
+$(document).on("click", ".company-delete-btn", function () {
+  const companyId = $(this).attr("data-companyid");
+  DeleteComapnyProfile(companyId)
+})
+
+$(document).on("click", "#updateCompanyJobListings", async function (e) {
+  e.preventDefault();
+  let companyEncryptedId = "";
+  const companyIdToBeUpdated = parseInt($(this).attr("data-companyid"));
+  CompanyProfileAddedId = companyIdToBeUpdated;
+  $.ajax({
+    url: "/Company/GetCompanyId",
+    type: "GET",
+    data: { companyId: companyIdToBeUpdated },
+    success: function (response) {
+      if (response.success) {
+        companyEncryptedId = response.data;
+        window.location.href = `/Company/JobListings?updateListings=${true}&companyId=${companyEncryptedId}`;
+      } else {
+      }
+    },
+    error: function (xhr, status, error) {
+      alert("An error occurred: " + error);
+    },
+  });
+});
+
+function DeleteComapnyProfile(companyId) {
+  $.ajax({
+    url: "/Company/DeleteCompanyProfile",
+    method: "POST",
+    data: { companyId: companyId },
+    success: function (response) {
+      if (response.success) {
+        toastr.success(response.message)
+        GetCompaniesList();
+      } else {
+        toastr.error(response.message);
+      }
+      $("#deleteCompanyModal").modal('hide');
+    },
+    error: function () {
+      toastr.error("Company Profile not deleted successfully");
+    },
   });
 }
 

@@ -270,4 +270,21 @@ public class Consts
         return $"There is nothing to be added in {entityName}.";
     }
 
+    public class GenerateNotificationMessage
+    {
+        public static string Added(string entityName, string addedEntityName)
+        {
+            return $"Added New {entityName} {addedEntityName}.";
+        }
+
+        public static string Modified(string entityName, string modifiedEntityName)
+        {
+            return $"Modified data of {entityName} - {modifiedEntityName}.";
+        }
+
+        public static string Deleted(string entityName, string deletedCompanyName)
+        {
+            return $"Deleted {entityName} - {deletedCompanyName}.";
+        }
+    }
 }
