@@ -7,7 +7,7 @@ $(document).ready(function () {
   let sortColumnTPO;
   let sortOrderTPO;
   
-  $(document).on("keyup", "#searchFilterTPO", function (e) {
+  $(document).on("keyup", "#searchFilterTPOList", function (e) {
     e.preventDefault();
     e.stopPropagation();
     searchFilterTPO = $(this).val();

@@ -6,7 +6,7 @@
 {
       <div class="d-flex justify-content-center align-items-center fs-3 fw-bold"
         style="background-color: #eae6f9; color: #5f4dbf;">
-        <p>@GeneralConst.NoApplicationsFound</p>
+        <p>@GeneralConst.NoTPOsListFound</p>
       </div>
 }
 else
@@ -27,10 +27,9 @@ else
                   </div>
                 </div>
               </th>
-              <th>Email</th>
               <th>
                 <div class="d-flex gap-2 justify-content-center flex-wrap">
-                  <span>TPO Email</span>
+                  <span>Email</span>
                   <div class="sorting-filters">
                     <i class="fa-solid fa-arrow-down sort-order-resume" data-sortcolumn="@FilterConst.EmailSort"
                       data-sortorder="@FilterConst.Descending"></i>
@@ -59,12 +58,24 @@ else
                     @foreach (var tpo in Model.Items)
                     {
                         <tr>
-                          <td>@tpo.TPOId</td>
-                          <td>@tpo.TPOEmail</td>
-                          <td>@tpo.CreatedAt.ToString("dd/MM/yyyy")</td>
+                          <td>
+                            <div class="d-flex justify-content-center align-items-center">
+                              @tpo.TPOId
+                            </div>
+                          </td>
+                          <td>
+                            <div class="d-flex justify-content-center align-items-center">
+                              @tpo.TPOEmail
+                            </div>
+                          </td>
+                          <td>
+                            <div class="d-flex justify-content-center align-items-center">
+                              @tpo.CreatedAt.ToString("dd/MM/yyyy")
+                            </div>
+                          </td>
                           <td class="text-center">
                             <button  class="btn btn-sm resume-comment-modal-btn" data-bs-toggle="modal" data-bs-target="#resumeCommentAddModal" style="color: #764ba2; border: 1px solid #764ba2;">
-                              <i class="fa-solid fa-comment"></i>
+                              <i class="fa-solid fa-pencil"></i>
                             </button>
                           </td>
                         </tr>

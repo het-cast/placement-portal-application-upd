@@ -16,4 +16,6 @@ public class GeneralConst
     public const string UserNotFound = "User does not exist";
 
     public const string NoAuditLogsFound = "No Audit Logs Found to display!";
+
+    public const string NoTPOsListFound = "No TPOs Found to show here";
 }

@@ -1,5 +1,7 @@
 using System.Linq.Expressions;
+using LinqKit;
 using PlacementPortal.BLL.Constants;
+using PlacementPortal.BLL.Enums;
 using PlacementPortal.BLL.IRepository;
 using PlacementPortal.BLL.IService;
 using PlacementPortal.DAL.Models;
@@ -22,13 +24,13 @@ public class AdminService : IAdminService
 
         if (string.IsNullOrWhiteSpace(paginationRequest.SearchFilter))
         {
-            expression = u => true;
+            expression = u => u.RoleId == (int)RoleEnum.TPO;
         }
         else
         {
             string lowerSearch = paginationRequest.SearchFilter.ToLower().Trim();
             expression = u =>
-                u.Email.ToLower().Trim().Contains(lowerSearch);
+                u.RoleId == (int)RoleEnum.TPO && u.Email.ToLower().Trim().Contains(lowerSearch);
         }
 
         bool isAscending = paginationRequest.SortOrder.Equals(FilterConst.Ascending);
