@@ -56,6 +56,12 @@ public class AuthenticationController : Controller
         }
     }
 
+    [HttpGet]
+    public IActionResult MFAOtpVerify(string protectedEmail){
+        MultipleFactorDTO data = new();
+        return View("MFAOtpVerify", data);
+    }
+
     [CustomAuthorize(new string[] { RoleConsts.AdminRole, RoleConsts.TPORole })]
     [HttpGet]
     public IActionResult AddStudent()
@@ -70,7 +76,7 @@ public class AuthenticationController : Controller
         return View();
     }
 
-    [CustomAuthorize(new string[] { RoleConsts.AdminRole })]
+    [CustomAuthorize(new string[] { RoleConsts.AdminRole, RoleConsts.TPORole })]
     [HttpPost]
     public async Task<IActionResult> AddStudentCredentials(AddRegisterStudentViewModel addRegisterStudent)
     {
@@ -185,6 +191,108 @@ public class AuthenticationController : Controller
         }
     }
 
+    [HttpPost]
+    public async Task<IActionResult> AuthenticateUserMFA(UserCredentialsViewModel userCredentials, bool rememberMe)
+    {
+        try
+        {
+            AuthenticationResultDTO result = await _authenticateService.AuthenticateUserMFA(userCredentials);
+
+            if (result.Success)
+            {
+                if (rememberMe)
+                {
+                    CookieOptions rememberMeCookieOptions = new()
+                    {
+                        HttpOnly = true,
+                        Secure = true,
+                        SameSite = SameSiteMode.Strict,
+                        Expires = DateTime.UtcNow.AddDays(30)
+                    };
+                    Response.Cookies.Append("RememberMe", userCredentials.Email, rememberMeCookieOptions);
+                }
+                else
+                {
+                    Response.Cookies.Delete("RememberMe");
+                }
+
+                return Json(new { success = result.Success, message = result.Message, data = result.Email, mfaEnabled = result.Token ,redirectToUrl = Url.Action("MFAOtpVerify", "Authentication") });
+            }
+
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+        }
+        catch (Exception)
+        {
+            return Json(new ApiResponseDTO<string>(success: Consts.GeneralConst.StatusFailed, message: Consts.AuthenticationConst.AuthenticationFailed));
+        }
+    }
+
+    public async Task<IActionResult> VerifyOTPandLogin(string email, string otp)
+    {
+        try
+        {
+            AuthenticationResultDTO result = await _authenticateService.VerifyOtpWithLogin(email, otp);
+            if (result.Success)
+            {
+                List<Claim> claims = new(){
+                    new Claim(ClaimTypes.NameIdentifier, result.UserId.ToString()!),
+                    new Claim(ClaimTypes.Email, result.Email),
+                    new Claim(ClaimTypes.Role, result.Role)
+                };
+
+
+                ClaimsIdentity identity = new(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                ClaimsPrincipal principal = new(identity);
+
+                await HttpContext.SignInAsync(
+                    CookieAuthenticationDefaults.AuthenticationScheme,
+                    principal,
+                    new AuthenticationProperties
+                    {
+                        IsPersistent = true,
+                        ExpiresUtc = DateTime.UtcNow.AddDays(1)
+                    });
+
+                CookieOptions authCookieOptions = new()
+                {
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Strict,
+                    Expires = DateTime.UtcNow.AddDays(1),
+                    IsEssential = true
+                };
+
+                CookieOptions emailCookie = new()
+                {
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Strict,
+                };
+
+                CookieOptions role = new()
+                {
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Strict,
+                };
+
+                Response.Cookies.Append("AuthToken", result.Token, authCookieOptions);
+
+                Response.Cookies.Append("Email", result.Email.ToLower().Trim(), authCookieOptions);
+
+                Response.Cookies.Append("Role", result.Role ?? "Student", authCookieOptions);
+
+                return Json(new { success = result.Success, message = result.Message, redirectToUrl = Url.Action("Dashboard", "Dashboard") });
+            }
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+        }
+        catch (Exception)
+        {
+            return Json(new ApiResponseDTO<string>(success: Consts.GeneralConst.StatusFailed, message: Consts.AuthenticationConst.AuthenticationFailed));
+        }
+    }
+
     [HttpGet]
     public IActionResult LogOut()
     {
@@ -244,7 +352,7 @@ public class AuthenticationController : Controller
         }
     }
 
-    [CustomAuthorize(new string[] { "Student", "TPO" })]
+    // [CustomAuthorize(new string[] { "Student", "TPO" })]
     [HttpGet]
     public IActionResult ResetPassword(string email, string token)
     {
@@ -286,4 +394,19 @@ public class AuthenticationController : Controller
             return RedirectToAction("ResetPassword", new { email = passwordResetDTO.Email });
         }
     }
+
+    [HttpPost]
+    public async Task<IActionResult> VerifyOtp(string email, string otp)
+    {
+        try
+        {
+            var result = await _authenticateService.VerifyOtp(email, otp);
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+        }
+        catch (Exception Ex)
+        {
+            return Json(ApiResponse.Fail<string>(Consts.AuthenticationConst.OTPVerifyFail));
+        }
+    }
+
 }

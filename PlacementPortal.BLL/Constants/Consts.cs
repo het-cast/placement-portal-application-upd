@@ -103,6 +103,20 @@ public class Consts
         public const string jwtTokenGenerationError = "Error in generating JWT Token";
 
         public const string PasswordsNotMatching = "Passwords are not matching";
+
+        public const string MFASuccess = "MFA Registration Successfull";
+
+        public const string OTPVerifiedSuccess = "OTP Verified Successfully";
+
+        public const string OTPVerifyFail = "OTP Verification Failed";
+
+        public const string UserNotRegisteredToMFA = "User has not enabled the MFA Feature";
+
+        public const string MFAEnabled = "MFA Enabled";
+
+        public const string FailedToDisableMFA = "Failed to Disable MFA ! Try again later";
+
+        public const string DisabledMFA = "Disabled MFA Successfully";
     }
 
     public class UserConst

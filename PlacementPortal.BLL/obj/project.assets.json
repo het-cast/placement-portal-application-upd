@@ -958,6 +958,24 @@
           "lib/netstandard1.3/Npgsql.EntityFrameworkCore.PostgreSQL.Design.dll": {}
         }
       },
+      "Otp.NET/1.4.0": {
+        "type": "package",
+        "compile": {
+          "lib/net7.0/Otp.NET.dll": {}
+        },
+        "runtime": {
+          "lib/net7.0/Otp.NET.dll": {}
+        }
+      },
+      "QRCoder/1.6.0": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/QRCoder.dll": {}
+        },
+        "runtime": {
+          "lib/net6.0/QRCoder.dll": {}
+        }
+      },
       "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl/4.3.0": {
         "type": "package",
         "runtimeTargets": {
@@ -3882,6 +3900,47 @@
         "lib/netstandard1.3/Npgsql.EntityFrameworkCore.PostgreSQL.Design.dll",
         "npgsql.entityframeworkcore.postgresql.design.1.1.0.nupkg.sha512",
         "npgsql.entityframeworkcore.postgresql.design.nuspec"
+      ]
+    },
+    "Otp.NET/1.4.0": {
+      "sha512": "Fk1NKc0lWmlo6LAFYpFJInRgFKt72knRNEvxndDYoQHFwYOPXav+WEUBvQA0k4lxq5xt0SymrZ+oi0F/G40bPQ==",
+      "type": "package",
+      "path": "otp.net/1.4.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE.txt",
+        "README.md",
+        "icon.png",
+        "lib/net461/Otp.NET.dll",
+        "lib/net5.0/Otp.NET.dll",
+        "lib/net6.0/Otp.NET.dll",
+        "lib/net7.0/Otp.NET.dll",
+        "lib/net8.0/Otp.NET.dll",
+        "lib/netstandard2.0/Otp.NET.dll",
+        "otp.net.1.4.0.nupkg.sha512",
+        "otp.net.nuspec"
+      ]
+    },
+    "QRCoder/1.6.0": {
+      "sha512": "XmPA81eo+oRxBuyVdswsSkTGTE1d3thfF11Z1PdD7oB56A6HU4G4AAOdySmGRMb/cljwlFTMWUtosGEnwpS6GA==",
+      "type": "package",
+      "path": "qrcoder/1.6.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net35/QRCoder.dll",
+        "lib/net40/QRCoder.dll",
+        "lib/net5.0-windows7.0/QRCoder.dll",
+        "lib/net5.0/QRCoder.dll",
+        "lib/net6.0-windows7.0/QRCoder.dll",
+        "lib/net6.0/QRCoder.dll",
+        "lib/netstandard1.3/QRCoder.dll",
+        "lib/netstandard2.0/QRCoder.dll",
+        "nuget-icon.png",
+        "nuget-readme.md",
+        "qrcoder.1.6.0.nupkg.sha512",
+        "qrcoder.nuspec"
       ]
     },
     "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl/4.3.0": {
@@ -7786,7 +7845,9 @@
       "MailKit >= 4.10.0",
       "Microsoft.AspNetCore.Authentication.JwtBearer >= 7.0.4",
       "MimeKit >= 4.10.0",
-      "PlacementPortal.DAL >= 1.0.0"
+      "Otp.NET >= 1.4.0",
+      "PlacementPortal.DAL >= 1.0.0",
+      "QRCoder >= 1.6.0"
     ]
   },
   "packageFolders": {
@@ -7795,11 +7856,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 26.06 Extra\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
+      "projectUniqueName": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
       "projectName": "PlacementPortal.BLL",
-      "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 26.06 Extra\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
+      "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
       "packagesPath": "C:\\Users\\pcq16\\.nuget\\packages\\",
-      "outputPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 26.06 Extra\\PlacementPortalApplication\\PlacementPortal.BLL\\obj\\",
+      "outputPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.BLL\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\pcq16\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -7814,8 +7875,8 @@
         "net7.0": {
           "targetAlias": "net7.0",
           "projectReferences": {
-            "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 26.06 Extra\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj": {
-              "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 26.06 Extra\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj"
+            "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj": {
+              "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj"
             }
           }
         }
@@ -7861,6 +7922,14 @@
           "MimeKit": {
             "target": "Package",
             "version": "[4.10.0, )"
+          },
+          "Otp.NET": {
+            "target": "Package",
+            "version": "[1.4.0, )"
+          },
+          "QRCoder": {
+            "target": "Package",
+            "version": "[1.6.0, )"
           }
         },
         "imports": [

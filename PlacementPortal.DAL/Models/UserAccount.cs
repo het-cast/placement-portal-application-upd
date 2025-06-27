@@ -19,6 +19,10 @@ public partial class UserAccount
 
     public DateTime CreatedAt { get; set; }
 
+    public bool IsTwoFactorsEnabled { get; set; }
+
+    public string? MfaSecretKey { get; set; }
+
     public virtual ICollection<JobApplication> JobApplications { get; } = new List<JobApplication>();
 
     public virtual ICollection<NotificationUserMapping> NotificationUserMappings { get; } = new List<NotificationUserMapping>();

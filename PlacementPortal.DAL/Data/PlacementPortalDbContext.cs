@@ -669,6 +669,10 @@ public partial class PlacementPortalDbContext : DbContext
                 .IsRequired()
                 .HasDefaultValueSql("true")
                 .HasColumnName("is_initial_login");
+            entity.Property(e => e.IsTwoFactorsEnabled).HasColumnName("is_two_factors_enabled");
+            entity.Property(e => e.MfaSecretKey)
+                .HasMaxLength(255)
+                .HasColumnName("mfa_secret_key");
             entity.Property(e => e.Password)
                 .HasMaxLength(255)
                 .HasColumnName("password");

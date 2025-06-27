@@ -60,6 +60,7 @@ builder.Services.AddScoped<IUserIdProvider, CustomUserIdProvider>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<NotificationHub>();
 builder.Services.AddSingleton<IUserIdProvider, CustomUserIdProvider>();
+builder.Services.AddSingleton<IMFAAuthenticator, MFAAuthenticator>();
 
 
 var app = builder.Build();
@@ -84,7 +85,7 @@ app.MapHub<NotificationHub>("/notificationHub");
 RecurringJob.AddOrUpdate<IJobDeadlineReminderService>(
     "job-deadline-reminder",
     job => job.SendDeadlineReminderEmailsAsync(),
-    "30 23 * * *"
+    "30 23   * * *"
 );
 
 app.UseAuthentication();
