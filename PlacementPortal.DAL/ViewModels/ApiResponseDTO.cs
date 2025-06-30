@@ -22,4 +22,3 @@ public static class ApiResponse
     public static ApiResponseDTO<T> Fail<T>(string message, T? data = default) =>
         new(false, message, data);
 }
-

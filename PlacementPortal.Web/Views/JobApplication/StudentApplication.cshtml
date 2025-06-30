@@ -24,7 +24,28 @@
 
 
     <div class="card-body p-4 bg-light" id="myApplicationsPaginatedData">
-        @* Applications partial view will be rendered here *@
+      @* Applications partial view will be rendered here *@
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="cancelModalApplication" tabindex="-1" aria-labelledby="cancelApplicationModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="cancelApplicationModalLabel">Cancel Application Confirmation
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column align-items-center gap-3">
+        <i class="fa-solid fa-triangle-exclamation modal-delete-icon p-3"></i>
+        <span>Are You Sure you want to cancel this Application ?</span>
+      </div>
+      <div class="modal-footer d-flex justify-content-center gap-2">
+        <button type="button" id="applicationCancelSubmit" class="application-cancel-btn btn btn-secondary">Yes</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">No</button>
+      </div>
     </div>
   </div>
 </div>

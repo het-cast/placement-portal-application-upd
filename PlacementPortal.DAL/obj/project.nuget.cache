@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "SfzidWKvcGgCyjQreQIg8A6rY4yAmGf6OwjBGTiVJdOwUrolR/2R0Mh7Py8GD17urImCKcG9muQi3wW/XpNSFQ==",
+  "dgSpecHash": "ltpHlvnlZZOsYWCuKNtIz8p6xiOVaEUpp6EeQ9r+o+vvQQ2nzipokywBYOBW5HOzJiT34Uklvr3ip8hp1L2YUQ==",
   "success": true,
-  "projectFilePath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj",
+  "projectFilePath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 30.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\pcq16\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\pcq16\\.nuget\\packages\\microsoft.aspnetcore.http\\2.3.0\\microsoft.aspnetcore.http.2.3.0.nupkg.sha512",

@@ -16,7 +16,6 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
         _context = placementPortalDbContext;
         _dbSet = _context.Set<T>();
-
     }
 
     public async Task<GenericReturnDTO> Add(T entity)

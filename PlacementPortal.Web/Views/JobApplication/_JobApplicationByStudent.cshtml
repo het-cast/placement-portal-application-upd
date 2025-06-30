@@ -25,7 +25,7 @@ else
                 <i class="fa-solid fa-arrow-up sort-order-jobappstudent" data-sortcolumn="@FilterConst.CompanyNameSort"
                   data-sortorder="@FilterConst.Ascending"></i>
               </div>
-            </div>  
+            </div>
           </th>
           <th>Job Profile</th>
           <th>
@@ -62,6 +62,9 @@ else
               </div>
             </div>
           </th>
+          <th>
+            Actions
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -83,6 +86,11 @@ else
 
             <td>@app.MinPackageOffered</td>
             <td>@app.MaxPackageOffered</td>
+            <td>
+              <button data-bs-toggle="modal" data-bs-target="#cancelModalApplication" data-applicationid="@app.ApplicationId" class="bg-transparent py-1 px-2 border-0 cancel-app-btn" style="border: 1px solid #5473ff !important; color: #5473ff;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </td>
           </tr>
         }
 

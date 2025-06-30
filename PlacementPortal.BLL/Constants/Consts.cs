@@ -53,6 +53,8 @@ public class Consts
 
         public const string Notfication = "Notification";
 
+        public const string JobApplication = "Job Application";
+
     }
 
     public class NotificationConst
@@ -282,6 +284,16 @@ public class Consts
     public static string NothingToBeAdded(string entityName)
     {
         return $"There is nothing to be added in {entityName}.";
+    }
+
+    public static string CancelledSuccess(string entityName)
+    {
+        return $"{entityName} Cancelled Successfully.";
+    }
+
+    public static string CancelledFailed(string entityName)
+    {
+        return $"{entityName} Failed to Cancel.";
     }
 
     public class GenerateNotificationMessage

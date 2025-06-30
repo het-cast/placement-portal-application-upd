@@ -7,6 +7,7 @@ using PlacementPortal.DAL.Models;
 using PlacementPortal.DAL.ViewModels;
 using PlacementPortal.BLL.Constants;
 using LinqKit;
+using System.Security;
 
 namespace PlacementPortal.BLL.Service;
 
@@ -293,6 +294,7 @@ public class JobApplicationService : IJobApplicationService
                                                 paginationRequest.CurrentPage,
                                                 paginationRequest.PageSize
                                             );
+
             return new PaginationDTO<StudentJobApplicationDTO>
             {
                 CurrentPage = paginationRequest.CurrentPage,
@@ -303,7 +305,6 @@ public class JobApplicationService : IJobApplicationService
                 Items = applications,
                 TotalRecords = totalCount
             };
-
         }
         catch (Exception)
         {
@@ -383,7 +384,6 @@ public class JobApplicationService : IJobApplicationService
 
         try
         {
-
             TokenDataDTO tokenData = _globalService.GetTokenData();
 
             UserAccount userAccount = await _unitOfWork.AuthenticationRepository.GetFirstOrDefault(ua => ua.Email == tokenData.Email)!;
@@ -406,7 +406,6 @@ public class JobApplicationService : IJobApplicationService
                     return result;
                 }
             }
-
 
             jobApplication.ApplyStatus = applyStatus;
             jobApplication.ModifiedAt = DateTime.Now;
@@ -436,5 +435,34 @@ public class JobApplicationService : IJobApplicationService
         List<int> listingIds = listings.Select(li => li.CompanyListingId).ToList();
 
         return new ApiResponseDTO<List<int>>(Consts.GeneralConst.StatusSuccess, "Data fetched successfully", listingIds);
+    }
+
+    public async Task<OperationStatusDTO> CancelStudentApplicationSingular(int applicationId)
+    {
+        OperationStatusDTO result = new();
+
+        try
+        {
+            JobApplication application = await _unitOfWork.JobApplicationRepository.GetFirstOrDefault(j => j.Id == applicationId && !j.IsDeleted)!;
+
+            if (application == null)
+            {
+                result.Message = Consts.NotFound(Consts.EntityConst.JobApplication);
+                return result;
+            }
+
+            application.IsDeleted = true;
+            _unitOfWork.JobApplicationRepository.Update(application);
+            await _unitOfWork.SaveChangesAsync();
+
+            result.Success = Consts.GeneralConst.StatusSuccess;
+            result.Message = Consts.CancelledSuccess(Consts.EntityConst.JobApplication);
+            return result;
+        }
+        catch (Exception)
+        {
+            result.Message = Consts.CancelledFailed(Consts.EntityConst.JobApplication);
+            return result;
+        }
     }
 }

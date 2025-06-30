@@ -7856,11 +7856,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
+      "projectUniqueName": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 30.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
       "projectName": "PlacementPortal.BLL",
-      "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
+      "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 30.06\\PlacementPortalApplication\\PlacementPortal.BLL\\PlacementPortal.BLL.csproj",
       "packagesPath": "C:\\Users\\pcq16\\.nuget\\packages\\",
-      "outputPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.BLL\\obj\\",
+      "outputPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 30.06\\PlacementPortalApplication\\PlacementPortal.BLL\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\pcq16\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -7875,8 +7875,8 @@
         "net7.0": {
           "targetAlias": "net7.0",
           "projectReferences": {
-            "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj": {
-              "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 27.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj"
+            "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 30.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj": {
+              "projectPath": "D:\\Tatvasoft\\Placement Portal\\PlacementPortalApplication 30.06\\PlacementPortalApplication\\PlacementPortal.DAL\\PlacementPortal.DAL.csproj"
             }
           }
         }

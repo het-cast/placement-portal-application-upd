@@ -132,7 +132,21 @@ public class JobApplicationController : Controller
         {
             return Json(ApiResponse.Fail<string>("Failed to retrive application data for students"));
         }
+    }
 
+    [HttpPost]
+    public async Task<IActionResult> CancelStudentApplicationSingular(int applicationId)
+    {
+        try
+        {
+            OperationStatusDTO result = await _jobApplicationService.CancelStudentApplicationSingular(applicationId);
+
+            return Json(new ApiResponseDTO<string>(result.Success, result.Message));
+        }
+        catch(Exception ex)
+        {
+            return Json(ApiResponse.Fail<String>(Consts.CancelledFailed(Consts.EntityConst.JobApplication), ex.Message));
+        }
 
     }
 

@@ -15,4 +15,6 @@ public interface IJobApplicationService
     Task<OperationStatusDTO> UpdateApplicationStatus(int applicationId, int applyStatus);
 
     Task<ApiResponseDTO<List<int>>> GetJobApplicationsByStudentForCompanyId(int companyId);
+
+    Task<OperationStatusDTO> CancelStudentApplicationSingular(int applicationId);
 }

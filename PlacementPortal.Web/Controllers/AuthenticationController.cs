@@ -138,30 +138,30 @@ public class AuthenticationController : Controller
                 CookieOptions authCookieOptions = new()
                 {
                     HttpOnly = true,
-                    Secure = true,
-                    SameSite = SameSiteMode.Strict,
+                    Secure = false,
+                    SameSite = SameSiteMode.Lax,
                     Expires = DateTime.UtcNow.AddDays(1),
                     IsEssential = true
                 };
                 CookieOptions email = new()
                 {
                     HttpOnly = true,
-                    Secure = true,
-                    SameSite = SameSiteMode.Strict,
+                    Secure = false,
+                    SameSite = SameSiteMode.Lax,
                 };
 
                 CookieOptions rememberMeCookieOptions = new()
                 {
                     HttpOnly = true,
-                    Secure = true,
-                    SameSite = SameSiteMode.Strict,
+                    Secure = false,
+                    SameSite = SameSiteMode.Lax,
                 };
 
                 CookieOptions role = new()
                 {
                     HttpOnly = true,
-                    Secure = true,
-                    SameSite = SameSiteMode.Strict,
+                    Secure = false,
+                    SameSite = SameSiteMode.Lax,
                 };
 
                 Response.Cookies.Append("AuthToken", result.Token, authCookieOptions);
@@ -205,8 +205,8 @@ public class AuthenticationController : Controller
                     CookieOptions rememberMeCookieOptions = new()
                     {
                         HttpOnly = true,
-                        Secure = true,
-                        SameSite = SameSiteMode.Strict,
+                        Secure = false,
+                        SameSite = SameSiteMode.Lax,
                         Expires = DateTime.UtcNow.AddDays(30)
                     };
                     Response.Cookies.Append("RememberMe", userCredentials.Email, rememberMeCookieOptions);
@@ -257,8 +257,8 @@ public class AuthenticationController : Controller
                 CookieOptions authCookieOptions = new()
                 {
                     HttpOnly = true,
-                    Secure = true,
-                    SameSite = SameSiteMode.Strict,
+                    Secure = false,
+                    SameSite = SameSiteMode.Lax,
                     Expires = DateTime.UtcNow.AddDays(1),
                     IsEssential = true
                 };
@@ -266,15 +266,15 @@ public class AuthenticationController : Controller
                 CookieOptions emailCookie = new()
                 {
                     HttpOnly = true,
-                    Secure = true,
-                    SameSite = SameSiteMode.Strict,
+                    Secure = false,
+                    SameSite = SameSiteMode.Lax,
                 };
 
                 CookieOptions role = new()
                 {
                     HttpOnly = true,
-                    Secure = true,
-                    SameSite = SameSiteMode.Strict,
+                    Secure = false,
+                    SameSite = SameSiteMode.Lax,
                 };
 
                 Response.Cookies.Append("AuthToken", result.Token, authCookieOptions);
